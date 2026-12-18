@@ -77,6 +77,40 @@ jobs:
           capture 07_women_catalog women_catalog
           ls -la screenshots
 
+      - name: Capture iPad screenshots
+        run: |
+          mkdir -p screenshots-ipad
+          IPAD=$(xcrun simctl list devices available | grep -E "iPad Pro 13-inch" | head -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
+          echo "IPAD=$IPAD"
+          xcrun simctl boot "$IPAD"
+          xcrun simctl bootstatus "$IPAD" -b
+          xcrun simctl status_bar "$IPAD" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 || true
+          xcrun simctl install "$IPAD" "$APP"
+          icapture() {
+            NAME="$1"; SCREEN="$2"
+            for ATTEMPT in 1 2 3 4; do
+              xcrun simctl terminate "$IPAD" com.zqfashion.app || true
+              sleep 2
+              xcrun simctl launch "$IPAD" com.zqfashion.app --screenshot-screen "$SCREEN"
+              sleep 8
+              xcrun simctl io "$IPAD" screenshot "screenshots-ipad/$NAME.png"
+              SIZE=$(stat -f%z "screenshots-ipad/$NAME.png")
+              echo "$NAME attempt $ATTEMPT size $SIZE"
+              if [ "$SIZE" -gt 150000 ]; then break; fi
+            done
+          }
+          icapture ipad_01_home home
+          icapture ipad_02_catalog catalog
+          icapture ipad_03_women_catalog women_catalog
+          icapture ipad_04_product_detail product_detail
+          ls -la screenshots-ipad
+
+      - name: Upload iPad screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: zq-ipad-screenshots
+          path: screenshots-ipad/
+
       - name: Collect simulator diagnostics
         if: always()
         run: |
