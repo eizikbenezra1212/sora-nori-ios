@@ -1,0 +1,282 @@
+import SwiftUI
+import UIKit
+
+struct ProductDetailView: View {
+    @EnvironmentObject private var store: StoreManager
+    @Environment(\.dismiss) private var dismiss
+
+    let product: Product
+    @State private var selectedColor: GarmentColor
+    @State private var selectedSize: GarmentSize = .m
+    @State private var showSizeGuide: Bool = false
+    @State private var addedToast: Bool = false
+
+    init(product: Product, initialShowSizeGuide: Bool = false) {
+        self.product = product
+        _selectedColor = State(initialValue: product.primaryColor)
+        _showSizeGuide = State(initialValue: initialShowSizeGuide)
+    }
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 0) {
+                ScrollView(showsIndicators: false) {
+                    VStack(alignment: .leading, spacing: 20) {
+                        garmentHero
+                        titleAndPrice
+                        colorSelector
+                        sizeSelector
+                        shippingAndDetails
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 24)
+                }
+                stickyFooter
+            }
+            .background(EditorialTheme.alabaster.ignoresSafeArea())
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        dismiss()
+                    } label: {
+                        Image(systemName: "xmark")
+                            .font(.system(size: 14, weight: .semibold))
+                            .foregroundStyle(EditorialTheme.charcoal)
+                    }
+                }
+                ToolbarItem(placement: .principal) {
+                    Text(product.collection.title)
+                        .font(.system(size: 16, weight: .medium, design: .serif))
+                        .tracking(2.5)
+                        .foregroundStyle(EditorialTheme.charcoal)
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        store.toggleWishlist(product.id)
+                    } label: {
+                        Image(systemName: store.isWishlisted(product.id) ? "heart.fill" : "heart")
+                            .foregroundStyle(EditorialTheme.charcoal)
+                    }
+                }
+            }
+            .sheet(isPresented: $showSizeGuide) {
+                SizeGuideView(silhouette: product.silhouette, garmentName: product.hebrewTitle)
+                    .environment(\.layoutDirection, .rightToLeft)
+                    .environment(\.locale, Locale(identifier: "he_IL"))
+            }
+        }
+    }
+
+    private var garmentHero: some View {
+        Image(product.imageName(for: selectedColor))
+            .resizable()
+            .aspectRatio(4 / 5, contentMode: .fill)
+            .frame(maxWidth: .infinity)
+            .frame(height: 360)
+            .clipped()
+            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .stroke(EditorialTheme.hairline, lineWidth: 1)
+            )
+    }
+
+    private var titleAndPrice: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text("\(product.collection.title) · \(product.gender.label)")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(EditorialTheme.sand)
+                Spacer()
+                Label("פטור ממכס בישראל", systemImage: "checkmark.seal.fill")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(EditorialTheme.sage)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 5)
+                    .background(Capsule().fill(EditorialTheme.sageSoft))
+            }
+
+            Text(product.hebrewTitle)
+                .font(EditorialTheme.editorialTitle(24))
+                .foregroundStyle(EditorialTheme.charcoal)
+
+            Text(product.englishName)
+                .font(.system(size: 13))
+                .foregroundStyle(EditorialTheme.taupe)
+
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text("₪\(product.priceNIS)")
+                    .font(.system(size: 24, weight: .bold))
+                    .foregroundStyle(EditorialTheme.charcoal)
+                Text("כולל משלוח לישראל")
+                    .font(.system(size: 12))
+                    .foregroundStyle(EditorialTheme.taupe)
+            }
+            .padding(.top, 2)
+        }
+    }
+
+    private var colorSelector: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text("צבע:")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(EditorialTheme.charcoal)
+                Text(selectedColor.hebrewName)
+                    .font(.system(size: 14))
+                    .foregroundStyle(EditorialTheme.taupe)
+            }
+
+            HStack(spacing: 12) {
+                ForEach(product.colors) { color in
+                    Button {
+                        withAnimation(.easeInOut(duration: 0.18)) {
+                            selectedColor = color
+                        }
+                    } label: {
+                        ZStack {
+                            Circle()
+                                .fill(color.swatchColor)
+                                .frame(width: 32, height: 32)
+                                .overlay(
+                                    Circle()
+                                        .stroke(EditorialTheme.hairline, lineWidth: 1)
+                                )
+                            if selectedColor == color {
+                                Circle()
+                                    .stroke(EditorialTheme.charcoal, lineWidth: 2)
+                                    .frame(width: 40, height: 40)
+                            }
+                        }
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
+    private var sizeSelector: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text("מידה:")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(EditorialTheme.charcoal)
+                Text(selectedSize.rawValue)
+                    .font(.system(size: 14))
+                    .foregroundStyle(EditorialTheme.taupe)
+                Spacer()
+                Button {
+                    showSizeGuide = true
+                } label: {
+                    Label("טבלת מידות בס״מ", systemImage: "ruler")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(EditorialTheme.charcoal)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 6)
+                        .background(Capsule().fill(EditorialTheme.sandSoft))
+                }
+                .buttonStyle(.plain)
+            }
+
+            HStack(spacing: 8) {
+                ForEach(GarmentSize.allCases) { size in
+                    Button {
+                        selectedSize = size
+                    } label: {
+                        Text(size.rawValue)
+                            .font(.system(size: 14, weight: selectedSize == size ? .semibold : .regular))
+                            .foregroundStyle(selectedSize == size ? EditorialTheme.alabaster : EditorialTheme.charcoal)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 11)
+                            .background(
+                                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                    .fill(selectedSize == size ? EditorialTheme.charcoal : EditorialTheme.cardWhite)
+                            )
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                    .stroke(selectedSize == size ? EditorialTheme.charcoal : EditorialTheme.hairline, lineWidth: 1)
+                            )
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
+    private var shippingAndDetails: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 8) {
+                Label("זמן אספקה משוער: 7–13 ימי עסקים לישראל", systemImage: "shippingbox")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(EditorialTheme.charcoal)
+                Text("הדפסה לפי דרישה ב-Printful (2–5 ימי ייצור + 5–8 ימי משלוח). מומלץ לבדוק את טבלת המידות בס״מ לפני ההזמנה.")
+                    .font(.system(size: 12))
+                    .foregroundStyle(EditorialTheme.taupe)
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .editorialCard(cornerRadius: 14)
+
+            VStack(alignment: .leading, spacing: 8) {
+                Text("תיאור ובד")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(EditorialTheme.charcoal)
+                Text(product.description)
+                    .font(.system(size: 14))
+                    .foregroundStyle(EditorialTheme.taupe)
+                Divider()
+                detailRow(title: "הרכב בד", value: product.fabricSummary)
+                detailRow(title: "טיפול וכביסה", value: product.careInstructions)
+                detailRow(title: "דגם בסיס", value: product.printfulBlankModel)
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .editorialCard(cornerRadius: 14)
+        }
+    }
+
+    private func detailRow(title: String, value: String) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title)
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(EditorialTheme.charcoal)
+            Text(value)
+                .font(.system(size: 13))
+                .foregroundStyle(EditorialTheme.taupe)
+        }
+    }
+
+    private var stickyFooter: some View {
+        VStack(spacing: 8) {
+            Divider()
+            Button {
+                let generator = UIImpactFeedbackGenerator(style: .medium)
+                generator.impactOccurred()
+                store.addToBag(product: product, color: selectedColor, size: selectedSize)
+                withAnimation {
+                    addedToast = true
+                }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.6) {
+                    withAnimation { addedToast = false }
+                }
+            } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: addedToast ? "checkmark.circle.fill" : "bag.badge.plus")
+                    Text(addedToast ? "נוסף לסל הקניות" : "הוספה לסל · ₪\(product.priceNIS)")
+                        .font(.system(size: 16, weight: .semibold))
+                }
+                .foregroundStyle(EditorialTheme.alabaster)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 15)
+                .background(
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .fill(addedToast ? EditorialTheme.sage : EditorialTheme.charcoal)
+                )
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
+        }
+        .background(EditorialTheme.alabaster)
+    }
+}

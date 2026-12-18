@@ -1,0 +1,7 @@
+.DS_Store
+SoraNori.xcodeproj
+build/
+DerivedData/
+*.xcuserdata
+build-output/
+Gemfile.lock

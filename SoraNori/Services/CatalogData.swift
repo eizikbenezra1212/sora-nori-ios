@@ -1,0 +1,278 @@
+import Foundation
+
+enum CatalogData {
+    /// Israel customs & VAT-free threshold ($75 ≈ ₪249)
+    static let israelCustomsFreeThresholdNIS: Int = 249
+
+    static let products: [Product] = [
+        // 1. Classic Tee (Gildan 5000) — ₪139
+        Product(
+            id: "sora-core-street-tee",
+            collection: .sora,
+            gender: .men,
+            category: .tees,
+            silhouette: .tee,
+            englishName: "SORA Core Street Tee",
+            hebrewTitle: "חולצת טי רחוב קלאסית",
+            printfulBlankModel: "Gildan 5000",
+            printfulProductId: 438,
+            priceNIS: 139,
+            estimatedCostNIS: 73,
+            colors: [.black, .offwhite, .stone, .olive],
+            fabricSummary: "100% כותנה סרוקה במשקל 180 גרם/מ״ר, עמידה בכביסות.",
+            careInstructions: "כביסה הפוכה ב-30 מעלות. אין לייבש במייבש בחום גבוה.",
+            description: "טי-שירט יומיומית בקו נקי עם הדפס SORA מינימליסטי על החזה. יושבת בצורה מחמיאה ומדויקת לכל שעות היום.",
+            isFeatured: true
+        ),
+        Product(
+            id: "nori-studio-essential-tee",
+            collection: .nori,
+            gender: .women,
+            category: .tees,
+            silhouette: .tee,
+            englishName: "NORI Studio Essential Tee",
+            hebrewTitle: "חולצת טי נקייה ליומיום",
+            printfulBlankModel: "Gildan 5000",
+            printfulProductId: 438,
+            priceNIS: 139,
+            estimatedCostNIS: 73,
+            colors: [.offwhite, .stone, .black, .navy],
+            fabricSummary: "100% כותנה איכותית 180 גרם/מ״ר, מגע יציב ונעים.",
+            careInstructions: "כביסה עדינה ב-30 מעלות, ייבוש בצל.",
+            description: "בסיס מלתחה נקי בקולקציית NORI עם טיפוגרפיה עדינה במרכז החזה — משתלבת בקלות עם ג׳ינס או בלייזר.",
+            isFeatured: false
+        ),
+
+        // 2. Premium Tee (Bella+Canvas 3001) — ₪159
+        Product(
+            id: "nori-soft-cotton-tee",
+            collection: .nori,
+            gender: .women,
+            category: .tees,
+            silhouette: .tee,
+            englishName: "NORI Soft Cotton Tee",
+            hebrewTitle: "חולצת טי כותנה רכה פרימיום",
+            printfulBlankModel: "Bella+Canvas 3001",
+            printfulProductId: 71,
+            priceNIS: 159,
+            estimatedCostNIS: 81,
+            colors: [.stone, .offwhite, .black, .heather],
+            fabricSummary: "100% כותנת Airlume סרוקה וטוויה לטבעות, רכה ונושמת במיוחד.",
+            careInstructions: "כביסה קרה ב-30 מעלות, הפוכה. גיהוץ עדין לא על ההדפס.",
+            description: "חולצת הפרימיום של NORI מבד רך וקליל שמתאים בדיוק לאקלים הישראלי, עם תפרים צדדיים לגזרה מדויקת.",
+            isFeatured: true
+        ),
+        Product(
+            id: "sora-urban-fit-tee",
+            collection: .sora,
+            gender: .men,
+            category: .tees,
+            silhouette: .tee,
+            englishName: "SORA Urban Fit Tee",
+            hebrewTitle: "חולצת טי פרימיום בגזרה מדויקת",
+            printfulBlankModel: "Bella+Canvas 3001",
+            printfulProductId: 71,
+            priceNIS: 159,
+            estimatedCostNIS: 81,
+            colors: [.navy, .black, .heather, .offwhite],
+            fabricSummary: "כותנת Airlume פרימיום 142 גרם/מ״ר, מגע חלק ונושם.",
+            careInstructions: "כביסה הפוכה ב-30 מעלות, ללא הלבנה.",
+            description: "חולצת טי קלה ונושמת לגברים עם סמל SORA Studio 01 על החזה. נוחות מושלמת לימים חמים או כשכבת בסיס.",
+            isFeatured: false
+        ),
+
+        // 3. Oversize Heavy Tee (Comfort Colors 1717) — ₪179
+        Product(
+            id: "sora-boxy-heavy-tee",
+            collection: .sora,
+            gender: .unisex,
+            category: .oversize,
+            silhouette: .oversize,
+            englishName: "SORA Boxy Heavy Tee",
+            hebrewTitle: "חולצת אוברסייז כותנה כבדה",
+            printfulBlankModel: "Comfort Colors 1717",
+            printfulProductId: 586,
+            priceNIS: 179,
+            estimatedCostNIS: 93,
+            colors: [.olive, .black, .stone, .offwhite],
+            fabricSummary: "100% כותנה כבדה 207 גרם/מ״ר בצביעת Garment-Dyed למראה עשיר.",
+            careInstructions: "כביסה קרה עם צבעים דומים. ייבוש טבעי לשמירה על הגזרה.",
+            description: "חולצת האוברסייז המובילה של SORA — בד עבה ועמיד, צווארון מחוזק ונפילה משוחררת בסגנון רחוב עכשווי.",
+            isFeatured: true
+        ),
+        Product(
+            id: "nori-relaxed-drape-tee",
+            collection: .nori,
+            gender: .women,
+            category: .oversize,
+            silhouette: .oversize,
+            englishName: "NORI Relaxed Drape Tee",
+            hebrewTitle: "חולצת אוברסייז אלגנטית שטופה",
+            printfulBlankModel: "Comfort Colors 1717",
+            printfulProductId: 586,
+            priceNIS: 179,
+            estimatedCostNIS: 93,
+            colors: [.stone, .offwhite, .olive, .black],
+            fabricSummary: "100% כותנה שטופה וכבדה 207 גרם/מ״ר בגימור רך וטבעי.",
+            careInstructions: "כביסה קרה ב-30 מעלות, ללא מייבש.",
+            description: "נפילה משוחררת ונקייה בצבעי אדמה רגועים — המראה האלגנטי-קז׳ואל של NORI ליום שלם בעיר.",
+            isFeatured: true
+        ),
+
+        // 4. Everyday Crewneck Sweatshirt (Gildan 18000) — ₪209
+        Product(
+            id: "nori-minimal-crewneck",
+            collection: .nori,
+            gender: .women,
+            category: .sweatshirts,
+            silhouette: .crewneck,
+            englishName: "NORI Minimal Crewneck",
+            hebrewTitle: "סווטשירט צווארון עגול מינימליסטי",
+            printfulBlankModel: "Gildan 18000",
+            printfulProductId: 145,
+            priceNIS: 209,
+            estimatedCostNIS: 122,
+            colors: [.offwhite, .stone, .heather, .black],
+            fabricSummary: "50% כותנה, 50% פוליאסטר פליז רך 271 גרם/מ״ר עם ריב אלסטי.",
+            careInstructions: "כביסה ב-30 מעלות הפוכה, ייבוש בשכיבה או תלייה בצל.",
+            description: "סווטשירט רך ומחמם לערבים קרירים, בעיצוב נקי ללא כיסים בולטים ובגוונים רגועים.",
+            isFeatured: false
+        ),
+        Product(
+            id: "sora-daily-fleece-crew",
+            collection: .sora,
+            gender: .men,
+            category: .sweatshirts,
+            silhouette: .crewneck,
+            englishName: "SORA Daily Fleece Crew",
+            hebrewTitle: "סווטשירט פליז ליומיום",
+            printfulBlankModel: "Gildan 18000",
+            printfulProductId: 145,
+            priceNIS: 209,
+            estimatedCostNIS: 122,
+            colors: [.heather, .black, .navy, .olive],
+            fabricSummary: "תערובת כותנה ופליז עמידה בפני כדוריות, 271 גרם/מ״ר.",
+            careInstructions: "כביסה קרה ב-30 מעלות, ללא הלבנה.",
+            description: "סווטשירט יומיומי עמיד ונעים למגע, עם תפירה כפולה בכתפיים ובשרוולים למראה חד ומסודר.",
+            isFeatured: false
+        ),
+
+        // 5. Classic Hoodie (Gildan 18500) — ₪229
+        Product(
+            id: "sora-district-hoodie",
+            collection: .sora,
+            gender: .men,
+            category: .hoodies,
+            silhouette: .hoodie,
+            englishName: "SORA District Hoodie",
+            hebrewTitle: "קפוצ׳ון רחוב קלאסי",
+            printfulBlankModel: "Gildan 18500",
+            printfulProductId: 146,
+            priceNIS: 229,
+            estimatedCostNIS: 134,
+            colors: [.black, .heather, .olive, .navy],
+            fabricSummary: "50% כותנה, 50% פוליאסטר פליז 271 גרם/מ״ר, כיס קנגורו וקפוצ׳ון כפול.",
+            careInstructions: "כביסה הפוכה ב-30 מעלות, תלייה לייבוש.",
+            description: "קפוצ׳ון הדגל של SORA — חם, נוח ומעוצב עם סמל Studio 01 על החזה ובמחיר פטור ממכס.",
+            isFeatured: true
+        ),
+        Product(
+            id: "nori-soft-silhouette-hoodie",
+            collection: .nori,
+            gender: .women,
+            category: .hoodies,
+            silhouette: .hoodie,
+            englishName: "NORI Soft Silhouette Hoodie",
+            hebrewTitle: "קפוצ׳ון נקי ורך",
+            printfulBlankModel: "Gildan 18500",
+            printfulProductId: 146,
+            priceNIS: 229,
+            estimatedCostNIS: 134,
+            colors: [.stone, .offwhite, .black, .heather],
+            fabricSummary: "פליז רך מוברש מבפנים 271 גרם/מ״ר, שרוכים תואמי צבע.",
+            careInstructions: "כביסה עדינה ב-30 מעלות, הפוכה.",
+            description: "קפוצ׳ון אלגנטי ומחבק בצבעי שמנת ואבן — מושלם ליום קז׳ואל מוקפד.",
+            isFeatured: false
+        ),
+
+        // 6. Premium Hoodie (Cotton Heritage M2580) — ₪245
+        Product(
+            id: "sora-atelier-heavy-hoodie",
+            collection: .sora,
+            gender: .unisex,
+            category: .hoodies,
+            silhouette: .hoodie,
+            englishName: "SORA Atelier Heavy Hoodie",
+            hebrewTitle: "קפוצ׳ון כבד פרימיום",
+            printfulBlankModel: "Cotton Heritage M2580",
+            printfulProductId: 380,
+            priceNIS: 245,
+            estimatedCostNIS: 151,
+            colors: [.black, .olive, .stone, .navy],
+            fabricSummary: "100% פני כותנה סרוקה, פליז כבד 288 גרם/מ״ר בגזרה יוקרתית.",
+            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל.",
+            description: "הקפוצ׳ון האיכותי ביותר בקולקציה — בד עבה ומובנה עם קפוצ׳ון מעוצב היטב וגימור ברמת בוטיק.",
+            isFeatured: true
+        ),
+        Product(
+            id: "nori-signature-fleece-hoodie",
+            collection: .nori,
+            gender: .women,
+            category: .hoodies,
+            silhouette: .hoodie,
+            englishName: "NORI Signature Fleece Hoodie",
+            hebrewTitle: "קפוצ׳ון פרימיום בגימור קטיפתי",
+            printfulBlankModel: "Cotton Heritage M2580",
+            printfulProductId: 380,
+            priceNIS: 245,
+            estimatedCostNIS: 151,
+            colors: [.offwhite, .stone, .navy, .black],
+            fabricSummary: "פני 100% כותנה סרוקה רכה, פליז 288 גרם/מ״ר מבפנים.",
+            careInstructions: "כביסה קרה עדינה, אין להשתמש במייבש חם.",
+            description: "קפוצ׳ון החתימה של NORI — מרקם קטיפתי מבפנים, צורה נקייה מבחוץ ונשאר מתחת לרף הפטור ממכס בישראל.",
+            isFeatured: false
+        )
+    ]
+
+    static func product(byId id: String) -> Product? {
+        products.first { $0.id == id }
+    }
+
+    /// Verified centimeter size charts (chest width, body length, shoulder width in cm)
+    static func sizeChart(for silhouette: GarmentSilhouette) -> [SizeMeasurement] {
+        switch silhouette {
+        case .tee:
+            return [
+                SizeMeasurement(size: .s, chestCm: "46", lengthCm: "71", shoulderCm: "43"),
+                SizeMeasurement(size: .m, chestCm: "51", lengthCm: "74", shoulderCm: "47"),
+                SizeMeasurement(size: .l, chestCm: "56", lengthCm: "76", shoulderCm: "51"),
+                SizeMeasurement(size: .xl, chestCm: "61", lengthCm: "79", shoulderCm: "55"),
+                SizeMeasurement(size: .xxl, chestCm: "66", lengthCm: "81", shoulderCm: "59")
+            ]
+        case .oversize:
+            return [
+                SizeMeasurement(size: .s, chestCm: "49", lengthCm: "69", shoulderCm: "46"),
+                SizeMeasurement(size: .m, chestCm: "53", lengthCm: "72", shoulderCm: "50"),
+                SizeMeasurement(size: .l, chestCm: "58", lengthCm: "75", shoulderCm: "54"),
+                SizeMeasurement(size: .xl, chestCm: "63", lengthCm: "78", shoulderCm: "58"),
+                SizeMeasurement(size: .xxl, chestCm: "68", lengthCm: "80", shoulderCm: "62")
+            ]
+        case .crewneck:
+            return [
+                SizeMeasurement(size: .s, chestCm: "51", lengthCm: "69", shoulderCm: "50"),
+                SizeMeasurement(size: .m, chestCm: "56", lengthCm: "71", shoulderCm: "55"),
+                SizeMeasurement(size: .l, chestCm: "61", lengthCm: "74", shoulderCm: "60"),
+                SizeMeasurement(size: .xl, chestCm: "66", lengthCm: "76", shoulderCm: "65"),
+                SizeMeasurement(size: .xxl, chestCm: "71", lengthCm: "79", shoulderCm: "70")
+            ]
+        case .hoodie:
+            return [
+                SizeMeasurement(size: .s, chestCm: "52", lengthCm: "69", shoulderCm: "51"),
+                SizeMeasurement(size: .m, chestCm: "57", lengthCm: "71", shoulderCm: "56"),
+                SizeMeasurement(size: .l, chestCm: "62", lengthCm: "74", shoulderCm: "61"),
+                SizeMeasurement(size: .xl, chestCm: "67", lengthCm: "76", shoulderCm: "66"),
+                SizeMeasurement(size: .xxl, chestCm: "72", lengthCm: "79", shoulderCm: "71")
+            ]
+        }
+    }
+}

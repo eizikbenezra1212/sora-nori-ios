@@ -1,0 +1,76 @@
+name: iOS Screenshots
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  screenshots:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select latest stable Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build Debug for iOS Simulator
+        run: |
+          xcodebuild \
+            -project SoraNori.xcodeproj \
+            -scheme SoraNori \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Boot iPhone simulator
+        run: |
+          xcrun simctl list devices available
+          DEVICE=$(xcrun simctl list devices available | grep -E "iPhone 1[67] Pro \(" | head -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
+          if [ -z "$DEVICE" ]; then
+            DEVICE=$(xcrun simctl list devices available | grep -E "iPhone" | head -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
+          fi
+          echo "DEVICE=$DEVICE" >> "$GITHUB_ENV"
+          xcrun simctl boot "$DEVICE"
+          xcrun simctl bootstatus "$DEVICE" -b
+          xcrun simctl status_bar "$DEVICE" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
+
+      - name: Install app
+        run: |
+          APP=$(find build/Build/Products -name "SoraNori.app" -type d | head -1)
+          echo "APP=$APP"
+          xcrun simctl install "$DEVICE" "$APP"
+
+      - name: Capture screenshots
+        run: |
+          mkdir -p screenshots
+          capture() {
+            NAME="$1"; SCREEN="$2"
+            xcrun simctl terminate "$DEVICE" com.soranori.fashion || true
+            xcrun simctl launch "$DEVICE" com.soranori.fashion --screenshot-screen "$SCREEN"
+            sleep 5
+            xcrun simctl io "$DEVICE" screenshot "screenshots/$NAME.png"
+          }
+          capture 01_home home
+          capture 02_catalog catalog
+          capture 03_product_detail product_detail
+          capture 04_size_guide size_guide
+          capture 05_bag bag
+          ls -la screenshots
+
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: sora-nori-screenshots
+          path: screenshots/

@@ -1,0 +1,175 @@
+import SwiftUI
+
+struct HomeView: View {
+    @EnvironmentObject private var store: StoreManager
+    @State private var selectedGender: GenderFilter = .all
+    let onSelectProduct: (Product) -> Void
+
+    private var highlightedProducts: [Product] {
+        let filtered = CatalogData.products.filter { $0.gender.matches(selectedGender) }
+        let featured = filtered.filter { $0.isFeatured }
+        return featured.isEmpty ? Array(filtered.prefix(4)) : featured
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView(showsIndicators: false) {
+                VStack(alignment: .leading, spacing: 24) {
+                    editorialHeader
+                    trustStrip
+                    collectionsCarousel
+                    genderQuickFilter
+                    curatedSection
+                }
+                .padding(.horizontal, 16)
+                .padding(.top, 8)
+                .padding(.bottom, 28)
+            }
+            .background(EditorialTheme.alabaster.ignoresSafeArea())
+            .toolbar(.hidden, for: .navigationBar)
+        }
+    }
+
+    private var editorialHeader: some View {
+        VStack(alignment: .center, spacing: 6) {
+            Text("SORA NORI")
+                .font(.system(size: 28, weight: .regular, design: .serif))
+                .tracking(4.5)
+                .foregroundStyle(EditorialTheme.charcoal)
+                .frame(maxWidth: .infinity)
+
+            Text("אופנת רחוב ומינימליזם · גברים ונשים")
+                .font(.system(size: 13))
+                .foregroundStyle(EditorialTheme.taupe)
+        }
+        .padding(.vertical, 8)
+    }
+
+    private var trustStrip: some View {
+        HStack(spacing: 10) {
+            trustBadge(icon: "checkmark.shield", title: "פטור ממכס", subtitle: "כל הפריטים עד ₪249")
+            Divider().frame(height: 28)
+            trustBadge(icon: "shippingbox", title: "משלוח לישראל", subtitle: "7–13 ימי עסקים")
+            Divider().frame(height: 28)
+            trustBadge(icon: "ruler", title: "מידות בס״מ", subtitle: "טבלה מדויקת")
+        }
+        .padding(.vertical, 12)
+        .padding(.horizontal, 10)
+        .editorialCard(cornerRadius: 14)
+    }
+
+    private func trustBadge(icon: String, title: String, subtitle: String) -> some View {
+        VStack(spacing: 3) {
+            Image(systemName: icon)
+                .font(.system(size: 14, weight: .medium))
+                .foregroundStyle(EditorialTheme.sand)
+            Text(title)
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(EditorialTheme.charcoal)
+            Text(subtitle)
+                .font(.system(size: 10))
+                .foregroundStyle(EditorialTheme.taupe)
+                .lineLimit(1)
+                .minimumScaleFactor(0.85)
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    private var collectionsCarousel: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("שתי קולקציות, בית אופנה אחד")
+                .font(EditorialTheme.editorialTitle(20))
+                .foregroundStyle(EditorialTheme.charcoal)
+
+            HStack(spacing: 12) {
+                collectionCard(for: .sora)
+                collectionCard(for: .nori)
+            }
+        }
+    }
+
+    private func collectionCard(for collection: BrandCollection) -> some View {
+        Button {
+            store.openCatalog(collection: collection, gender: selectedGender)
+        } label: {
+            VStack(alignment: .leading, spacing: 0) {
+                Image(collection.heroImageName)
+                    .resizable()
+                    .aspectRatio(3 / 2, contentMode: .fill)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 118)
+                    .clipped()
+
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(collection.title)
+                        .font(.system(size: 17, weight: .medium, design: .serif))
+                        .tracking(2)
+                        .foregroundStyle(EditorialTheme.charcoal)
+                    Text(collection.hebrewSubtitle)
+                        .font(.system(size: 12))
+                        .foregroundStyle(EditorialTheme.taupe)
+                        .lineLimit(1)
+                    HStack(spacing: 4) {
+                        Text("לקולקציה")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(EditorialTheme.charcoal)
+                        Image(systemName: "chevron.left")
+                            .font(.system(size: 10, weight: .semibold))
+                            .foregroundStyle(EditorialTheme.sand)
+                    }
+                    .padding(.top, 4)
+                }
+                .padding(12)
+            }
+            .editorialCard(cornerRadius: 16)
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var genderQuickFilter: some View {
+        HStack(spacing: 10) {
+            ForEach(GenderFilter.allCases) { gender in
+                Button {
+                    withAnimation(.easeInOut(duration: 0.2)) {
+                        selectedGender = gender
+                    }
+                } label: {
+                    Text(gender.title)
+                        .font(.system(size: 14, weight: selectedGender == gender ? .semibold : .regular))
+                        .foregroundStyle(selectedGender == gender ? EditorialTheme.alabaster : EditorialTheme.charcoal)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 10)
+                        .background(
+                            Capsule()
+                                .fill(selectedGender == gender ? EditorialTheme.charcoal : EditorialTheme.stoneSurface)
+                        )
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+
+    private var curatedSection: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                Text("נבחרים מהקולקציות")
+                    .font(EditorialTheme.editorialTitle(20))
+                    .foregroundStyle(EditorialTheme.charcoal)
+                Spacer()
+                Button("לכל הקטלוג") {
+                    store.openCatalog(collection: nil, gender: selectedGender)
+                }
+                .font(.system(size: 13, weight: .medium))
+                .foregroundStyle(EditorialTheme.sand)
+            }
+
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)], spacing: 18) {
+                ForEach(highlightedProducts) { product in
+                    ProductCardView(product: product) {
+                        onSelectProduct(product)
+                    }
+                }
+            }
+        }
+    }
+}
