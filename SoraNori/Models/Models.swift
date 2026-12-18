@@ -2,38 +2,38 @@ import Foundation
 import SwiftUI
 
 enum BrandCollection: String, CaseIterable, Codable, Identifiable {
-    case sora
-    case nori
+    case street
+    case minimal
 
     var id: String { rawValue }
 
     var title: String {
         switch self {
-        case .sora: return "SORA"
-        case .nori: return "NORI"
+        case .street: return "OWN Street"
+        case .minimal: return "OWN Minimal"
         }
     }
 
     var hebrewSubtitle: String {
         switch self {
-        case .sora: return "אופנת רחוב ויומיום"
-        case .nori: return "אלגנטי ומינימליסטי"
+        case .street: return "אופנת רחוב ויומיום"
+        case .minimal: return "אלגנטי ומינימליסטי"
         }
     }
 
     var editorialDescription: String {
         switch self {
-        case .sora:
+        case .street:
             return "גזרות רחוב נקיות, בדי כותנה עמידים ונוחות יומיומית לגברים ולנשים."
-        case .nori:
+        case .minimal:
             return "קולקציית קפסולה מינימליסטית בגווני אבן, לבן שבור ושחור — אלגנטיות שקטה."
         }
     }
 
     var heroImageName: String {
         switch self {
-        case .sora: return "hero_sora"
-        case .nori: return "hero_nori"
+        case .street: return "hero_street"
+        case .minimal: return "hero_minimal"
         }
     }
 }

@@ -32,7 +32,7 @@ struct HomeView: View {
 
     private var editorialHeader: some View {
         VStack(alignment: .center, spacing: 6) {
-            Text("SORA NORI")
+            Text("OWN")
                 .font(.system(size: 28, weight: .regular, design: .serif))
                 .tracking(4.5)
                 .foregroundStyle(EditorialTheme.charcoal)
@@ -82,8 +82,8 @@ struct HomeView: View {
                 .foregroundStyle(EditorialTheme.charcoal)
 
             HStack(spacing: 12) {
-                collectionCard(for: .sora)
-                collectionCard(for: .nori)
+                collectionCard(for: .street)
+                collectionCard(for: .minimal)
             }
         }
     }

@@ -20,12 +20,12 @@ struct ProductCardView: View {
                         Text(product.collection.title)
                             .font(.system(size: 10, weight: .semibold, design: .serif))
                             .tracking(1.2)
-                            .foregroundStyle(product.collection == .sora ? EditorialTheme.alabaster : EditorialTheme.charcoal)
+                            .foregroundStyle(product.collection == .street ? EditorialTheme.alabaster : EditorialTheme.charcoal)
                             .padding(.horizontal, 8)
                             .padding(.vertical, 4)
                             .background(
                                 Capsule()
-                                    .fill(product.collection == .sora ? EditorialTheme.charcoal.opacity(0.88) : EditorialTheme.alabaster.opacity(0.92))
+                                    .fill(product.collection == .street ? EditorialTheme.charcoal.opacity(0.88) : EditorialTheme.alabaster.opacity(0.92))
                             )
 
                         Spacer()

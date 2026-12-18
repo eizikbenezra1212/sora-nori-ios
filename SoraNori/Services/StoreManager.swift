@@ -11,10 +11,10 @@ final class StoreManager: ObservableObject {
     @Published var catalogCollectionFilter: BrandCollection? = nil
     @Published var catalogGenderFilter: GenderFilter = .all
 
-    private let wishlistKey = "soranori_wishlist_v1"
-    private let cartKey = "soranori_cart_v1"
-    private let ordersKey = "soranori_orders_v1"
-    private let addressKey = "soranori_address_v1"
+    private let wishlistKey = "own_wishlist_v1"
+    private let cartKey = "own_cart_v1"
+    private let ordersKey = "own_orders_v1"
+    private let addressKey = "own_address_v1"
 
     init() {
         load()
@@ -97,7 +97,7 @@ final class StoreManager: ObservableObject {
                 unitPriceNIS: product.priceNIS
             )
         }
-        let code = "SN-\(Int.random(in: 1040...9890))"
+        let code = "OWN-\(Int.random(in: 1040...9890))"
         let order = OrderRecord(
             id: UUID(),
             orderNumber: code,
@@ -130,7 +130,7 @@ final class StoreManager: ObservableObject {
     func seedForScreenshotBag() {
         if cartItems.isEmpty {
             cartItems = [
-                CartItem(productId: "sora-boxy-heavy-tee", color: .olive, size: .l, quantity: 1)
+                CartItem(productId: "street-boxy-heavy-tee", color: .olive, size: .l, quantity: 1)
             ]
         }
         if shippingAddress.fullName.isEmpty {
@@ -146,7 +146,7 @@ final class StoreManager: ObservableObject {
             orders = [
                 OrderRecord(
                     id: UUID(),
-                    orderNumber: "SN-4821",
+                    orderNumber: "OWN-4821",
                     createdAt: Date().addingTimeInterval(-86400 * 2),
                     totalNIS: 229,
                     isCustomsFree: true,
@@ -155,7 +155,7 @@ final class StoreManager: ObservableObject {
                         OrderLineSnapshot(
                             id: UUID(),
                             hebrewTitle: "קפוצ׳ון רחוב קלאסי",
-                            collectionTitle: "SORA",
+                            collectionTitle: "OWN Street",
                             colorName: "שחור",
                             size: .l,
                             quantity: 1,
@@ -171,8 +171,8 @@ final class StoreManager: ObservableObject {
                 )
             ]
         }
-        wishlistIds.insert("nori-soft-cotton-tee")
-        wishlistIds.insert("sora-atelier-heavy-hoodie")
+        wishlistIds.insert("minimal-soft-cotton-tee")
+        wishlistIds.insert("street-atelier-heavy-hoodie")
     }
     #endif
 

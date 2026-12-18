@@ -1,0 +1,13 @@
+{
+  "images": [
+    {
+      "filename": "hero_minimal.png",
+      "idiom": "universal",
+      "scale": "2x"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

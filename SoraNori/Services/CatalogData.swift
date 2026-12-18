@@ -7,12 +7,12 @@ enum CatalogData {
     static let products: [Product] = [
         // 1. Classic Tee (Gildan 5000) — ₪139
         Product(
-            id: "sora-core-street-tee",
-            collection: .sora,
+            id: "street-core-tee",
+            collection: .street,
             gender: .men,
             category: .tees,
             silhouette: .tee,
-            englishName: "SORA Core Street Tee",
+            englishName: "OWN Street Core Tee",
             hebrewTitle: "חולצת טי רחוב קלאסית",
             printfulBlankModel: "Gildan 5000",
             printfulProductId: 438,
@@ -21,16 +21,16 @@ enum CatalogData {
             colors: [.black, .offwhite, .stone, .olive],
             fabricSummary: "100% כותנה סרוקה במשקל 180 גרם/מ״ר, עמידה בכביסות.",
             careInstructions: "כביסה הפוכה ב-30 מעלות. אין לייבש במייבש בחום גבוה.",
-            description: "טי-שירט יומיומית בקו נקי עם הדפס SORA מינימליסטי על החזה. יושבת בצורה מחמיאה ומדויקת לכל שעות היום.",
+            description: "טי-שירט יומיומית בקו נקי עם הדפס OWN מינימליסטי על החזה. יושבת בצורה מחמיאה ומדויקת לכל שעות היום.",
             isFeatured: true
         ),
         Product(
-            id: "nori-studio-essential-tee",
-            collection: .nori,
+            id: "minimal-studio-essential-tee",
+            collection: .minimal,
             gender: .women,
             category: .tees,
             silhouette: .tee,
-            englishName: "NORI Studio Essential Tee",
+            englishName: "OWN Minimal Studio Essential Tee",
             hebrewTitle: "חולצת טי נקייה ליומיום",
             printfulBlankModel: "Gildan 5000",
             printfulProductId: 438,
@@ -39,18 +39,18 @@ enum CatalogData {
             colors: [.offwhite, .stone, .black, .navy],
             fabricSummary: "100% כותנה איכותית 180 גרם/מ״ר, מגע יציב ונעים.",
             careInstructions: "כביסה עדינה ב-30 מעלות, ייבוש בצל.",
-            description: "בסיס מלתחה נקי בקולקציית NORI עם טיפוגרפיה עדינה במרכז החזה — משתלבת בקלות עם ג׳ינס או בלייזר.",
+            description: "בסיס מלתחה נקי בקולקציית OWN Minimal עם טיפוגרפיה עדינה במרכז החזה — משתלבת בקלות עם ג׳ינס או בלייזר.",
             isFeatured: false
         ),
 
         // 2. Premium Tee (Bella+Canvas 3001) — ₪159
         Product(
-            id: "nori-soft-cotton-tee",
-            collection: .nori,
+            id: "minimal-soft-cotton-tee",
+            collection: .minimal,
             gender: .women,
             category: .tees,
             silhouette: .tee,
-            englishName: "NORI Soft Cotton Tee",
+            englishName: "OWN Minimal Soft Cotton Tee",
             hebrewTitle: "חולצת טי כותנה רכה פרימיום",
             printfulBlankModel: "Bella+Canvas 3001",
             printfulProductId: 71,
@@ -59,16 +59,16 @@ enum CatalogData {
             colors: [.stone, .offwhite, .black, .heather],
             fabricSummary: "100% כותנת Airlume סרוקה וטוויה לטבעות, רכה ונושמת במיוחד.",
             careInstructions: "כביסה קרה ב-30 מעלות, הפוכה. גיהוץ עדין לא על ההדפס.",
-            description: "חולצת הפרימיום של NORI מבד רך וקליל שמתאים בדיוק לאקלים הישראלי, עם תפרים צדדיים לגזרה מדויקת.",
+            description: "חולצת הפרימיום של OWN Minimal מבד רך וקליל שמתאים בדיוק לאקלים הישראלי, עם תפרים צדדיים לגזרה מדויקת.",
             isFeatured: true
         ),
         Product(
-            id: "sora-urban-fit-tee",
-            collection: .sora,
+            id: "street-urban-fit-tee",
+            collection: .street,
             gender: .men,
             category: .tees,
             silhouette: .tee,
-            englishName: "SORA Urban Fit Tee",
+            englishName: "OWN Street Urban Fit Tee",
             hebrewTitle: "חולצת טי פרימיום בגזרה מדויקת",
             printfulBlankModel: "Bella+Canvas 3001",
             printfulProductId: 71,
@@ -77,18 +77,18 @@ enum CatalogData {
             colors: [.navy, .black, .heather, .offwhite],
             fabricSummary: "כותנת Airlume פרימיום 142 גרם/מ״ר, מגע חלק ונושם.",
             careInstructions: "כביסה הפוכה ב-30 מעלות, ללא הלבנה.",
-            description: "חולצת טי קלה ונושמת לגברים עם סמל SORA Studio 01 על החזה. נוחות מושלמת לימים חמים או כשכבת בסיס.",
+            description: "חולצת טי קלה ונושמת לגברים עם סמל OWN Street על החזה. נוחות מושלמת לימים חמים או כשכבת בסיס.",
             isFeatured: false
         ),
 
         // 3. Oversize Heavy Tee (Comfort Colors 1717) — ₪179
         Product(
-            id: "sora-boxy-heavy-tee",
-            collection: .sora,
+            id: "street-boxy-heavy-tee",
+            collection: .street,
             gender: .unisex,
             category: .oversize,
             silhouette: .oversize,
-            englishName: "SORA Boxy Heavy Tee",
+            englishName: "OWN Street Boxy Heavy Tee",
             hebrewTitle: "חולצת אוברסייז כותנה כבדה",
             printfulBlankModel: "Comfort Colors 1717",
             printfulProductId: 586,
@@ -97,16 +97,16 @@ enum CatalogData {
             colors: [.olive, .black, .stone, .offwhite],
             fabricSummary: "100% כותנה כבדה 207 גרם/מ״ר בצביעת Garment-Dyed למראה עשיר.",
             careInstructions: "כביסה קרה עם צבעים דומים. ייבוש טבעי לשמירה על הגזרה.",
-            description: "חולצת האוברסייז המובילה של SORA — בד עבה ועמיד, צווארון מחוזק ונפילה משוחררת בסגנון רחוב עכשווי.",
+            description: "חולצת האוברסייז המובילה של OWN Street — בד עבה ועמיד, צווארון מחוזק ונפילה משוחררת בסגנון רחוב עכשווי.",
             isFeatured: true
         ),
         Product(
-            id: "nori-relaxed-drape-tee",
-            collection: .nori,
+            id: "minimal-relaxed-drape-tee",
+            collection: .minimal,
             gender: .women,
             category: .oversize,
             silhouette: .oversize,
-            englishName: "NORI Relaxed Drape Tee",
+            englishName: "OWN Minimal Relaxed Drape Tee",
             hebrewTitle: "חולצת אוברסייז אלגנטית שטופה",
             printfulBlankModel: "Comfort Colors 1717",
             printfulProductId: 586,
@@ -115,18 +115,18 @@ enum CatalogData {
             colors: [.stone, .offwhite, .olive, .black],
             fabricSummary: "100% כותנה שטופה וכבדה 207 גרם/מ״ר בגימור רך וטבעי.",
             careInstructions: "כביסה קרה ב-30 מעלות, ללא מייבש.",
-            description: "נפילה משוחררת ונקייה בצבעי אדמה רגועים — המראה האלגנטי-קז׳ואל של NORI ליום שלם בעיר.",
+            description: "נפילה משוחררת ונקייה בצבעי אדמה רגועים — המראה האלגנטי-קז׳ואל של OWN Minimal ליום שלם בעיר.",
             isFeatured: true
         ),
 
         // 4. Everyday Crewneck Sweatshirt (Gildan 18000) — ₪209
         Product(
-            id: "nori-minimal-crewneck",
-            collection: .nori,
+            id: "minimal-crewneck",
+            collection: .minimal,
             gender: .women,
             category: .sweatshirts,
             silhouette: .crewneck,
-            englishName: "NORI Minimal Crewneck",
+            englishName: "OWN Minimal Crewneck",
             hebrewTitle: "סווטשירט צווארון עגול מינימליסטי",
             printfulBlankModel: "Gildan 18000",
             printfulProductId: 145,
@@ -139,12 +139,12 @@ enum CatalogData {
             isFeatured: false
         ),
         Product(
-            id: "sora-daily-fleece-crew",
-            collection: .sora,
+            id: "street-daily-fleece-crew",
+            collection: .street,
             gender: .men,
             category: .sweatshirts,
             silhouette: .crewneck,
-            englishName: "SORA Daily Fleece Crew",
+            englishName: "OWN Street Daily Fleece Crew",
             hebrewTitle: "סווטשירט פליז ליומיום",
             printfulBlankModel: "Gildan 18000",
             printfulProductId: 145,
@@ -159,12 +159,12 @@ enum CatalogData {
 
         // 5. Classic Hoodie (Gildan 18500) — ₪229
         Product(
-            id: "sora-district-hoodie",
-            collection: .sora,
+            id: "street-district-hoodie",
+            collection: .street,
             gender: .men,
             category: .hoodies,
             silhouette: .hoodie,
-            englishName: "SORA District Hoodie",
+            englishName: "OWN Street District Hoodie",
             hebrewTitle: "קפוצ׳ון רחוב קלאסי",
             printfulBlankModel: "Gildan 18500",
             printfulProductId: 146,
@@ -173,16 +173,16 @@ enum CatalogData {
             colors: [.black, .heather, .olive, .navy],
             fabricSummary: "50% כותנה, 50% פוליאסטר פליז 271 גרם/מ״ר, כיס קנגורו וקפוצ׳ון כפול.",
             careInstructions: "כביסה הפוכה ב-30 מעלות, תלייה לייבוש.",
-            description: "קפוצ׳ון הדגל של SORA — חם, נוח ומעוצב עם סמל Studio 01 על החזה ובמחיר פטור ממכס.",
+            description: "קפוצ׳ון הדגל של OWN Street — חם, נוח ומעוצב עם סמל OWN Street על החזה ובמחיר פטור ממכס.",
             isFeatured: true
         ),
         Product(
-            id: "nori-soft-silhouette-hoodie",
-            collection: .nori,
+            id: "minimal-soft-silhouette-hoodie",
+            collection: .minimal,
             gender: .women,
             category: .hoodies,
             silhouette: .hoodie,
-            englishName: "NORI Soft Silhouette Hoodie",
+            englishName: "OWN Minimal Soft Silhouette Hoodie",
             hebrewTitle: "קפוצ׳ון נקי ורך",
             printfulBlankModel: "Gildan 18500",
             printfulProductId: 146,
@@ -197,12 +197,12 @@ enum CatalogData {
 
         // 6. Premium Hoodie (Cotton Heritage M2580) — ₪245
         Product(
-            id: "sora-atelier-heavy-hoodie",
-            collection: .sora,
+            id: "street-atelier-heavy-hoodie",
+            collection: .street,
             gender: .unisex,
             category: .hoodies,
             silhouette: .hoodie,
-            englishName: "SORA Atelier Heavy Hoodie",
+            englishName: "OWN Street Atelier Heavy Hoodie",
             hebrewTitle: "קפוצ׳ון כבד פרימיום",
             printfulBlankModel: "Cotton Heritage M2580",
             printfulProductId: 380,
@@ -215,12 +215,12 @@ enum CatalogData {
             isFeatured: true
         ),
         Product(
-            id: "nori-signature-fleece-hoodie",
-            collection: .nori,
+            id: "minimal-signature-fleece-hoodie",
+            collection: .minimal,
             gender: .women,
             category: .hoodies,
             silhouette: .hoodie,
-            englishName: "NORI Signature Fleece Hoodie",
+            englishName: "OWN Minimal Signature Fleece Hoodie",
             hebrewTitle: "קפוצ׳ון פרימיום בגימור קטיפתי",
             printfulBlankModel: "Cotton Heritage M2580",
             printfulProductId: 380,
@@ -229,7 +229,7 @@ enum CatalogData {
             colors: [.offwhite, .stone, .navy, .black],
             fabricSummary: "פני 100% כותנה סרוקה רכה, פליז 288 גרם/מ״ר מבפנים.",
             careInstructions: "כביסה קרה עדינה, אין להשתמש במייבש חם.",
-            description: "קפוצ׳ון החתימה של NORI — מרקם קטיפתי מבפנים, צורה נקייה מבחוץ ונשאר מתחת לרף הפטור ממכס בישראל.",
+            description: "קפוצ׳ון החתימה של OWN Minimal — מרקם קטיפתי מבפנים, צורה נקייה מבחוץ ונשאר מתחת לרף הפטור ממכס בישראל.",
             isFeatured: false
         )
     ]
