@@ -119,7 +119,7 @@ struct BagView: View {
             ForEach(store.cartItems) { item in
                 if let product = CatalogData.product(byId: item.productId) {
                     HStack(spacing: 12) {
-                        Image(product.backArtworkAssetName ?? product.imageName(for: item.color))
+                        Image(product.imageName(for: item.color))
                             .resizable()
                             .aspectRatio(4 / 5, contentMode: .fill)
                             .frame(width: 72, height: 90)

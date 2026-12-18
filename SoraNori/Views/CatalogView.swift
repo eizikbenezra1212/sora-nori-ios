@@ -78,6 +78,9 @@ struct CatalogView: View {
             .background(EditorialTheme.alabaster.ignoresSafeArea())
             .navigationTitle("קטלוג")
             .navigationBarTitleDisplayMode(.inline)
+            .onAppear {
+                if let c = store.screenshotCategory { selectedCategory = c }
+            }
             .onChange(of: store.catalogCollectionFilter) { _, _ in
                 if let cat = selectedCategory, !availableCategories.contains(cat) {
                     selectedCategory = nil

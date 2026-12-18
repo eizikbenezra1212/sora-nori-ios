@@ -76,6 +76,11 @@ struct SizeGuideView: View {
                 silhouetteChip(.hoodie, "קפוצ׳ון")
                 silhouetteChip(.leggings, "טייץ גבוה")
                 silhouetteChip(.joggers, "טרנינג נשים")
+                silhouetteChip(.sweatpants, "טרנינג כבד")
+                silhouetteChip(.cargo, "קרגו")
+                silhouetteChip(.chino, "צ׳ינו")
+                silhouetteChip(.shorts, "שורט")
+                silhouetteChip(.widePants, "מכנסיים רחבים")
             }
         }
     }

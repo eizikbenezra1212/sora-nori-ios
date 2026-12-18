@@ -4,7 +4,6 @@ import SwiftUI
 enum BrandCollection: String, CaseIterable, Codable, Identifiable {
     case street
     case minimal
-    case graphic
 
     var id: String { rawValue }
 
@@ -12,7 +11,6 @@ enum BrandCollection: String, CaseIterable, Codable, Identifiable {
         switch self {
         case .street: return "ZQ Street"
         case .minimal: return "ZQ Minimal"
-        case .graphic: return "ZQ Graphic"
         }
     }
 
@@ -20,7 +18,6 @@ enum BrandCollection: String, CaseIterable, Codable, Identifiable {
         switch self {
         case .street: return "אופנת רחוב ויומיום"
         case .minimal: return "אלגנטי ומינימליסטי"
-        case .graphic: return "מהדורת הדפסי גב אומנותיים"
         }
     }
 
@@ -30,8 +27,6 @@ enum BrandCollection: String, CaseIterable, Codable, Identifiable {
             return "גזרות רחוב נקיות, בדי כותנה עמידים ונוחות יומיומית לגברים ולנשים."
         case .minimal:
             return "קולקציית קפסולה מינימליסטית בגווני אבן, לבן שבור ושחור — אלגנטיות שקטה."
-        case .graphic:
-            return "קפוצ׳ונים במהדורה מיוחדת: רקמת ZQ בולטת בחזה שמאל + הדפס DTG פרימיום בגב על פליז כבד."
         }
     }
 
@@ -39,7 +34,6 @@ enum BrandCollection: String, CaseIterable, Codable, Identifiable {
         switch self {
         case .street: return "hero_street"
         case .minimal: return "hero_minimal"
-        case .graphic: return "graphic_01_wing"
         }
     }
 
@@ -48,7 +42,6 @@ enum BrandCollection: String, CaseIterable, Codable, Identifiable {
         switch self {
         case .street: return "חוט כסוף מטאלי"
         case .minimal: return "חוט טונאלי בגוון הבד"
-        case .graphic: return "הדפס DTG"
         }
     }
 }
@@ -108,7 +101,7 @@ enum GarmentCategory: String, CaseIterable, Codable, Identifiable {
         case .cropsAndTanks: return "קרופ וגופיות"
         case .sweatshirts: return "סווטשירטים"
         case .hoodies: return "קפוצ׳ונים"
-        case .bottoms: return "טייץ ומכנסיים"
+        case .bottoms: return "מכנסיים"
         }
     }
 }
@@ -124,9 +117,14 @@ enum GarmentSilhouette: String, Codable {
     case croppedSweatshirt
     case leggings
     case joggers
+    case sweatpants
+    case cargo
+    case chino
+    case shorts
+    case widePants
 
     var isBottom: Bool {
-        self == .leggings || self == .joggers
+        [.leggings, .joggers, .sweatpants, .cargo, .chino, .shorts, .widePants].contains(self)
     }
 
     var fitNote: String {
@@ -141,6 +139,11 @@ enum GarmentSilhouette: String, Codable {
         case .croppedSweatshirt: return "סווטשירט קרופ רך עם כתף נופלת וגזרה מודרנית (Relaxed Cropped Fit)"
         case .leggings: return "טייץ גבוה ומעצב עם חגורת מותן רחבה ואחיזה נוחה (High-Waisted Sculpting Fit)"
         case .joggers: return "מכנסי טרנינג בגזרה נשית מרווחת עם מותן גבוה וגומי בקרסול (Relaxed Tapered Fit)"
+        case .sweatpants: return "מכנסי טרנינג כבדים בגזרת אוברסייז מרווחת עם מותן אלסטי ושרוך (Oversized Heavyweight Fit)"
+        case .cargo: return "מכנסי קרגו מינימליסטיים בגזרה ישרה עם כיסי צד נקיים (Straight Cargo Fit)"
+        case .chino: return "מכנסי צ׳ינו אלגנטיים בגזרה ישרה ומחויטת (Tailored Straight Fit)"
+        case .shorts: return "מכנסי שורט מכותנה כבדה באורך ברך עם מותן אלסטי ושרוך (Relaxed Knee-Length Fit)"
+        case .widePants: return "מכנסיים רחבים אלגנטיים לנשים עם מותן גבוה וקפל קדמי (High-Waisted Wide-Leg Fit)"
         }
     }
 }
@@ -216,19 +219,11 @@ struct Product: Identifiable, Codable, Hashable {
     let careInstructions: String
     let description: String
     let isFeatured: Bool
-    /// Back-artwork asset for ZQ Graphic Edition hoodies (nil for regular products)
-    var backArtworkAssetName: String? = nil
-
     var primaryColor: GarmentColor {
         colors.first ?? .black
     }
 
-    var isGraphicEdition: Bool { backArtworkAssetName != nil }
-
     var embroiderySpec: String {
-        if isGraphicEdition {
-            return "רקמת ZQ בולטת בחזה שמאל + הדפס DTG פרימיום בגב על פליז כבד"
-        }
         if silhouette.isBottom {
             return "רקמה בולטת (3D Embroidery) עדינה במותן/ירך שמאל — לוגו ZQ ב\(collection.embroideryThread)"
         }
@@ -237,15 +232,12 @@ struct Product: Identifiable, Codable, Hashable {
 
     /// Front view photo of the garment in the chosen color
     func imageName(for color: GarmentColor) -> String {
-        if isGraphicEdition {
-            return "garment_street_hoodie_\(color.rawValue)"
-        }
         return "garment_\(collection.rawValue)_\(silhouette.rawValue)_\(color.rawValue)"
     }
 
-    /// Image shown on product cards: back artwork for Graphic Edition, front otherwise
+    /// Image shown on product cards
     var cardImageName: String {
-        backArtworkAssetName ?? imageName(for: primaryColor)
+        imageName(for: primaryColor)
     }
 }
 

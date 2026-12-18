@@ -10,6 +10,8 @@ final class StoreManager: ObservableObject {
     @Published var selectedTab: Int = 0
     @Published var catalogCollectionFilter: BrandCollection? = nil
     @Published var catalogGenderFilter: GenderFilter = .all
+    /// Category preselected for automated screenshots (nil in normal use)
+    var screenshotCategory: GarmentCategory? = nil
 
     private let wishlistKey = "zq_wishlist_v1"
     private let cartKey = "zq_cart_v1"
