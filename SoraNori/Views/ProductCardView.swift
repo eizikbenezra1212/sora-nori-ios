@@ -9,7 +9,7 @@ struct ProductCardView: View {
         Button(action: onTap) {
             VStack(alignment: .leading, spacing: 8) {
                 ZStack(alignment: .topLeading) {
-                    Image(product.imageName(for: product.primaryColor))
+                    Image(product.cardImageName)
                         .resizable()
                         .aspectRatio(4 / 5, contentMode: .fill)
                         .frame(maxWidth: .infinity)
@@ -20,12 +20,12 @@ struct ProductCardView: View {
                         Text(product.collection.title)
                             .font(.system(size: 10, weight: .semibold, design: .serif))
                             .tracking(1.2)
-                            .foregroundStyle(product.collection == .street ? EditorialTheme.alabaster : EditorialTheme.charcoal)
+                            .foregroundStyle(product.collection == .minimal ? EditorialTheme.charcoal : EditorialTheme.alabaster)
                             .padding(.horizontal, 8)
                             .padding(.vertical, 4)
                             .background(
                                 Capsule()
-                                    .fill(product.collection == .street ? EditorialTheme.charcoal.opacity(0.88) : EditorialTheme.alabaster.opacity(0.92))
+                                    .fill(product.collection == .minimal ? EditorialTheme.alabaster.opacity(0.92) : EditorialTheme.charcoal.opacity(0.88))
                             )
 
                         Spacer()
@@ -70,7 +70,7 @@ struct ProductCardView: View {
                     HStack(spacing: 4) {
                         Image(systemName: "sparkles")
                             .font(.system(size: 9))
-                        Text("רקמת 3D בצד החזה")
+                        Text(product.isGraphicEdition ? "הדפס DTG בגב ובחזית" : "רקמת 3D בצד החזה")
                             .font(.system(size: 10, weight: .medium))
                             .lineLimit(1)
                     }

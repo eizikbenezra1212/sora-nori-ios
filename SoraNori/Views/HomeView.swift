@@ -77,7 +77,7 @@ struct HomeView: View {
 
     private var collectionsCarousel: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("שתי קולקציות, בית אופנה אחד")
+            Text("שלוש קולקציות, בית אופנה אחד")
                 .font(EditorialTheme.editorialTitle(20))
                 .foregroundStyle(EditorialTheme.charcoal)
 
@@ -85,7 +85,49 @@ struct HomeView: View {
                 collectionCard(for: .street)
                 collectionCard(for: .minimal)
             }
+            graphicEditionBanner
         }
+    }
+
+    private var graphicEditionBanner: some View {
+        Button {
+            store.openCatalog(collection: .graphic, gender: selectedGender)
+        } label: {
+            HStack(spacing: 0) {
+                Image(BrandCollection.graphic.heroImageName)
+                    .resizable()
+                    .aspectRatio(contentMode: .fill)
+                    .frame(width: 118, height: 124)
+                    .clipped()
+
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("ZQ Graphic Edition")
+                        .font(.system(size: 17, weight: .medium, design: .serif))
+                        .tracking(1.5)
+                        .foregroundStyle(EditorialTheme.charcoal)
+                    Text(BrandCollection.graphic.hebrewSubtitle)
+                        .font(.system(size: 12))
+                        .foregroundStyle(EditorialTheme.taupe)
+                        .lineLimit(1)
+                    Text("12 קפוצ׳ונים · הדפס גב אומנותי")
+                        .font(.system(size: 11))
+                        .foregroundStyle(EditorialTheme.sand)
+                    HStack(spacing: 4) {
+                        Text("לקולקציה")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(EditorialTheme.charcoal)
+                        Image(systemName: "chevron.left")
+                            .font(.system(size: 10, weight: .semibold))
+                            .foregroundStyle(EditorialTheme.sand)
+                    }
+                    .padding(.top, 2)
+                }
+                .padding(12)
+                Spacer(minLength: 0)
+            }
+            .editorialCard(cornerRadius: 16)
+        }
+        .buttonStyle(.plain)
     }
 
     private func collectionCard(for collection: BrandCollection) -> some View {

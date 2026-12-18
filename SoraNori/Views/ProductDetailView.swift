@@ -10,6 +10,7 @@ struct ProductDetailView: View {
     @State private var selectedSize: GarmentSize = .m
     @State private var showSizeGuide: Bool = false
     @State private var addedToast: Bool = false
+    @State private var showBackArtwork: Bool = true
 
     init(product: Product, initialShowSizeGuide: Bool = false) {
         self.product = product
@@ -68,8 +69,15 @@ struct ProductDetailView: View {
         }
     }
 
+    private var heroImageName: String {
+        if let back = product.backArtworkAssetName, showBackArtwork {
+            return back
+        }
+        return product.imageName(for: selectedColor)
+    }
+
     private var garmentHero: some View {
-        Image(product.imageName(for: selectedColor))
+        Image(heroImageName)
             .resizable()
             .aspectRatio(4 / 5, contentMode: .fill)
             .frame(maxWidth: .infinity)
@@ -80,6 +88,39 @@ struct ProductDetailView: View {
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
                     .stroke(EditorialTheme.hairline, lineWidth: 1)
             )
+            .overlay(alignment: .bottom) {
+                if product.isGraphicEdition {
+                    sideToggle
+                        .padding(.bottom, 10)
+                }
+            }
+            .id(heroImageName)
+    }
+
+    private var sideToggle: some View {
+        HStack(spacing: 4) {
+            sideButton(title: "גב", back: true)
+            sideButton(title: "חזית", back: false)
+        }
+        .padding(4)
+        .background(Capsule().fill(EditorialTheme.alabaster.opacity(0.94)))
+        .overlay(Capsule().stroke(EditorialTheme.hairline, lineWidth: 1))
+    }
+
+    private func sideButton(title: String, back: Bool) -> some View {
+        Button {
+            withAnimation(.easeInOut(duration: 0.2)) {
+                showBackArtwork = back
+            }
+        } label: {
+            Text(title)
+                .font(.system(size: 13, weight: showBackArtwork == back ? .semibold : .regular))
+                .foregroundStyle(showBackArtwork == back ? EditorialTheme.alabaster : EditorialTheme.charcoal)
+                .padding(.horizontal, 18)
+                .padding(.vertical, 6)
+                .background(Capsule().fill(showBackArtwork == back ? EditorialTheme.charcoal : Color.clear))
+        }
+        .buttonStyle(.plain)
     }
 
     private var titleAndPrice: some View {
@@ -226,7 +267,7 @@ struct ProductDetailView: View {
                     .font(.system(size: 14))
                     .foregroundStyle(EditorialTheme.taupe)
                 Divider()
-                detailRow(title: "לוגו ורקמה", value: product.embroiderySpec)
+                detailRow(title: product.isGraphicEdition ? "הדפס ולוגו" : "לוגו ורקמה", value: product.embroiderySpec)
                 detailRow(title: "הרכב בד", value: product.fabricSummary)
                 detailRow(title: "טיפול וכביסה", value: product.careInstructions)
                 detailRow(title: "דגם בסיס", value: product.printfulBlankModel)

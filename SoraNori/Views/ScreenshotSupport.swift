@@ -7,6 +7,8 @@ enum ScreenshotScreen: String {
     case product_detail
     case size_guide
     case bag
+    case graphic_detail
+    case graphic_catalog
 }
 
 enum ScreenshotLaunch {
@@ -34,11 +36,20 @@ struct ScreenshotRootView: View {
                 SizeGuideView(silhouette: .oversize, garmentName: "חולצת אוברסייז כותנה כבדה")
             case .bag:
                 tabShell(selection: 3)
+            case .graphic_detail:
+                if let p = CatalogData.product(byId: "graphic-wing") {
+                    ProductDetailView(product: p)
+                }
+            case .graphic_catalog:
+                tabShell(selection: 1)
             }
         }
         .onAppear {
             if screen == .bag {
                 store.seedForScreenshotBag()
+            }
+            if screen == .graphic_catalog {
+                store.catalogCollectionFilter = .graphic
             }
         }
         .environment(\.layoutDirection, .rightToLeft)

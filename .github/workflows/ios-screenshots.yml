@@ -67,7 +67,25 @@ jobs:
           capture 03_product_detail product_detail
           capture 04_size_guide size_guide
           capture 05_bag bag
+          capture 06_graphic_detail graphic_detail
+          capture 07_graphic_catalog graphic_catalog
           ls -la screenshots
+
+      - name: Collect simulator diagnostics
+        if: always()
+        run: |
+          mkdir -p diagnostics
+          xcrun simctl spawn "$DEVICE" log show --last 6m --predicate 'process == "SoraNori"' --style compact > diagnostics/app.log 2>&1 || true
+          ls -la ~/Library/Logs/DiagnosticReports/ > diagnostics/reports.txt 2>&1 || true
+          cp ~/Library/Logs/DiagnosticReports/* diagnostics/ 2>/dev/null || true
+
+      - name: Upload diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sora-nori-diagnostics
+          path: diagnostics/
+          if-no-files-found: ignore
 
       - name: Upload screenshots
         uses: actions/upload-artifact@v4
