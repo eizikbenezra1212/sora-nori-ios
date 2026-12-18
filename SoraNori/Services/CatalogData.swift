@@ -21,7 +21,7 @@ enum CatalogData {
             colors: [.black, .offwhite, .stone, .olive],
             fabricSummary: "100% כותנה סרוקה במשקל 180 גרם/מ״ר, עמידה בכביסות.",
             careInstructions: "כביסה הפוכה ב-30 מעלות. אין לייבש במייבש בחום גבוה.",
-            description: "טי-שירט יומיומית בקו נקי עם הדפס OWN מינימליסטי על החזה. יושבת בצורה מחמיאה ומדויקת לכל שעות היום.",
+            description: "טי-שירט יומיומית בקו נקי עם לוגו OWN קטן ועדין בצד שמאל של החזה. יושבת בצורה מחמיאה ומדויקת לכל שעות היום.",
             isFeatured: true
         ),
         Product(
@@ -39,7 +39,7 @@ enum CatalogData {
             colors: [.offwhite, .stone, .black, .navy],
             fabricSummary: "100% כותנה איכותית 180 גרם/מ״ר, מגע יציב ונעים.",
             careInstructions: "כביסה עדינה ב-30 מעלות, ייבוש בצל.",
-            description: "בסיס מלתחה נקי בקולקציית OWN Minimal עם טיפוגרפיה עדינה במרכז החזה — משתלבת בקלות עם ג׳ינס או בלייזר.",
+            description: "בסיס מלתחה נקי בקולקציית OWN Minimal עם לוגו OWN עדין וקטן בצד שמאל של החזה — משתלבת בקלות עם ג׳ינס או בלייזר.",
             isFeatured: false
         ),
 
@@ -77,7 +77,7 @@ enum CatalogData {
             colors: [.navy, .black, .heather, .offwhite],
             fabricSummary: "כותנת Airlume פרימיום 142 גרם/מ״ר, מגע חלק ונושם.",
             careInstructions: "כביסה הפוכה ב-30 מעלות, ללא הלבנה.",
-            description: "חולצת טי קלה ונושמת לגברים עם סמל OWN Street על החזה. נוחות מושלמת לימים חמים או כשכבת בסיס.",
+            description: "חולצת טי קלה ונושמת לגברים עם לוגו OWN קטן ועדין בצד שמאל של החזה. נוחות מושלמת לימים חמים או כשכבת בסיס.",
             isFeatured: false
         ),
 
@@ -173,7 +173,7 @@ enum CatalogData {
             colors: [.black, .heather, .olive, .navy],
             fabricSummary: "50% כותנה, 50% פוליאסטר פליז 271 גרם/מ״ר, כיס קנגורו וקפוצ׳ון כפול.",
             careInstructions: "כביסה הפוכה ב-30 מעלות, תלייה לייבוש.",
-            description: "קפוצ׳ון הדגל של OWN Street — חם, נוח ומעוצב עם סמל OWN Street על החזה ובמחיר פטור ממכס.",
+            description: "קפוצ׳ון הדגל של OWN Street — חם, נוח ומעוצב עם לוגו OWN קטן ועדין בצד שמאל של החזה ובמחיר פטור ממכס.",
             isFeatured: true
         ),
         Product(
