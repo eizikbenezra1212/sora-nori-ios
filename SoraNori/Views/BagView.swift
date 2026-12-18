@@ -49,7 +49,7 @@ struct BagView: View {
             Text("הסל שלך ריק")
                 .font(EditorialTheme.editorialTitle(20))
                 .foregroundStyle(EditorialTheme.charcoal)
-            Text("הוסיפו פריטים מקולקציות OWN Street ו-OWN Minimal — כל פריט בודד מתחת לרף הפטור ממכס.")
+            Text("הוסיפו פריטים מקולקציות ZQ Street ו-ZQ Minimal — כל פריט בודד מתחת לרף הפטור ממכס.")
                 .font(.system(size: 13))
                 .foregroundStyle(EditorialTheme.taupe)
                 .multilineTextAlignment(.center)

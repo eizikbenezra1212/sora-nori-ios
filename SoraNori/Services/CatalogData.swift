@@ -12,7 +12,7 @@ enum CatalogData {
             gender: .men,
             category: .tees,
             silhouette: .tee,
-            englishName: "OWN Street Core Tee",
+            englishName: "ZQ Street Core Tee",
             hebrewTitle: "חולצת טי רחוב קלאסית",
             printfulBlankModel: "Gildan 5000",
             printfulProductId: 438,
@@ -21,7 +21,7 @@ enum CatalogData {
             colors: [.black, .offwhite, .stone, .olive],
             fabricSummary: "100% כותנה סרוקה במשקל 180 גרם/מ״ר, עמידה בכביסות.",
             careInstructions: "כביסה הפוכה ב-30 מעלות. אין לייבש במייבש בחום גבוה.",
-            description: "טי-שירט יומיומית בקו נקי עם לוגו OWN קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה. יושבת בצורה מחמיאה ומדויקת לכל שעות היום.",
+            description: "טי-שירט יומיומית בקו נקי עם לוגו ZQ קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה. יושבת בצורה מחמיאה ומדויקת לכל שעות היום.",
             isFeatured: true
         ),
         Product(
@@ -30,7 +30,7 @@ enum CatalogData {
             gender: .women,
             category: .tees,
             silhouette: .tee,
-            englishName: "OWN Minimal Studio Essential Tee",
+            englishName: "ZQ Minimal Studio Essential Tee",
             hebrewTitle: "חולצת טי נקייה ליומיום",
             printfulBlankModel: "Gildan 5000",
             printfulProductId: 438,
@@ -39,7 +39,7 @@ enum CatalogData {
             colors: [.offwhite, .stone, .black, .navy],
             fabricSummary: "100% כותנה איכותית 180 גרם/מ״ר, מגע יציב ונעים.",
             careInstructions: "כביסה עדינה ב-30 מעלות, ייבוש בצל.",
-            description: "בסיס מלתחה נקי בקולקציית OWN Minimal עם לוגו OWN קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה — משתלבת בקלות עם ג׳ינס או בלייזר.",
+            description: "בסיס מלתחה נקי בקולקציית ZQ Minimal עם לוגו ZQ קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה — משתלבת בקלות עם ג׳ינס או בלייזר.",
             isFeatured: false
         ),
 
@@ -50,7 +50,7 @@ enum CatalogData {
             gender: .women,
             category: .tees,
             silhouette: .tee,
-            englishName: "OWN Minimal Soft Cotton Tee",
+            englishName: "ZQ Minimal Soft Cotton Tee",
             hebrewTitle: "חולצת טי כותנה רכה פרימיום",
             printfulBlankModel: "Bella+Canvas 3001",
             printfulProductId: 71,
@@ -59,7 +59,7 @@ enum CatalogData {
             colors: [.stone, .offwhite, .black, .heather],
             fabricSummary: "100% כותנת Airlume סרוקה וטוויה לטבעות, רכה ונושמת במיוחד.",
             careInstructions: "כביסה קרה ב-30 מעלות, הפוכה. גיהוץ עדין לא על ההדפס.",
-            description: "חולצת הפרימיום של OWN Minimal מבד רך וקליל שמתאים בדיוק לאקלים הישראלי, עם תפרים צדדיים לגזרה מדויקת. לוגו OWN קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
+            description: "חולצת הפרימיום של ZQ Minimal מבד רך וקליל שמתאים בדיוק לאקלים הישראלי, עם תפרים צדדיים לגזרה מדויקת. לוגו ZQ קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
             isFeatured: true
         ),
         Product(
@@ -68,7 +68,7 @@ enum CatalogData {
             gender: .men,
             category: .tees,
             silhouette: .tee,
-            englishName: "OWN Street Urban Fit Tee",
+            englishName: "ZQ Street Urban Fit Tee",
             hebrewTitle: "חולצת טי פרימיום בגזרה מדויקת",
             printfulBlankModel: "Bella+Canvas 3001",
             printfulProductId: 71,
@@ -77,7 +77,7 @@ enum CatalogData {
             colors: [.navy, .black, .heather, .offwhite],
             fabricSummary: "כותנת Airlume פרימיום 142 גרם/מ״ר, מגע חלק ונושם.",
             careInstructions: "כביסה הפוכה ב-30 מעלות, ללא הלבנה.",
-            description: "חולצת טי קלה ונושמת לגברים עם לוגו OWN קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה. נוחות מושלמת לימים חמים או כשכבת בסיס.",
+            description: "חולצת טי קלה ונושמת לגברים עם לוגו ZQ קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה. נוחות מושלמת לימים חמים או כשכבת בסיס.",
             isFeatured: false
         ),
 
@@ -88,7 +88,7 @@ enum CatalogData {
             gender: .unisex,
             category: .oversize,
             silhouette: .oversize,
-            englishName: "OWN Street Boxy Heavy Tee",
+            englishName: "ZQ Street Boxy Heavy Tee",
             hebrewTitle: "חולצת אוברסייז כותנה כבדה",
             printfulBlankModel: "Comfort Colors 1717",
             printfulProductId: 586,
@@ -97,7 +97,7 @@ enum CatalogData {
             colors: [.olive, .black, .stone, .offwhite],
             fabricSummary: "100% כותנה כבדה 207 גרם/מ״ר בצביעת Garment-Dyed למראה עשיר.",
             careInstructions: "כביסה קרה עם צבעים דומים. ייבוש טבעי לשמירה על הגזרה.",
-            description: "חולצת האוברסייז המובילה של OWN Street — בד עבה ועמיד, צווארון מחוזק ונפילה משוחררת בסגנון רחוב עכשווי. לוגו OWN קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
+            description: "חולצת האוברסייז המובילה של ZQ Street — בד עבה ועמיד, צווארון מחוזק ונפילה משוחררת בסגנון רחוב עכשווי. לוגו ZQ קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
             isFeatured: true
         ),
         Product(
@@ -106,7 +106,7 @@ enum CatalogData {
             gender: .women,
             category: .oversize,
             silhouette: .oversize,
-            englishName: "OWN Minimal Relaxed Drape Tee",
+            englishName: "ZQ Minimal Relaxed Drape Tee",
             hebrewTitle: "חולצת אוברסייז אלגנטית שטופה",
             printfulBlankModel: "Comfort Colors 1717",
             printfulProductId: 586,
@@ -115,7 +115,7 @@ enum CatalogData {
             colors: [.stone, .offwhite, .olive, .black],
             fabricSummary: "100% כותנה שטופה וכבדה 207 גרם/מ״ר בגימור רך וטבעי.",
             careInstructions: "כביסה קרה ב-30 מעלות, ללא מייבש.",
-            description: "נפילה משוחררת ונקייה בצבעי אדמה רגועים — המראה האלגנטי-קז׳ואל של OWN Minimal ליום שלם בעיר. לוגו OWN קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
+            description: "נפילה משוחררת ונקייה בצבעי אדמה רגועים — המראה האלגנטי-קז׳ואל של ZQ Minimal ליום שלם בעיר. לוגו ZQ קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
             isFeatured: true
         ),
 
@@ -126,7 +126,7 @@ enum CatalogData {
             gender: .women,
             category: .sweatshirts,
             silhouette: .crewneck,
-            englishName: "OWN Minimal Crewneck",
+            englishName: "ZQ Minimal Crewneck",
             hebrewTitle: "סווטשירט צווארון עגול מינימליסטי",
             printfulBlankModel: "Gildan 18000",
             printfulProductId: 145,
@@ -135,7 +135,7 @@ enum CatalogData {
             colors: [.offwhite, .stone, .heather, .black],
             fabricSummary: "50% כותנה, 50% פוליאסטר פליז רך 271 גרם/מ״ר עם ריב אלסטי.",
             careInstructions: "כביסה ב-30 מעלות הפוכה, ייבוש בשכיבה או תלייה בצל.",
-            description: "סווטשירט רך ומחמם לערבים קרירים, בעיצוב נקי ללא כיסים בולטים ובגוונים רגועים. לוגו OWN קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
+            description: "סווטשירט רך ומחמם לערבים קרירים, בעיצוב נקי ללא כיסים בולטים ובגוונים רגועים. לוגו ZQ קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
             isFeatured: false
         ),
         Product(
@@ -144,7 +144,7 @@ enum CatalogData {
             gender: .men,
             category: .sweatshirts,
             silhouette: .crewneck,
-            englishName: "OWN Street Daily Fleece Crew",
+            englishName: "ZQ Street Daily Fleece Crew",
             hebrewTitle: "סווטשירט פליז ליומיום",
             printfulBlankModel: "Gildan 18000",
             printfulProductId: 145,
@@ -153,7 +153,7 @@ enum CatalogData {
             colors: [.heather, .black, .navy, .olive],
             fabricSummary: "תערובת כותנה ופליז עמידה בפני כדוריות, 271 גרם/מ״ר.",
             careInstructions: "כביסה קרה ב-30 מעלות, ללא הלבנה.",
-            description: "סווטשירט יומיומי עמיד ונעים למגע, עם תפירה כפולה בכתפיים ובשרוולים למראה חד ומסודר. לוגו OWN קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
+            description: "סווטשירט יומיומי עמיד ונעים למגע, עם תפירה כפולה בכתפיים ובשרוולים למראה חד ומסודר. לוגו ZQ קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
             isFeatured: false
         ),
 
@@ -164,7 +164,7 @@ enum CatalogData {
             gender: .men,
             category: .hoodies,
             silhouette: .hoodie,
-            englishName: "OWN Street District Hoodie",
+            englishName: "ZQ Street District Hoodie",
             hebrewTitle: "קפוצ׳ון רחוב קלאסי",
             printfulBlankModel: "Gildan 18500",
             printfulProductId: 146,
@@ -173,7 +173,7 @@ enum CatalogData {
             colors: [.black, .heather, .olive, .navy],
             fabricSummary: "50% כותנה, 50% פוליאסטר פליז 271 גרם/מ״ר, כיס קנגורו וקפוצ׳ון כפול.",
             careInstructions: "כביסה הפוכה ב-30 מעלות, תלייה לייבוש.",
-            description: "קפוצ׳ון הדגל של OWN Street — חם, נוח ומעוצב עם לוגו OWN קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה ובמחיר פטור ממכס.",
+            description: "קפוצ׳ון הדגל של ZQ Street — חם, נוח ומעוצב עם לוגו ZQ קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה ובמחיר פטור ממכס.",
             isFeatured: true
         ),
         Product(
@@ -182,7 +182,7 @@ enum CatalogData {
             gender: .women,
             category: .hoodies,
             silhouette: .hoodie,
-            englishName: "OWN Minimal Soft Silhouette Hoodie",
+            englishName: "ZQ Minimal Soft Silhouette Hoodie",
             hebrewTitle: "קפוצ׳ון נקי ורך",
             printfulBlankModel: "Gildan 18500",
             printfulProductId: 146,
@@ -191,7 +191,7 @@ enum CatalogData {
             colors: [.stone, .offwhite, .black, .heather],
             fabricSummary: "פליז רך מוברש מבפנים 271 גרם/מ״ר, שרוכים תואמי צבע.",
             careInstructions: "כביסה עדינה ב-30 מעלות, הפוכה.",
-            description: "קפוצ׳ון אלגנטי ומחבק בצבעי שמנת ואבן — מושלם ליום קז׳ואל מוקפד. לוגו OWN קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
+            description: "קפוצ׳ון אלגנטי ומחבק בצבעי שמנת ואבן — מושלם ליום קז׳ואל מוקפד. לוגו ZQ קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
             isFeatured: false
         ),
 
@@ -202,7 +202,7 @@ enum CatalogData {
             gender: .unisex,
             category: .hoodies,
             silhouette: .hoodie,
-            englishName: "OWN Street Atelier Heavy Hoodie",
+            englishName: "ZQ Street Atelier Heavy Hoodie",
             hebrewTitle: "קפוצ׳ון כבד פרימיום",
             printfulBlankModel: "Cotton Heritage M2580",
             printfulProductId: 380,
@@ -211,7 +211,7 @@ enum CatalogData {
             colors: [.black, .olive, .stone, .navy],
             fabricSummary: "100% פני כותנה סרוקה, פליז כבד 288 גרם/מ״ר בגזרה יוקרתית.",
             careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל.",
-            description: "הקפוצ׳ון האיכותי ביותר בקולקציה — בד עבה ומובנה עם קפוצ׳ון מעוצב היטב וגימור ברמת בוטיק. לוגו OWN קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
+            description: "הקפוצ׳ון האיכותי ביותר בקולקציה — בד עבה ומובנה עם קפוצ׳ון מעוצב היטב וגימור ברמת בוטיק. לוגו ZQ קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
             isFeatured: true
         ),
         Product(
@@ -220,7 +220,7 @@ enum CatalogData {
             gender: .women,
             category: .hoodies,
             silhouette: .hoodie,
-            englishName: "OWN Minimal Signature Fleece Hoodie",
+            englishName: "ZQ Minimal Signature Fleece Hoodie",
             hebrewTitle: "קפוצ׳ון פרימיום בגימור קטיפתי",
             printfulBlankModel: "Cotton Heritage M2580",
             printfulProductId: 380,
@@ -229,7 +229,7 @@ enum CatalogData {
             colors: [.offwhite, .stone, .navy, .black],
             fabricSummary: "פני 100% כותנה סרוקה רכה, פליז 288 גרם/מ״ר מבפנים.",
             careInstructions: "כביסה קרה עדינה, אין להשתמש במייבש חם.",
-            description: "קפוצ׳ון החתימה של OWN Minimal — מרקם קטיפתי מבפנים, צורה נקייה מבחוץ ונשאר מתחת לרף הפטור ממכס בישראל. לוגו OWN קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
+            description: "קפוצ׳ון החתימה של ZQ Minimal — מרקם קטיפתי מבפנים, צורה נקייה מבחוץ ונשאר מתחת לרף הפטור ממכס בישראל. לוגו ZQ קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
             isFeatured: false
         )
     ]

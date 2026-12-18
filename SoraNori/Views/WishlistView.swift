@@ -56,7 +56,7 @@ struct WishlistView: View {
             Text("רשימת המועדפים ריקה")
                 .font(EditorialTheme.editorialTitle(20))
                 .foregroundStyle(EditorialTheme.charcoal)
-            Text("שמרו פריטים שאהבתם מ-OWN Street ומ-OWN Minimal כדי לחזור אליהם בקלות.")
+            Text("שמרו פריטים שאהבתם מ-ZQ Street ומ-ZQ Minimal כדי לחזור אליהם בקלות.")
                 .font(.system(size: 14))
                 .foregroundStyle(EditorialTheme.taupe)
                 .multilineTextAlignment(.center)

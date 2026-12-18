@@ -11,10 +11,10 @@ final class StoreManager: ObservableObject {
     @Published var catalogCollectionFilter: BrandCollection? = nil
     @Published var catalogGenderFilter: GenderFilter = .all
 
-    private let wishlistKey = "own_wishlist_v1"
-    private let cartKey = "own_cart_v1"
-    private let ordersKey = "own_orders_v1"
-    private let addressKey = "own_address_v1"
+    private let wishlistKey = "zq_wishlist_v1"
+    private let cartKey = "zq_cart_v1"
+    private let ordersKey = "zq_orders_v1"
+    private let addressKey = "zq_address_v1"
 
     init() {
         load()
@@ -97,7 +97,7 @@ final class StoreManager: ObservableObject {
                 unitPriceNIS: product.priceNIS
             )
         }
-        let code = "OWN-\(Int.random(in: 1040...9890))"
+        let code = "ZQ-\(Int.random(in: 1040...9890))"
         let order = OrderRecord(
             id: UUID(),
             orderNumber: code,
@@ -146,7 +146,7 @@ final class StoreManager: ObservableObject {
             orders = [
                 OrderRecord(
                     id: UUID(),
-                    orderNumber: "OWN-4821",
+                    orderNumber: "ZQ-4821",
                     createdAt: Date().addingTimeInterval(-86400 * 2),
                     totalNIS: 229,
                     isCustomsFree: true,
@@ -155,7 +155,7 @@ final class StoreManager: ObservableObject {
                         OrderLineSnapshot(
                             id: UUID(),
                             hebrewTitle: "קפוצ׳ון רחוב קלאסי",
-                            collectionTitle: "OWN Street",
+                            collectionTitle: "ZQ Street",
                             colorName: "שחור",
                             size: .l,
                             quantity: 1,

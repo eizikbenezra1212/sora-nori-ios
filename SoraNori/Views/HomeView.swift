@@ -32,7 +32,7 @@ struct HomeView: View {
 
     private var editorialHeader: some View {
         VStack(alignment: .center, spacing: 6) {
-            Text("OWN")
+            Text("ZQ")
                 .font(.system(size: 28, weight: .regular, design: .serif))
                 .tracking(4.5)
                 .foregroundStyle(EditorialTheme.charcoal)

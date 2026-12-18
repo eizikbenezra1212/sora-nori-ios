@@ -9,8 +9,8 @@ enum BrandCollection: String, CaseIterable, Codable, Identifiable {
 
     var title: String {
         switch self {
-        case .street: return "OWN Street"
-        case .minimal: return "OWN Minimal"
+        case .street: return "ZQ Street"
+        case .minimal: return "ZQ Minimal"
         }
     }
 
@@ -37,7 +37,7 @@ enum BrandCollection: String, CaseIterable, Codable, Identifiable {
         }
     }
 
-    /// Raised 3D embroidery thread finish of the small left-chest OWN logo
+    /// Raised 3D embroidery thread finish of the small left-chest ZQ logo
     var embroideryThread: String {
         switch self {
         case .street: return "חוט כסוף מטאלי"
@@ -192,7 +192,7 @@ struct Product: Identifiable, Codable, Hashable {
     }
 
     var embroiderySpec: String {
-        "רקמה בולטת (3D Embroidery) קטנה בצד החזה — לוגו OWN ב\(collection.embroideryThread)"
+        "רקמה בולטת (3D Embroidery) קטנה בצד החזה — לוגו ZQ ב\(collection.embroideryThread)"
     }
 
     func imageName(for color: GarmentColor) -> String {
