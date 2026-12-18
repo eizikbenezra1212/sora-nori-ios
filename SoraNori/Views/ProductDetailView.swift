@@ -76,6 +76,7 @@ struct ProductDetailView: View {
                 Image(product.imageName(for: selectedColor))
                     .resizable()
                     .scaledToFill()
+                    .id(product.imageName(for: selectedColor))
             }
             .clipped()
             .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
@@ -152,8 +153,11 @@ struct ProductDetailView: View {
                                     .frame(width: 40, height: 40)
                             }
                         }
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(color.hebrewName)
                 }
             }
         }
