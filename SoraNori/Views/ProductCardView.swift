@@ -70,7 +70,7 @@ struct ProductCardView: View {
                     HStack(spacing: 4) {
                         Image(systemName: "sparkles")
                             .font(.system(size: 9))
-                        Text(product.isGraphicEdition ? "הדפס DTG בגב ובחזית" : "רקמת 3D בצד החזה")
+                        Text(product.isGraphicEdition ? "רקמת ZQ בחזה + הדפס DTG בגב" : "רקמת 3D בצד החזה")
                             .font(.system(size: 10, weight: .medium))
                             .lineLimit(1)
                     }

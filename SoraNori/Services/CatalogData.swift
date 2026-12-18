@@ -249,7 +249,7 @@ enum CatalogData {
             colors: [.washedCharcoal, .black, .offwhite, .stone],
             fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
             careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על ההדפס.",
-            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״פסל מכונף וקשת״ מודפס על הגב בהדפס DTG ברזולוציה גבוהה, ולוגו ZQ קטן מודפס בחזית החזה. נשאר מתחת לרף הפטור ממכס בישראל.",
+            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״פסל מכונף וקשת״ על הגב. רקמת ZQ בולטת בחזה שמאל + הדפס DTG פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
             isFeatured: true,
             backArtworkAssetName: "graphic_01_wing"
         ),
@@ -270,7 +270,7 @@ enum CatalogData {
             colors: [.washedCharcoal, .black, .offwhite, .stone],
             fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
             careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על ההדפס.",
-            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״גל יפני בתחריט דיו״ מודפס על הגב בהדפס DTG ברזולוציה גבוהה, ולוגו ZQ קטן מודפס בחזית החזה. נשאר מתחת לרף הפטור ממכס בישראל.",
+            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״גל יפני בתחריט דיו״ על הגב. רקמת ZQ בולטת בחזה שמאל + הדפס DTG פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
             isFeatured: true,
             backArtworkAssetName: "graphic_02_wave"
         ),
@@ -291,7 +291,7 @@ enum CatalogData {
             colors: [.washedCharcoal, .black, .offwhite, .stone],
             fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
             careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על ההדפס.",
-            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״נשר רומאי״ מודפס על הגב בהדפס DTG ברזולוציה גבוהה, ולוגו ZQ קטן מודפס בחזית החזה. נשאר מתחת לרף הפטור ממכס בישראל.",
+            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״נשר רומאי״ על הגב. רקמת ZQ בולטת בחזה שמאל + הדפס DTG פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
             isFeatured: false,
             backArtworkAssetName: "graphic_03_eagle"
         ),
@@ -312,7 +312,7 @@ enum CatalogData {
             colors: [.black, .washedCharcoal, .offwhite, .stone],
             fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
             careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על ההדפס.",
-            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״אטלס והגלובוס השמימי״ מודפס על הגב בהדפס DTG ברזולוציה גבוהה, ולוגו ZQ קטן מודפס בחזית החזה. נשאר מתחת לרף הפטור ממכס בישראל.",
+            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״אטלס והגלובוס השמימי״ על הגב. רקמת ZQ בולטת בחזה שמאל + הדפס DTG פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
             isFeatured: true,
             backArtworkAssetName: "graphic_04_atlas"
         ),
@@ -333,7 +333,7 @@ enum CatalogData {
             colors: [.washedCharcoal, .black, .offwhite, .stone],
             fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
             careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על ההדפס.",
-            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״סמוראי מול ירח מלא״ מודפס על הגב בהדפס DTG ברזולוציה גבוהה, ולוגו ZQ קטן מודפס בחזית החזה. נשאר מתחת לרף הפטור ממכס בישראל.",
+            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״סמוראי מול ירח מלא״ על הגב. רקמת ZQ בולטת בחזה שמאל + הדפס DTG פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
             isFeatured: false,
             backArtworkAssetName: "graphic_05_ronin"
         ),
@@ -354,7 +354,7 @@ enum CatalogData {
             colors: [.black, .washedCharcoal, .offwhite, .stone],
             fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
             careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על ההדפס.",
-            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״פסל שיש קינטסוגי״ מודפס על הגב בהדפס DTG ברזולוציה גבוהה, ולוגו ZQ קטן מודפס בחזית החזה. נשאר מתחת לרף הפטור ממכס בישראל.",
+            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״פסל שיש קינטסוגי״ על הגב. רקמת ZQ בולטת בחזה שמאל + הדפס DTG פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
             isFeatured: false,
             backArtworkAssetName: "graphic_06_kintsugi"
         ),
@@ -375,7 +375,7 @@ enum CatalogData {
             colors: [.offwhite, .black, .washedCharcoal, .stone],
             fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
             careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על ההדפס.",
-            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״חלון רוזטה גותי״ מודפס על הגב בהדפס DTG ברזולוציה גבוהה, ולוגו ZQ קטן מודפס בחזית החזה. נשאר מתחת לרף הפטור ממכס בישראל.",
+            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״חלון רוזטה גותי״ על הגב. רקמת ZQ בולטת בחזה שמאל + הדפס DTG פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
             isFeatured: false,
             backArtworkAssetName: "graphic_07_rosette"
         ),
@@ -396,7 +396,7 @@ enum CatalogData {
             colors: [.olive, .black, .washedCharcoal, .offwhite],
             fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
             careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על ההדפס.",
-            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״ראש אריה גיאומטרי״ מודפס על הגב בהדפס DTG ברזולוציה גבוהה, ולוגו ZQ קטן מודפס בחזית החזה. נשאר מתחת לרף הפטור ממכס בישראל.",
+            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״ראש אריה גיאומטרי״ על הגב. רקמת ZQ בולטת בחזה שמאל + הדפס DTG פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
             isFeatured: false,
             backArtworkAssetName: "graphic_08_lion"
         ),
@@ -417,7 +417,7 @@ enum CatalogData {
             colors: [.navy, .black, .washedCharcoal, .offwhite],
             fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
             careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על ההדפס.",
-            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״מצפן שמימי ומופעי ירח״ מודפס על הגב בהדפס DTG ברזולוציה גבוהה, ולוגו ZQ קטן מודפס בחזית החזה. נשאר מתחת לרף הפטור ממכס בישראל.",
+            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״מצפן שמימי ומופעי ירח״ על הגב. רקמת ZQ בולטת בחזה שמאל + הדפס DTG פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
             isFeatured: false,
             backArtworkAssetName: "graphic_09_astrolabe"
         ),
@@ -438,7 +438,7 @@ enum CatalogData {
             colors: [.washedCharcoal, .black, .offwhite, .stone],
             fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
             careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על ההדפס.",
-            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״ידיים קלאסיות במסגרת״ מודפס על הגב בהדפס DTG ברזולוציה גבוהה, ולוגו ZQ קטן מודפס בחזית החזה. נשאר מתחת לרף הפטור ממכס בישראל.",
+            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״ידיים קלאסיות במסגרת״ על הגב. רקמת ZQ בולטת בחזה שמאל + הדפס DTG פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
             isFeatured: false,
             backArtworkAssetName: "graphic_10_hands"
         ),
@@ -459,7 +459,7 @@ enum CatalogData {
             colors: [.stone, .black, .washedCharcoal, .offwhite],
             fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
             careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על ההדפס.",
-            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״שני דגי קוי במעגל״ מודפס על הגב בהדפס DTG ברזולוציה גבוהה, ולוגו ZQ קטן מודפס בחזית החזה. נשאר מתחת לרף הפטור ממכס בישראל.",
+            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״שני דגי קוי במעגל״ על הגב. רקמת ZQ בולטת בחזה שמאל + הדפס DTG פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
             isFeatured: false,
             backArtworkAssetName: "graphic_11_koi"
         ),
@@ -480,7 +480,7 @@ enum CatalogData {
             colors: [.black, .washedCharcoal, .offwhite, .stone],
             fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
             careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על ההדפס.",
-            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״עוף החול פרוש כנפיים״ מודפס על הגב בהדפס DTG ברזולוציה גבוהה, ולוגו ZQ קטן מודפס בחזית החזה. נשאר מתחת לרף הפטור ממכס בישראל.",
+            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״עוף החול פרוש כנפיים״ על הגב. רקמת ZQ בולטת בחזה שמאל + הדפס DTG פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
             isFeatured: false,
             backArtworkAssetName: "graphic_12_phoenix"
         ),

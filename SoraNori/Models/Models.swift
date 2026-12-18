@@ -31,7 +31,7 @@ enum BrandCollection: String, CaseIterable, Codable, Identifiable {
         case .minimal:
             return "קולקציית קפסולה מינימליסטית בגווני אבן, לבן שבור ושחור — אלגנטיות שקטה."
         case .graphic:
-            return "קפוצ׳ונים במהדורה מיוחדת עם הדפס גב אומנותי ברזולוציה גבוהה ולוגו ZQ קטן בחזית."
+            return "קפוצ׳ונים במהדורה מיוחדת: רקמת ZQ בולטת בחזה שמאל + הדפס DTG פרימיום בגב על פליז כבד."
         }
     }
 
@@ -207,7 +207,7 @@ struct Product: Identifiable, Codable, Hashable {
 
     var embroiderySpec: String {
         if isGraphicEdition {
-            return "הדפס DTG ברזולוציה גבוהה — איור אומנותי על הגב ולוגו ZQ קטן בחזית החזה"
+            return "רקמת ZQ בולטת בחזה שמאל + הדפס DTG פרימיום בגב על פליז כבד"
         }
         return "רקמה בולטת (3D Embroidery) קטנה בצד החזה — לוגו ZQ ב\(collection.embroideryThread)"
     }
