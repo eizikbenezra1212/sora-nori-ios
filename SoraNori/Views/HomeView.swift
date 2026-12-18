@@ -92,6 +92,7 @@ struct HomeView: View {
                 collectionCard(for: .street)
                 collectionCard(for: .minimal)
             }
+            graphicEditionBanner
         }
     }
 
