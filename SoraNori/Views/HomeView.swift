@@ -10,7 +10,7 @@ struct HomeView: View {
         let featured = filtered.filter { $0.isFeatured }
         var list = featured.isEmpty ? filtered : featured
         if selectedGender == .women {
-            // Dedicated women's pieces first, unisex pieces after
+            // Dedicated women's pieces first
             list = list.filter { $0.gender == .women } + list.filter { $0.gender != .women }
         } else if selectedGender == .men {
             list = list.filter { $0.gender == .men } + list.filter { $0.gender != .men }
@@ -98,7 +98,7 @@ struct HomeView: View {
 
     private var graphicEditionBanner: some View {
         Button {
-            store.openCatalog(collection: .graphic, gender: selectedGender)
+            store.openCatalog(collection: .graphic, gender: .all)
         } label: {
             HStack(spacing: 0) {
                 EditorialTheme.stoneSurface

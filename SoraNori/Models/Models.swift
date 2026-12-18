@@ -82,11 +82,12 @@ enum ProductGender: String, Codable {
         }
     }
 
+    /// Strict separation: men shows only men's items, women shows only women's items
     func matches(_ filter: GenderFilter) -> Bool {
         switch filter {
         case .all: return true
-        case .men: return self == .men || self == .unisex
-        case .women: return self == .women || self == .unisex
+        case .men: return self == .men
+        case .women: return self == .women
         }
     }
 }

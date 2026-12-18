@@ -85,7 +85,7 @@ enum CatalogData {
         Product(
             id: "street-boxy-heavy-tee",
             collection: .street,
-            gender: .unisex,
+            gender: .men,
             category: .oversize,
             silhouette: .oversize,
             englishName: "ZQ Street Boxy Heavy Tee",
@@ -199,7 +199,7 @@ enum CatalogData {
         Product(
             id: "street-atelier-heavy-hoodie",
             collection: .street,
-            gender: .unisex,
+            gender: .men,
             category: .hoodies,
             silhouette: .hoodie,
             englishName: "ZQ Street Atelier Heavy Hoodie",
@@ -237,7 +237,7 @@ enum CatalogData {
         Product(
             id: "graphic-wing",
             collection: .graphic,
-            gender: .unisex,
+            gender: .men,
             category: .hoodies,
             silhouette: .hoodie,
             englishName: "ZQ Graphic Winged Statue Hoodie",
@@ -258,7 +258,7 @@ enum CatalogData {
         Product(
             id: "graphic-wave",
             collection: .graphic,
-            gender: .unisex,
+            gender: .men,
             category: .hoodies,
             silhouette: .hoodie,
             englishName: "ZQ Graphic Japanese Wave Hoodie",
@@ -279,7 +279,7 @@ enum CatalogData {
         Product(
             id: "graphic-eagle",
             collection: .graphic,
-            gender: .unisex,
+            gender: .men,
             category: .hoodies,
             silhouette: .hoodie,
             englishName: "ZQ Graphic Roman Eagle Hoodie",
@@ -300,7 +300,7 @@ enum CatalogData {
         Product(
             id: "graphic-atlas",
             collection: .graphic,
-            gender: .unisex,
+            gender: .men,
             category: .hoodies,
             silhouette: .hoodie,
             englishName: "ZQ Graphic Atlas Hoodie",
@@ -321,7 +321,7 @@ enum CatalogData {
         Product(
             id: "graphic-ronin",
             collection: .graphic,
-            gender: .unisex,
+            gender: .men,
             category: .hoodies,
             silhouette: .hoodie,
             englishName: "ZQ Graphic Ronin Hoodie",
@@ -342,7 +342,7 @@ enum CatalogData {
         Product(
             id: "graphic-kintsugi",
             collection: .graphic,
-            gender: .unisex,
+            gender: .men,
             category: .hoodies,
             silhouette: .hoodie,
             englishName: "ZQ Graphic Kintsugi Hoodie",
@@ -363,7 +363,7 @@ enum CatalogData {
         Product(
             id: "graphic-rosette",
             collection: .graphic,
-            gender: .unisex,
+            gender: .men,
             category: .hoodies,
             silhouette: .hoodie,
             englishName: "ZQ Graphic Rose Window Hoodie",
@@ -384,7 +384,7 @@ enum CatalogData {
         Product(
             id: "graphic-lion",
             collection: .graphic,
-            gender: .unisex,
+            gender: .men,
             category: .hoodies,
             silhouette: .hoodie,
             englishName: "ZQ Graphic Lion Hoodie",
@@ -405,7 +405,7 @@ enum CatalogData {
         Product(
             id: "graphic-astrolabe",
             collection: .graphic,
-            gender: .unisex,
+            gender: .men,
             category: .hoodies,
             silhouette: .hoodie,
             englishName: "ZQ Graphic Celestial Compass Hoodie",
@@ -426,7 +426,7 @@ enum CatalogData {
         Product(
             id: "graphic-hands",
             collection: .graphic,
-            gender: .unisex,
+            gender: .men,
             category: .hoodies,
             silhouette: .hoodie,
             englishName: "ZQ Graphic Classical Hands Hoodie",
@@ -447,7 +447,7 @@ enum CatalogData {
         Product(
             id: "graphic-koi",
             collection: .graphic,
-            gender: .unisex,
+            gender: .men,
             category: .hoodies,
             silhouette: .hoodie,
             englishName: "ZQ Graphic Twin Koi Hoodie",
@@ -468,7 +468,7 @@ enum CatalogData {
         Product(
             id: "graphic-phoenix",
             collection: .graphic,
-            gender: .unisex,
+            gender: .men,
             category: .hoodies,
             silhouette: .hoodie,
             englishName: "ZQ Graphic Phoenix Hoodie",
@@ -490,7 +490,7 @@ enum CatalogData {
         Product(
             id: "pants-heavy-sweatpants",
             collection: .street,
-            gender: .unisex,
+            gender: .men,
             category: .bottoms,
             silhouette: .sweatpants,
             englishName: "ZQ Street Heavyweight Oversized Sweatpants",
@@ -547,7 +547,7 @@ enum CatalogData {
         Product(
             id: "pants-heavy-shorts",
             collection: .street,
-            gender: .unisex,
+            gender: .men,
             category: .bottoms,
             silhouette: .shorts,
             englishName: "ZQ Street Heavyweight Cotton Shorts",
