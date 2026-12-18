@@ -108,7 +108,7 @@ final class StoreManager: ObservableObject {
             lines: snapshots,
             steps: [
                 OrderStatusStep(title: "ההזמנה התקבלה (תצוגת בדיקה)", subtitle: "הזמנת TestFlight מקומית ללא חיוב אשראי", isCompleted: true),
-                OrderStatusStep(title: "הכנה והדפסה ב-Printful", subtitle: "2–5 ימי עסקים ייצור ובקרת איכות", isCompleted: false),
+                OrderStatusStep(title: "הכנה וייצור", subtitle: "2–5 ימי עסקים ייצור ובקרת איכות", isCompleted: false),
                 OrderStatusStep(title: "משלוח בינלאומי לישראל", subtitle: "5–8 ימי עסקים עד נקודת איסוף / שליח", isCompleted: false),
                 OrderStatusStep(title: "נמסר ללקוח", subtitle: "מעקב מלא באפליקציה", isCompleted: false)
             ],
@@ -163,7 +163,7 @@ final class StoreManager: ObservableObject {
                         )
                     ],
                     steps: [
-                        OrderStatusStep(title: "ההזמנה התקבלה", subtitle: "הועברה לייצור ב-Printful", isCompleted: true),
+                        OrderStatusStep(title: "ההזמנה התקבלה", subtitle: "הועברה לייצור", isCompleted: true),
                         OrderStatusStep(title: "ייצור והדפסה", subtitle: "בתהליך בקרת איכות", isCompleted: true),
                         OrderStatusStep(title: "בדרך לישראל", subtitle: "צפי הגעה 5–8 ימי עסקים", isCompleted: false)
                     ],

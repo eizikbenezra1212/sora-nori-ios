@@ -53,7 +53,7 @@ struct SizeGuideView: View {
                 Image(systemName: "info.circle.fill")
                     .foregroundStyle(EditorialTheme.amber)
                     .padding(.top, 2)
-                Text("מכיוון שכל פריט מודפס במיוחד לפי הזמנה ב-Printful, אין החלפות על מידה שגויה. מדדו חולצה אהובה מהארון והשוו בסנטימטרים.")
+                Text("מכיוון שכל פריט מיוצר במיוחד לפי הזמנה, אין החלפות על מידה שגויה. מדדו חולצה אהובה מהארון והשוו בסנטימטרים.")
                     .font(.system(size: 12))
                     .foregroundStyle(EditorialTheme.charcoal)
             }
