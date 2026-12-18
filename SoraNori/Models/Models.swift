@@ -218,8 +218,8 @@ struct Product: Identifiable, Codable, Hashable {
     let silhouette: GarmentSilhouette
     let englishName: String
     let hebrewTitle: String
-    let printfulBlankModel: String
-    let printfulProductId: Int
+    let garmentBlankModel: String
+    let supplierStyleId: Int
     let priceNIS: Int
     let estimatedCostNIS: Int
     let colors: [GarmentColor]
@@ -277,16 +277,67 @@ struct CartItem: Identifiable, Codable, Hashable {
 
 struct ShippingAddress: Codable, Hashable {
     var fullName: String = ""
+    var email: String = ""
     var street: String = ""
     var city: String = ""
     var postalCode: String = ""
     var phone: String = ""
+    var notes: String = ""
+
+    init(
+        fullName: String = "",
+        email: String = "",
+        street: String = "",
+        city: String = "",
+        postalCode: String = "",
+        phone: String = "",
+        notes: String = ""
+    ) {
+        self.fullName = fullName
+        self.email = email
+        self.street = street
+        self.city = city
+        self.postalCode = postalCode
+        self.phone = phone
+        self.notes = notes
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        fullName = try c.decodeIfPresent(String.self, forKey: .fullName) ?? ""
+        email = try c.decodeIfPresent(String.self, forKey: .email) ?? ""
+        street = try c.decodeIfPresent(String.self, forKey: .street) ?? ""
+        city = try c.decodeIfPresent(String.self, forKey: .city) ?? ""
+        postalCode = try c.decodeIfPresent(String.self, forKey: .postalCode) ?? ""
+        phone = try c.decodeIfPresent(String.self, forKey: .phone) ?? ""
+        notes = try c.decodeIfPresent(String.self, forKey: .notes) ?? ""
+    }
+
+    var validationError: String? {
+        if fullName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return "נא למלא שם מלא."
+        }
+        let trimmedEmail = email.trimmingCharacters(in: .whitespacesAndNewlines)
+        if trimmedEmail.isEmpty || !trimmedEmail.contains("@") || !trimmedEmail.contains(".") {
+            return "נא להזין כתובת אימייל תקינה לקבלת אישור הזמנה."
+        }
+        if phone.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return "נא להזין מספר טלפון לתיאום משלוח."
+        }
+        if street.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return "נא להזין רחוב ומספר בית."
+        }
+        if city.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return "נא להזין עיר."
+        }
+        if postalCode.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return "נא להזין מיקוד."
+        }
+        return nil
+    }
 
     var isValid: Bool {
-        !fullName.trimmingCharacters(in: .whitespaces).isEmpty &&
-        !street.trimmingCharacters(in: .whitespaces).isEmpty &&
-        !city.trimmingCharacters(in: .whitespaces).isEmpty &&
-        !phone.trimmingCharacters(in: .whitespaces).isEmpty
+        validationError == nil
     }
 }
 
@@ -322,8 +373,109 @@ struct OrderRecord: Identifiable, Codable, Hashable {
     let isCustomsFree: Bool
     let address: ShippingAddress
     let lines: [OrderLineSnapshot]
-    let steps: [OrderStatusStep]
-    let isPreviewOrder: Bool
+    var steps: [OrderStatusStep]
+    var paypalCaptureId: String?
+    var paymentStatus: String?
+    var fulfillmentStatus: String?
+    var trackingNumber: String?
+    var trackingUrl: String?
+
+    init(
+        id: UUID = UUID(),
+        orderNumber: String,
+        createdAt: Date = Date(),
+        totalNIS: Int,
+        isCustomsFree: Bool,
+        address: ShippingAddress,
+        lines: [OrderLineSnapshot],
+        steps: [OrderStatusStep],
+        paypalCaptureId: String? = nil,
+        paymentStatus: String? = "PAID",
+        fulfillmentStatus: String? = "PENDING_FULFILLMENT",
+        trackingNumber: String? = nil,
+        trackingUrl: String? = nil
+    ) {
+        self.id = id
+        self.orderNumber = orderNumber
+        self.createdAt = createdAt
+        self.totalNIS = totalNIS
+        self.isCustomsFree = isCustomsFree
+        self.address = address
+        self.lines = lines
+        self.steps = steps
+        self.paypalCaptureId = paypalCaptureId
+        self.paymentStatus = paymentStatus
+        self.fulfillmentStatus = fulfillmentStatus
+        self.trackingNumber = trackingNumber
+        self.trackingUrl = trackingUrl
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decodeIfPresent(UUID.self, forKey: .id) ?? UUID()
+        orderNumber = try c.decode(String.self, forKey: .orderNumber)
+        createdAt = try c.decodeIfPresent(Date.self, forKey: .createdAt) ?? Date()
+        totalNIS = try c.decode(Int.self, forKey: .totalNIS)
+        isCustomsFree = try c.decodeIfPresent(Bool.self, forKey: .isCustomsFree) ?? (totalNIS <= 249)
+        address = try c.decode(ShippingAddress.self, forKey: .address)
+        lines = try c.decode([OrderLineSnapshot].self, forKey: .lines)
+        steps = try c.decode([OrderStatusStep].self, forKey: .steps)
+        paypalCaptureId = try c.decodeIfPresent(String.self, forKey: .paypalCaptureId)
+        paymentStatus = try c.decodeIfPresent(String.self, forKey: .paymentStatus)
+        fulfillmentStatus = try c.decodeIfPresent(String.self, forKey: .fulfillmentStatus)
+        trackingNumber = try c.decodeIfPresent(String.self, forKey: .trackingNumber)
+        trackingUrl = try c.decodeIfPresent(String.self, forKey: .trackingUrl)
+    }
+
+    var statusBadgeText: String {
+        switch fulfillmentStatus {
+        case "IN_PRODUCTION":
+            return "בייצור ובקרת איכות"
+        case "SHIPPED":
+            return "נשלח לישראל"
+        case "DELIVERED":
+            return "נמסר"
+        default:
+            return "שולם · ממתין לייצור"
+        }
+    }
+
+    static func buildSteps(fulfillmentStatus: String?, trackingNumber: String?) -> [OrderStatusStep] {
+        let status = fulfillmentStatus ?? "PENDING_FULFILLMENT"
+        let inProductionDone = status == "IN_PRODUCTION" || status == "SHIPPED" || status == "DELIVERED"
+        let shippedDone = status == "SHIPPED" || status == "DELIVERED"
+        let deliveredDone = status == "DELIVERED"
+
+        let shippingSubtitle: String
+        if let trackingNumber, !trackingNumber.isEmpty {
+            shippingSubtitle = "מספר מעקב: (trackingNumber)"
+        } else {
+            shippingSubtitle = "10–20 ימי עסקים עד נקודת איסוף / שליח"
+        }
+
+        return [
+            OrderStatusStep(
+                title: "שולם · ממתין לייצור",
+                subtitle: "התשלום אושר וההזמנה נקלטה",
+                isCompleted: true
+            ),
+            OrderStatusStep(
+                title: "ייצור ובקרת איכות",
+                subtitle: "הדפסה / רקמה ובדיקת איכות",
+                isCompleted: inProductionDone
+            ),
+            OrderStatusStep(
+                title: "משלוח בינלאומי לישראל",
+                subtitle: shippingSubtitle,
+                isCompleted: shippedDone
+            ),
+            OrderStatusStep(
+                title: "נמסר ללקוח",
+                subtitle: "מעקב מלא באפליקציה",
+                isCompleted: deliveredDone
+            )
+        ]
+    }
 }
 
 enum CatalogSort: String, CaseIterable, Identifiable {

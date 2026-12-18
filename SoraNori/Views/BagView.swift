@@ -3,7 +3,11 @@ import SwiftUI
 struct BagView: View {
     @EnvironmentObject private var store: StoreManager
     @State private var placedOrder: OrderRecord?
-    @State private var showValidationAlert: Bool = false
+    @State private var isProcessingCheckout: Bool = false
+    @State private var refreshingOrderId: String? = nil
+    @State private var alertTitle: String = ""
+    @State private var alertMessage: String = ""
+    @State private var showAlert: Bool = false
 
     var body: some View {
         NavigationStack {
@@ -28,16 +32,60 @@ struct BagView: View {
             .background(EditorialTheme.alabaster.ignoresSafeArea())
             .navigationTitle("סל קניות והזמנות")
             .navigationBarTitleDisplayMode(.inline)
-            .alert("נא להשלים כתובת למשלוח", isPresented: $showValidationAlert) {
+            .alert(alertTitle, isPresented: $showAlert) {
                 Button("הבנתי", role: .cancel) {}
             } message: {
-                Text("מלאו שם מלא, רחוב ומספר, עיר וטלפון כדי להשלים את הזמנת התצוגה.")
+                Text(alertMessage)
             }
             .sheet(item: $placedOrder) { order in
                 OrderConfirmationSheet(order: order)
                     .environment(\.layoutDirection, .rightToLeft)
                     .environment(\.locale, Locale(identifier: "he_IL"))
             }
+        }
+    }
+
+    private func presentAlert(title: String, message: String) {
+        alertTitle = title
+        alertMessage = message
+        showAlert = true
+    }
+
+    private func startPayPalCheckout() async {
+        guard !isProcessingCheckout else { return }
+        if let validationError = store.shippingAddress.validationError {
+            presentAlert(title: "נא להשלים פרטי משלוח", message: validationError)
+            return
+        }
+
+        isProcessingCheckout = true
+        defer { isProcessingCheckout = false }
+
+        do {
+            let created = try await ZQCheckoutClient.shared.createOrder(
+                items: store.cartItems,
+                shipping: store.shippingAddress
+            )
+            guard let approveURL = URL(string: created.approveUrl) else {
+                throw ZQCheckoutError.invalidApproveURL
+            }
+
+            let authResult = try await ZQCheckoutClient.shared.authenticatePayPal(approveURL: approveURL)
+            switch authResult {
+            case .cancelled:
+                presentAlert(title: "התשלום בוטל", message: "התשלום בוטל — לא בוצע חיוב")
+            case .approved(let token):
+                let captured = try await ZQCheckoutClient.shared.captureOrder(paypalOrderId: token)
+                let order = store.recordConfirmedOrder(
+                    orderId: captured.order.orderId,
+                    paypalCaptureId: captured.order.paypalCaptureId,
+                    totalIls: captured.order.totalIls,
+                    fulfillmentStatus: captured.order.fulfillmentStatus
+                )
+                placedOrder = order
+            }
+        } catch {
+            presentAlert(title: "התשלום לא הושלם", message: error.localizedDescription)
         }
     }
 
@@ -195,19 +243,29 @@ struct BagView: View {
                 .foregroundStyle(EditorialTheme.charcoal)
 
             addressField("שם מלא", text: $store.shippingAddress.fullName)
+            addressField("אימייל לקבלת אישור הזמנה", text: $store.shippingAddress.email, keyboard: .emailAddress, autocap: false)
+            addressField("טלפון לתיאום משלוח", text: $store.shippingAddress.phone, keyboard: .phonePad)
             addressField("רחוב ומספר בית", text: $store.shippingAddress.street)
             HStack(spacing: 10) {
                 addressField("עיר", text: $store.shippingAddress.city)
-                addressField("מיקוד", text: $store.shippingAddress.postalCode)
+                addressField("מיקוד", text: $store.shippingAddress.postalCode, keyboard: .numberPad)
             }
-            addressField("טלפון לתיאום משלוח", text: $store.shippingAddress.phone)
+            addressField("הערות לשליח (אופציונלי)", text: $store.shippingAddress.notes)
         }
         .padding(14)
         .editorialCard(cornerRadius: 14)
     }
 
-    private func addressField(_ placeholder: String, text: Binding<String>) -> some View {
+    private func addressField(
+        _ placeholder: String,
+        text: Binding<String>,
+        keyboard: UIKeyboardType = .default,
+        autocap: Bool = true
+    ) -> some View {
         TextField(placeholder, text: text)
+            .keyboardType(keyboard)
+            .textInputAutocapitalization(autocap ? .sentences : .never)
+            .autocorrectionDisabled(!autocap)
             .font(.system(size: 14))
             .padding(.horizontal, 12)
             .padding(.vertical, 10)
@@ -222,8 +280,7 @@ struct BagView: View {
     }
 
     private var orderSummaryCard: some View {
-        let quote = PrintfulClient.shared.israelStandardQuote(itemCount: store.totalBagQuantity)
-        return VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Text("סה״כ מוצרים (כולל משלוח)")
                     .font(.system(size: 14))
@@ -239,31 +296,41 @@ struct BagView: View {
                     .font(.system(size: 13))
                     .foregroundStyle(EditorialTheme.taupe)
                 Spacer()
-                Text("\(quote.minDeliveryDays)–\(quote.maxDeliveryDays) ימי עסקים לישראל")
+                Text("10–20 ימי עסקים לישראל")
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(EditorialTheme.charcoal)
             }
 
             Button {
-                if let order = store.placePreviewOrder() {
-                    placedOrder = order
-                } else {
-                    showValidationAlert = true
-                }
+                Task { await startPayPalCheckout() }
             } label: {
-                Text("יצירת הזמנת בדיקה (TestFlight) · ₪\(store.bagSubtotalNIS)")
-                    .font(.system(size: 15, weight: .semibold))
-                    .foregroundStyle(EditorialTheme.alabaster)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
-                    .background(
-                        RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .fill(EditorialTheme.charcoal)
+                HStack(spacing: 8) {
+                    if isProcessingCheckout {
+                        ProgressView()
+                            .tint(EditorialTheme.alabaster)
+                    } else {
+                        Image(systemName: "lock.fill")
+                            .font(.system(size: 13, weight: .semibold))
+                    }
+                    Text(
+                        isProcessingCheckout
+                        ? "מתחבר ל־PayPal..."
+                        : "לתשלום מאובטח ב־PayPal / אשראי · ₪\(store.bagSubtotalNIS)"
                     )
+                    .font(.system(size: 15, weight: .semibold))
+                }
+                .foregroundStyle(EditorialTheme.alabaster)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 14)
+                .background(
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .fill(EditorialTheme.charcoal.opacity(isProcessingCheckout ? 0.7 : 1))
+                )
             }
+            .disabled(isProcessingCheckout)
             .padding(.top, 4)
 
-            Text("מצב תצוגת TestFlight — ההזמנה נשמרת מקומית למעקב מלא ללא חיוב כרטיס אשראי.")
+            Text("תשלום מאובטח דרך PayPal (כרטיס אשראי או חשבון PayPal). החיוב מתבצע רק לאחר אישור סופי.")
                 .font(.system(size: 11))
                 .foregroundStyle(EditorialTheme.taupe)
         }
@@ -280,9 +347,14 @@ struct BagView: View {
             ForEach(store.orders) { order in
                 VStack(alignment: .leading, spacing: 10) {
                     HStack {
-                        Text("הזמנה \(order.orderNumber)")
-                            .font(.system(size: 15, weight: .semibold))
-                            .foregroundStyle(EditorialTheme.charcoal)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("הזמנה \(order.orderNumber)")
+                                .font(.system(size: 15, weight: .semibold))
+                                .foregroundStyle(EditorialTheme.charcoal)
+                            Text(order.statusBadgeText)
+                                .font(.system(size: 12, weight: .medium))
+                                .foregroundStyle(EditorialTheme.sage)
+                        }
                         Spacer()
                         Text("₪\(order.totalNIS)")
                             .font(.system(size: 15, weight: .bold))
@@ -293,6 +365,28 @@ struct BagView: View {
                         Text("• \(line.collectionTitle) · \(line.hebrewTitle) (\(line.colorName), \(line.size.rawValue)) ×\(line.quantity)")
                             .font(.system(size: 12))
                             .foregroundStyle(EditorialTheme.taupe)
+                    }
+
+                    if let tracking = order.trackingNumber, !tracking.isEmpty {
+                        HStack(spacing: 8) {
+                            Image(systemName: "shippingbox.fill")
+                                .font(.system(size: 12))
+                                .foregroundStyle(EditorialTheme.sage)
+                            Text("מספר מעקב: \(tracking)")
+                                .font(.system(size: 12, weight: .semibold))
+                                .foregroundStyle(EditorialTheme.charcoal)
+                            Spacer()
+                            if let urlStr = order.trackingUrl, let url = URL(string: urlStr) {
+                                Link("מעקב חבילה", destination: url)
+                                    .font(.system(size: 12, weight: .semibold))
+                                    .foregroundStyle(EditorialTheme.charcoal)
+                            }
+                        }
+                        .padding(8)
+                        .background(
+                            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                .fill(EditorialTheme.sageSoft)
+                        )
                     }
 
                     Divider()
@@ -314,6 +408,37 @@ struct BagView: View {
                             }
                         }
                     }
+
+                    Button {
+                        Task {
+                            refreshingOrderId = order.orderNumber
+                            defer { refreshingOrderId = nil }
+                            do {
+                                try await store.refreshOrderStatus(for: order.orderNumber)
+                            } catch {
+                                presentAlert(title: "עדכון סטטוס", message: "לא ניתן לרענן את סטטוס ההזמנה כרגע.")
+                            }
+                        }
+                    } label: {
+                        HStack(spacing: 6) {
+                            if refreshingOrderId == order.orderNumber {
+                                ProgressView()
+                                    .scaleEffect(0.75)
+                            } else {
+                                Image(systemName: "arrow.clockwise")
+                                    .font(.system(size: 12, weight: .semibold))
+                            }
+                            Text("רענן סטטוס הזמנה")
+                                .font(.system(size: 12, weight: .semibold))
+                        }
+                        .foregroundStyle(EditorialTheme.charcoal)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 7)
+                        .background(
+                            Capsule().fill(EditorialTheme.stoneSurface)
+                        )
+                    }
+                    .disabled(refreshingOrderId == order.orderNumber)
                 }
                 .padding(14)
                 .editorialCard(cornerRadius: 14)
@@ -333,12 +458,19 @@ struct OrderConfirmationSheet: View {
                 Image(systemName: "checkmark.circle.fill")
                     .font(.system(size: 56))
                     .foregroundStyle(EditorialTheme.sage)
-                Text("הזמנת הבדיקה נוצרה!")
+                Text("התשלום התקבל וההזמנה אושרה!")
                     .font(EditorialTheme.editorialTitle(24))
                     .foregroundStyle(EditorialTheme.charcoal)
+                    .multilineTextAlignment(.center)
                 Text("מספר הזמנה \(order.orderNumber) · סה״כ ₪\(order.totalNIS)")
                     .font(.system(size: 15, weight: .medium))
                     .foregroundStyle(EditorialTheme.taupe)
+                Text("שולם · ממתין לייצור")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(EditorialTheme.sage)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 6)
+                    .background(Capsule().fill(EditorialTheme.sageSoft))
                 Text("נשלח אל: \(order.address.fullName), \(order.address.street), \(order.address.city)")
                     .font(.system(size: 13))
                     .foregroundStyle(EditorialTheme.taupe)

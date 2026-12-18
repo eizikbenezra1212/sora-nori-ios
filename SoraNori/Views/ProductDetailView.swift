@@ -257,10 +257,10 @@ struct ProductDetailView: View {
     private var shippingAndDetails: some View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 8) {
-                Label("זמן אספקה משוער: 7–13 ימי עסקים לישראל", systemImage: "shippingbox")
+                Label("זמן אספקה משוער: 10–20 ימי עסקים לישראל", systemImage: "shippingbox")
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(EditorialTheme.charcoal)
-                Text("ייצור לפי דרישה (2–5 ימי ייצור + 5–8 ימי משלוח). מומלץ לבדוק את טבלת המידות בס״מ לפני ההזמנה.")
+                Text("ייצור לפי דרישה ומשלוח בינלאומי ישיר לישראל. מומלץ לבדוק את טבלת המידות בס״מ לפני ההזמנה.")
                     .font(.system(size: 12))
                     .foregroundStyle(EditorialTheme.taupe)
             }

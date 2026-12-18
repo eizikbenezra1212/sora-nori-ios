@@ -85,8 +85,12 @@ final class StoreManager: ObservableObject {
         save()
     }
 
-    func placePreviewOrder() -> OrderRecord? {
-        guard !cartItems.isEmpty, shippingAddress.isValid else { return nil }
+    func recordConfirmedOrder(
+        orderId: String,
+        paypalCaptureId: String?,
+        totalIls: Int,
+        fulfillmentStatus: String?
+    ) -> OrderRecord {
         let snapshots: [OrderLineSnapshot] = cartItems.compactMap { item in
             guard let product = CatalogData.product(byId: item.productId) else { return nil }
             return OrderLineSnapshot(
@@ -99,27 +103,40 @@ final class StoreManager: ObservableObject {
                 unitPriceNIS: product.priceNIS
             )
         }
-        let code = "ZQ-\(Int.random(in: 1040...9890))"
+        let status = fulfillmentStatus ?? "PENDING_FULFILLMENT"
         let order = OrderRecord(
             id: UUID(),
-            orderNumber: code,
+            orderNumber: orderId,
             createdAt: Date(),
-            totalNIS: bagSubtotalNIS,
-            isCustomsFree: isCustomsFree,
+            totalNIS: totalIls,
+            isCustomsFree: totalIls <= CatalogData.israelCustomsFreeThresholdNIS,
             address: shippingAddress,
             lines: snapshots,
-            steps: [
-                OrderStatusStep(title: "ההזמנה התקבלה (תצוגת בדיקה)", subtitle: "הזמנת TestFlight מקומית ללא חיוב אשראי", isCompleted: true),
-                OrderStatusStep(title: "הכנה וייצור", subtitle: "2–5 ימי עסקים ייצור ובקרת איכות", isCompleted: false),
-                OrderStatusStep(title: "משלוח בינלאומי לישראל", subtitle: "5–8 ימי עסקים עד נקודת איסוף / שליח", isCompleted: false),
-                OrderStatusStep(title: "נמסר ללקוח", subtitle: "מעקב מלא באפליקציה", isCompleted: false)
-            ],
-            isPreviewOrder: true
+            steps: OrderRecord.buildSteps(fulfillmentStatus: status, trackingNumber: nil),
+            paypalCaptureId: paypalCaptureId,
+            paymentStatus: "PAID",
+            fulfillmentStatus: status,
+            trackingNumber: nil,
+            trackingUrl: nil
         )
         orders.insert(order, at: 0)
         cartItems.removeAll()
         save()
         return order
+    }
+
+    func refreshOrderStatus(for orderNumber: String) async throws {
+        let statusResp = try await ZQCheckoutClient.shared.fetchOrderStatus(orderId: orderNumber)
+        guard let idx = orders.firstIndex(where: { $0.orderNumber == orderNumber }) else { return }
+        orders[idx].paymentStatus = statusResp.paymentStatus
+        orders[idx].fulfillmentStatus = statusResp.fulfillmentStatus
+        orders[idx].trackingNumber = statusResp.trackingNumber
+        orders[idx].trackingUrl = statusResp.trackingUrl
+        orders[idx].steps = OrderRecord.buildSteps(
+            fulfillmentStatus: statusResp.fulfillmentStatus,
+            trackingNumber: statusResp.trackingNumber
+        )
+        save()
     }
 
     func openCatalog(collection: BrandCollection? = nil, gender: GenderFilter = .all) {
@@ -138,6 +155,7 @@ final class StoreManager: ObservableObject {
         if shippingAddress.fullName.isEmpty {
             shippingAddress = ShippingAddress(
                 fullName: "דניאל כהן",
+                email: "daniel@example.com",
                 street: "רחוב דיזנגוף 102",
                 city: "תל אביב",
                 postalCode: "6433222",
@@ -164,12 +182,9 @@ final class StoreManager: ObservableObject {
                             unitPriceNIS: 229
                         )
                     ],
-                    steps: [
-                        OrderStatusStep(title: "ההזמנה התקבלה", subtitle: "הועברה לייצור", isCompleted: true),
-                        OrderStatusStep(title: "ייצור והדפסה", subtitle: "בתהליך בקרת איכות", isCompleted: true),
-                        OrderStatusStep(title: "בדרך לישראל", subtitle: "צפי הגעה 5–8 ימי עסקים", isCompleted: false)
-                    ],
-                    isPreviewOrder: true
+                    steps: OrderRecord.buildSteps(fulfillmentStatus: "IN_PRODUCTION", trackingNumber: nil),
+                    paymentStatus: "PAID",
+                    fulfillmentStatus: "IN_PRODUCTION"
                 )
             ]
         }
