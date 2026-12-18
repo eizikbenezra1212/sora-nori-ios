@@ -21,7 +21,7 @@ struct ProductDetailView: View {
         NavigationStack {
             VStack(spacing: 0) {
                 ScrollView(showsIndicators: false) {
-                    VStack(alignment: .leading, spacing: 20) {
+                    VStack(alignment: .leading, spacing: 14) {
                         garmentHero
                         titleAndPrice
                         colorSelector
@@ -73,7 +73,7 @@ struct ProductDetailView: View {
             .resizable()
             .aspectRatio(4 / 5, contentMode: .fill)
             .frame(maxWidth: .infinity)
-            .frame(height: 360)
+            .frame(height: 295)
             .clipped()
             .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
             .overlay(
