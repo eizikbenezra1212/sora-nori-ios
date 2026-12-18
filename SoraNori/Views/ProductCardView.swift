@@ -73,7 +73,7 @@ struct ProductCardView: View {
                     HStack(spacing: 4) {
                         Image(systemName: "sparkles")
                             .font(.system(size: 9))
-                        Text(product.silhouette.isBottom ? "רקמת 3D עדינה" : "רקמת 3D בצד החזה")
+                        Text(product.isGraphicEdition ? "רקמת ZQ בחזה + הדפס DTG בגב" : (product.silhouette.isBottom ? "רקמת 3D עדינה" : "רקמת 3D בצד החזה"))
                             .font(.system(size: 10, weight: .medium))
                             .lineLimit(1)
                     }

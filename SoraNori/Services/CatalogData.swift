@@ -233,6 +233,258 @@ enum CatalogData {
             isFeatured: false
         ),
 
+        // Graphic Edition 01 — ₪239
+        Product(
+            id: "graphic-wing",
+            collection: .graphic,
+            gender: .unisex,
+            category: .hoodies,
+            silhouette: .hoodie,
+            englishName: "ZQ Graphic Winged Statue Hoodie",
+            hebrewTitle: "קפוצ׳ון פסל מכונף וקשת",
+            printfulBlankModel: "Cotton Heritage M2580",
+            printfulProductId: 380,
+            priceNIS: 239,
+            estimatedCostNIS: 160,
+            colors: [.washedCharcoal, .black, .offwhite, .stone],
+            fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
+            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על ההדפס.",
+            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״פסל מכונף וקשת״ על הגב. רקמת ZQ בולטת בחזה שמאל + הדפס DTG פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
+            isFeatured: true,
+            backArtworkAssetName: "graphic_01_wing"
+        ),
+
+        // Graphic Edition 02 — ₪239
+        Product(
+            id: "graphic-wave",
+            collection: .graphic,
+            gender: .unisex,
+            category: .hoodies,
+            silhouette: .hoodie,
+            englishName: "ZQ Graphic Japanese Wave Hoodie",
+            hebrewTitle: "קפוצ׳ון גל יפני בתחריט דיו",
+            printfulBlankModel: "Cotton Heritage M2580",
+            printfulProductId: 380,
+            priceNIS: 239,
+            estimatedCostNIS: 160,
+            colors: [.washedCharcoal, .black, .offwhite, .stone],
+            fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
+            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על ההדפס.",
+            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״גל יפני בתחריט דיו״ על הגב. רקמת ZQ בולטת בחזה שמאל + הדפס DTG פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
+            isFeatured: true,
+            backArtworkAssetName: "graphic_02_wave"
+        ),
+
+        // Graphic Edition 03 — ₪239
+        Product(
+            id: "graphic-eagle",
+            collection: .graphic,
+            gender: .unisex,
+            category: .hoodies,
+            silhouette: .hoodie,
+            englishName: "ZQ Graphic Roman Eagle Hoodie",
+            hebrewTitle: "קפוצ׳ון נשר רומאי",
+            printfulBlankModel: "Cotton Heritage M2580",
+            printfulProductId: 380,
+            priceNIS: 239,
+            estimatedCostNIS: 160,
+            colors: [.washedCharcoal, .black, .offwhite, .stone],
+            fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
+            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על ההדפס.",
+            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״נשר רומאי״ על הגב. רקמת ZQ בולטת בחזה שמאל + הדפס DTG פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
+            isFeatured: false,
+            backArtworkAssetName: "graphic_03_eagle"
+        ),
+
+        // Graphic Edition 04 — ₪245
+        Product(
+            id: "graphic-atlas",
+            collection: .graphic,
+            gender: .unisex,
+            category: .hoodies,
+            silhouette: .hoodie,
+            englishName: "ZQ Graphic Atlas Hoodie",
+            hebrewTitle: "קפוצ׳ון אטלס והגלובוס השמימי",
+            printfulBlankModel: "Cotton Heritage M2580",
+            printfulProductId: 380,
+            priceNIS: 245,
+            estimatedCostNIS: 160,
+            colors: [.black, .washedCharcoal, .offwhite, .stone],
+            fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
+            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על ההדפס.",
+            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״אטלס והגלובוס השמימי״ על הגב. רקמת ZQ בולטת בחזה שמאל + הדפס DTG פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
+            isFeatured: true,
+            backArtworkAssetName: "graphic_04_atlas"
+        ),
+
+        // Graphic Edition 05 — ₪239
+        Product(
+            id: "graphic-ronin",
+            collection: .graphic,
+            gender: .unisex,
+            category: .hoodies,
+            silhouette: .hoodie,
+            englishName: "ZQ Graphic Ronin Hoodie",
+            hebrewTitle: "קפוצ׳ון סמוראי מול ירח מלא",
+            printfulBlankModel: "Cotton Heritage M2580",
+            printfulProductId: 380,
+            priceNIS: 239,
+            estimatedCostNIS: 160,
+            colors: [.washedCharcoal, .black, .offwhite, .stone],
+            fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
+            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על ההדפס.",
+            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״סמוראי מול ירח מלא״ על הגב. רקמת ZQ בולטת בחזה שמאל + הדפס DTG פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
+            isFeatured: false,
+            backArtworkAssetName: "graphic_05_ronin"
+        ),
+
+        // Graphic Edition 06 — ₪245
+        Product(
+            id: "graphic-kintsugi",
+            collection: .graphic,
+            gender: .unisex,
+            category: .hoodies,
+            silhouette: .hoodie,
+            englishName: "ZQ Graphic Kintsugi Hoodie",
+            hebrewTitle: "קפוצ׳ון פסל שיש קינטסוגי",
+            printfulBlankModel: "Cotton Heritage M2580",
+            printfulProductId: 380,
+            priceNIS: 245,
+            estimatedCostNIS: 160,
+            colors: [.black, .washedCharcoal, .offwhite, .stone],
+            fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
+            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על ההדפס.",
+            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״פסל שיש קינטסוגי״ על הגב. רקמת ZQ בולטת בחזה שמאל + הדפס DTG פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
+            isFeatured: false,
+            backArtworkAssetName: "graphic_06_kintsugi"
+        ),
+
+        // Graphic Edition 07 — ₪239
+        Product(
+            id: "graphic-rosette",
+            collection: .graphic,
+            gender: .unisex,
+            category: .hoodies,
+            silhouette: .hoodie,
+            englishName: "ZQ Graphic Rose Window Hoodie",
+            hebrewTitle: "קפוצ׳ון חלון רוזטה גותי",
+            printfulBlankModel: "Cotton Heritage M2580",
+            printfulProductId: 380,
+            priceNIS: 239,
+            estimatedCostNIS: 160,
+            colors: [.offwhite, .black, .washedCharcoal, .stone],
+            fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
+            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על ההדפס.",
+            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״חלון רוזטה גותי״ על הגב. רקמת ZQ בולטת בחזה שמאל + הדפס DTG פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
+            isFeatured: false,
+            backArtworkAssetName: "graphic_07_rosette"
+        ),
+
+        // Graphic Edition 08 — ₪239
+        Product(
+            id: "graphic-lion",
+            collection: .graphic,
+            gender: .unisex,
+            category: .hoodies,
+            silhouette: .hoodie,
+            englishName: "ZQ Graphic Lion Hoodie",
+            hebrewTitle: "קפוצ׳ון ראש אריה גיאומטרי",
+            printfulBlankModel: "Cotton Heritage M2580",
+            printfulProductId: 380,
+            priceNIS: 239,
+            estimatedCostNIS: 160,
+            colors: [.olive, .black, .washedCharcoal, .offwhite],
+            fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
+            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על ההדפס.",
+            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״ראש אריה גיאומטרי״ על הגב. רקמת ZQ בולטת בחזה שמאל + הדפס DTG פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
+            isFeatured: false,
+            backArtworkAssetName: "graphic_08_lion"
+        ),
+
+        // Graphic Edition 09 — ₪245
+        Product(
+            id: "graphic-astrolabe",
+            collection: .graphic,
+            gender: .unisex,
+            category: .hoodies,
+            silhouette: .hoodie,
+            englishName: "ZQ Graphic Celestial Compass Hoodie",
+            hebrewTitle: "קפוצ׳ון מצפן שמימי ומופעי ירח",
+            printfulBlankModel: "Cotton Heritage M2580",
+            printfulProductId: 380,
+            priceNIS: 245,
+            estimatedCostNIS: 160,
+            colors: [.navy, .black, .washedCharcoal, .offwhite],
+            fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
+            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על ההדפס.",
+            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״מצפן שמימי ומופעי ירח״ על הגב. רקמת ZQ בולטת בחזה שמאל + הדפס DTG פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
+            isFeatured: false,
+            backArtworkAssetName: "graphic_09_astrolabe"
+        ),
+
+        // Graphic Edition 10 — ₪239
+        Product(
+            id: "graphic-hands",
+            collection: .graphic,
+            gender: .unisex,
+            category: .hoodies,
+            silhouette: .hoodie,
+            englishName: "ZQ Graphic Classical Hands Hoodie",
+            hebrewTitle: "קפוצ׳ון ידיים קלאסיות במסגרת",
+            printfulBlankModel: "Cotton Heritage M2580",
+            printfulProductId: 380,
+            priceNIS: 239,
+            estimatedCostNIS: 160,
+            colors: [.washedCharcoal, .black, .offwhite, .stone],
+            fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
+            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על ההדפס.",
+            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״ידיים קלאסיות במסגרת״ על הגב. רקמת ZQ בולטת בחזה שמאל + הדפס DTG פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
+            isFeatured: false,
+            backArtworkAssetName: "graphic_10_hands"
+        ),
+
+        // Graphic Edition 11 — ₪239
+        Product(
+            id: "graphic-koi",
+            collection: .graphic,
+            gender: .unisex,
+            category: .hoodies,
+            silhouette: .hoodie,
+            englishName: "ZQ Graphic Twin Koi Hoodie",
+            hebrewTitle: "קפוצ׳ון שני דגי קוי במעגל",
+            printfulBlankModel: "Cotton Heritage M2580",
+            printfulProductId: 380,
+            priceNIS: 239,
+            estimatedCostNIS: 160,
+            colors: [.stone, .black, .washedCharcoal, .offwhite],
+            fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
+            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על ההדפס.",
+            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״שני דגי קוי במעגל״ על הגב. רקמת ZQ בולטת בחזה שמאל + הדפס DTG פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
+            isFeatured: false,
+            backArtworkAssetName: "graphic_11_koi"
+        ),
+
+        // Graphic Edition 12 — ₪245
+        Product(
+            id: "graphic-phoenix",
+            collection: .graphic,
+            gender: .unisex,
+            category: .hoodies,
+            silhouette: .hoodie,
+            englishName: "ZQ Graphic Phoenix Hoodie",
+            hebrewTitle: "קפוצ׳ון עוף החול פרוש כנפיים",
+            printfulBlankModel: "Cotton Heritage M2580",
+            printfulProductId: 380,
+            priceNIS: 245,
+            estimatedCostNIS: 160,
+            colors: [.black, .washedCharcoal, .offwhite, .stone],
+            fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
+            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על ההדפס.",
+            description: "קפוצ׳ון ZQ Graphic Edition עם איור ״עוף החול פרוש כנפיים״ על הגב. רקמת ZQ בולטת בחזה שמאל + הדפס DTG פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
+            isFeatured: false,
+            backArtworkAssetName: "graphic_12_phoenix"
+        ),
+
         // MARK: - Pants Lineup (מכנסיים)
 
         Product(
