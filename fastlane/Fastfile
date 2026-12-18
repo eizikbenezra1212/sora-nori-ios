@@ -6,7 +6,7 @@ default_platform(:ios)
 platform :ios do
   desc "Build a signed App Store ipa and upload it to TestFlight (internal only, never submits for review)"
   lane :beta do
-    bundle_id = "com.soranori.fashion"
+    bundle_id = "com.zqfashion.app"
     team_id = ENV.fetch("APPLE_TEAM_ID")
     api_key = app_store_connect_api_key(
       key_id: ENV.fetch("ASC_KEY_ID"),
@@ -16,7 +16,7 @@ platform :ios do
       in_house: false
     )
 
-    keychain_name = "soranori-ci"
+    keychain_name = "zq-ci"
     keychain_password = "ci-temp-password"
     create_keychain(
       name: keychain_name,

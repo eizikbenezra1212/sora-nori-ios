@@ -58,9 +58,9 @@ jobs:
           capture() {
             NAME="$1"; SCREEN="$2"
             for ATTEMPT in 1 2 3 4; do
-              xcrun simctl terminate "$DEVICE" com.soranori.fashion || true
+              xcrun simctl terminate "$DEVICE" com.zqfashion.app || true
               sleep 2
-              xcrun simctl launch "$DEVICE" com.soranori.fashion --screenshot-screen "$SCREEN"
+              xcrun simctl launch "$DEVICE" com.zqfashion.app --screenshot-screen "$SCREEN"
               sleep 8
               xcrun simctl io "$DEVICE" screenshot "screenshots/$NAME.png"
               SIZE=$(stat -f%z "screenshots/$NAME.png")
