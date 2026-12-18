@@ -9,6 +9,7 @@ enum ScreenshotScreen: String {
     case bag
     case graphic_detail
     case graphic_catalog
+    case women_catalog
 }
 
 enum ScreenshotLaunch {
@@ -42,6 +43,8 @@ struct ScreenshotRootView: View {
                 }
             case .graphic_catalog:
                 tabShell(selection: 1)
+            case .women_catalog:
+                tabShell(selection: 1)
             }
         }
         .onAppear {
@@ -50,6 +53,10 @@ struct ScreenshotRootView: View {
             }
             if screen == .graphic_catalog {
                 store.catalogCollectionFilter = .graphic
+            }
+            if screen == .women_catalog {
+                store.catalogCollectionFilter = nil
+                store.catalogGenderFilter = .women
             }
         }
         .environment(\.layoutDirection, .rightToLeft)

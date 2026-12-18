@@ -77,11 +77,14 @@ struct ProductDetailView: View {
     }
 
     private var garmentHero: some View {
-        Image(heroImageName)
-            .resizable()
-            .aspectRatio(4 / 5, contentMode: .fill)
+        EditorialTheme.stoneSurface
             .frame(maxWidth: .infinity)
-            .frame(height: 295)
+            .frame(height: 310)
+            .overlay {
+                Image(heroImageName)
+                    .resizable()
+                    .scaledToFill()
+            }
             .clipped()
             .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
             .overlay(

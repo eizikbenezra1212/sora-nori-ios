@@ -68,8 +68,14 @@ struct SizeGuideView: View {
             HStack(spacing: 8) {
                 silhouetteChip(.tee, "טי קלאסית")
                 silhouetteChip(.oversize, "אוברסייז")
+                silhouetteChip(.cropTop, "קרופ-טופ")
+                silhouetteChip(.ribTank, "גופיית ריב")
+                silhouetteChip(.croppedSweatshirt, "סווטשירט קרופ")
+                silhouetteChip(.croppedHoodie, "קפוצ׳ון קרופ")
                 silhouetteChip(.crewneck, "סווטשירט")
                 silhouetteChip(.hoodie, "קפוצ׳ון")
+                silhouetteChip(.leggings, "טייץ גבוה")
+                silhouetteChip(.joggers, "טרנינג נשים")
             }
         }
     }
@@ -94,9 +100,9 @@ struct SizeGuideView: View {
         VStack(spacing: 0) {
             HStack {
                 Text("מידה").frame(maxWidth: .infinity, alignment: .leading)
-                Text("רוחב חזה (ס״מ)").frame(maxWidth: .infinity)
+                Text(activeSilhouette.isBottom ? "מותניים (ס״מ)" : "רוחב חזה (ס״מ)").frame(maxWidth: .infinity)
                 Text("אורך (ס״מ)").frame(maxWidth: .infinity)
-                Text("כתפיים (ס״מ)").frame(maxWidth: .infinity)
+                Text(activeSilhouette.isBottom ? "ירכיים (ס״מ)" : "כתפיים (ס״מ)").frame(maxWidth: .infinity)
             }
             .font(.system(size: 12, weight: .semibold))
             .foregroundStyle(EditorialTheme.taupe)
@@ -137,9 +143,15 @@ struct SizeGuideView: View {
             Text("איך מודדים נכון?")
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(EditorialTheme.charcoal)
-            measureLine("רוחב חזה:", "פרשו חולצה על משטח ישר ומדדו מבית שחי לבית שחי (בס״מ).")
-            measureLine("אורך:", "מדדו מהנקודה הגבוהה בכתף ליד הצווארון ועד קצה השוליים.")
-            measureLine("כתפיים:", "מדדו מתפר כתף אחד לתפר הכתף השני בקו ישר.")
+            if activeSilhouette.isBottom {
+                measureLine("מותניים:", "מדדו היקף סביב החלק הצר ביותר של המותן (בס״מ).")
+                measureLine("אורך:", "מדדו מקו המותן ועד קצה המכנס בקרסול.")
+                measureLine("ירכיים:", "מדדו היקף סביב החלק המלא ביותר של הירכיים (בס״מ).")
+            } else {
+                measureLine("רוחב חזה:", "פרשו חולצה על משטח ישר ומדדו מבית שחי לבית שחי (בס״מ).")
+                measureLine("אורך:", "מדדו מהנקודה הגבוהה בכתף ליד הצווארון ועד קצה השוליים.")
+                measureLine("כתפיים:", "מדדו מתפר כתף אחד לתפר הכתף השני בקו ישר.")
+            }
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)

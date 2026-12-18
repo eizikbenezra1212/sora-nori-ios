@@ -94,10 +94,13 @@ struct HomeView: View {
             store.openCatalog(collection: .graphic, gender: selectedGender)
         } label: {
             HStack(spacing: 0) {
-                Image(BrandCollection.graphic.heroImageName)
-                    .resizable()
-                    .aspectRatio(contentMode: .fill)
+                EditorialTheme.stoneSurface
                     .frame(width: 118, height: 124)
+                    .overlay {
+                        Image(BrandCollection.graphic.heroImageName)
+                            .resizable()
+                            .scaledToFill()
+                    }
                     .clipped()
 
                 VStack(alignment: .leading, spacing: 4) {
@@ -135,11 +138,14 @@ struct HomeView: View {
             store.openCatalog(collection: collection, gender: selectedGender)
         } label: {
             VStack(alignment: .leading, spacing: 0) {
-                Image(collection.heroImageName)
-                    .resizable()
-                    .aspectRatio(3 / 2, contentMode: .fill)
+                EditorialTheme.stoneSurface
                     .frame(maxWidth: .infinity)
                     .frame(height: 118)
+                    .overlay {
+                        Image(collection.heroImageName)
+                            .resizable()
+                            .scaledToFill()
+                    }
                     .clipped()
 
                 VStack(alignment: .leading, spacing: 4) {

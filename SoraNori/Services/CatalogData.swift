@@ -484,6 +484,127 @@ enum CatalogData {
             isFeatured: false,
             backArtworkAssetName: "graphic_12_phoenix"
         ),
+        // MARK: - Dedicated Women's Line (קו נשים)
+
+        // Women 01 — ₪139
+        Product(
+            id: "women-crop-top",
+            collection: .minimal,
+            gender: .women,
+            category: .cropsAndTanks,
+            silhouette: .cropTop,
+            englishName: "ZQ Minimal Ribbed Crop Top",
+            hebrewTitle: "קרופ-טופ ריב אלגנטי",
+            printfulBlankModel: "Women's Ribbed Crop Top",
+            printfulProductId: 0,
+            priceNIS: 139,
+            estimatedCostNIS: 78,
+            colors: [.offwhite, .black, .stone, .olive],
+            fabricSummary: "95% כותנה סרוקה, 5% אלסטן, סריגת ריב עדינה ונושמת 230 גרם/מ״ר.",
+            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל לשמירה על הגמישות.",
+            description: "קרופ-טופ ריב נשי בגזרה צמודה ומחמיאה מקולקציית ZQ Minimal, עם רקמת ZQ עדינה ובולטת בחזה שמאל. מושלם לבד או מתחת לג׳קט.",
+            isFeatured: true
+        ),
+
+        // Women 02 — ₪129
+        Product(
+            id: "women-rib-tank",
+            collection: .minimal,
+            gender: .women,
+            category: .cropsAndTanks,
+            silhouette: .ribTank,
+            englishName: "ZQ Minimal Fitted Rib Tank",
+            hebrewTitle: "גופיית ריב מחמיאה",
+            printfulBlankModel: "Women's Fitted Rib Tank",
+            printfulProductId: 0,
+            priceNIS: 129,
+            estimatedCostNIS: 72,
+            colors: [.offwhite, .black, .stone, .navy],
+            fabricSummary: "95% כותנה רכה, 5% אלסטן, סריגת ריב אלסטית איכותית שאינה שקופה.",
+            careInstructions: "כביסה קרה ב-30 מעלות, ייבוש בצל.",
+            description: "גופיית ריב מינימליסטית בגזרה נשית מחמיאה עם מפתח עגול נקי וכתפיות רחבות. מעוטרת ברקמת ZQ טונאלית קטנה בצד החזה.",
+            isFeatured: true
+        ),
+
+        // Women 03 — ₪219
+        Product(
+            id: "women-cropped-hoodie",
+            collection: .street,
+            gender: .women,
+            category: .hoodies,
+            silhouette: .croppedHoodie,
+            englishName: "ZQ Street Cropped Hoodie",
+            hebrewTitle: "קפוצ׳ון קרופ פרימיום",
+            printfulBlankModel: "Women's Heavyweight Cropped Hoodie",
+            printfulProductId: 0,
+            priceNIS: 219,
+            estimatedCostNIS: 138,
+            colors: [.washedCharcoal, .offwhite, .black, .stone],
+            fabricSummary: "פליז כבד ורך 320 גרם/מ״ר, 80% כותנה סרוקה 20% פוליאסטר, גזרה בוקסית קרופ.",
+            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל.",
+            description: "קפוצ׳ון קרופ פרימיום לנשים מקולקציית ZQ Street עם כובע מבני ללא שרוכים, כתף נופלת ורקמת ZQ כסופה בולטת בחזה שמאל.",
+            isFeatured: true
+        ),
+
+        // Women 04 — ₪199
+        Product(
+            id: "women-cropped-sweatshirt",
+            collection: .minimal,
+            gender: .women,
+            category: .sweatshirts,
+            silhouette: .croppedSweatshirt,
+            englishName: "ZQ Minimal Cropped Sweatshirt",
+            hebrewTitle: "סווטשירט קרופ רך",
+            printfulBlankModel: "Women's Cropped Crewneck Sweatshirt",
+            printfulProductId: 0,
+            priceNIS: 199,
+            estimatedCostNIS: 124,
+            colors: [.stone, .offwhite, .black, .heather],
+            fabricSummary: "פליז כותנה מוברש ורך 300 גרם/מ״ר, שולי ריב אלסטיים במותן ובשרוולים.",
+            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל.",
+            description: "סווטשירט קרופ רך ואלגנטי לנשים בגזרה נשית מאוזנת שמחמיאה למותן גבוה, עם רקמת ZQ עדינה בצד החזה.",
+            isFeatured: false
+        ),
+
+        // Women 05 — ₪189
+        Product(
+            id: "women-high-leggings",
+            collection: .minimal,
+            gender: .women,
+            category: .bottoms,
+            silhouette: .leggings,
+            englishName: "ZQ Minimal High-Waisted Leggings",
+            hebrewTitle: "טייץ גבוה מעצב",
+            printfulBlankModel: "Women's High-Waisted Sculpting Leggings",
+            printfulProductId: 0,
+            priceNIS: 189,
+            estimatedCostNIS: 112,
+            colors: [.black, .olive, .navy, .washedCharcoal],
+            fabricSummary: "בד אינטרלוק מט מעצב 270 גרם/מ״ר, 78% ניילון מיקרופייבר 22% אלסטן, אטום לחלוטין.",
+            careInstructions: "כביסה קרה ב-30 מעלות ללא מרכך, ייבוש בצל.",
+            description: "טייץ גבוה מעצב בגימור מט יוקרתי עם חגורת מותן רחבה ותומכת שיושבת בצורה מושלמת ליומיום ולסטודיו. כולל רקמת ZQ קטנה בירך שמאל.",
+            isFeatured: true
+        ),
+
+        // Women 06 — ₪219
+        Product(
+            id: "women-relaxed-joggers",
+            collection: .street,
+            gender: .women,
+            category: .bottoms,
+            silhouette: .joggers,
+            englishName: "ZQ Street Relaxed Women's Joggers",
+            hebrewTitle: "מכנסי טרנינג בגזרה נשית",
+            printfulBlankModel: "Women's Heavyweight Fleece Joggers",
+            printfulProductId: 0,
+            priceNIS: 219,
+            estimatedCostNIS: 135,
+            colors: [.heather, .black, .stone, .washedCharcoal],
+            fabricSummary: "פליז כותנה כבד 310 גרם/מ״ר, מותן גבוה אלסטי עם שרוך טונאלי וכיסי צד עמוקים.",
+            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל.",
+            description: "מכנסי טרנינג פרימיום בגזרה נשית מרווחת עם מותן גבוה וגימור גומי מדויק בקרסול. משתלבים מושלם עם קפוצ׳ון הקרופ של ZQ Street.",
+            isFeatured: false
+        ),
     ]
 
     static func product(byId id: String) -> Product? {
@@ -524,6 +645,54 @@ enum CatalogData {
                 SizeMeasurement(size: .l, chestCm: "62", lengthCm: "74", shoulderCm: "61"),
                 SizeMeasurement(size: .xl, chestCm: "67", lengthCm: "76", shoulderCm: "66"),
                 SizeMeasurement(size: .xxl, chestCm: "72", lengthCm: "79", shoulderCm: "71")
+            ]
+        case .cropTop:
+            return [
+                SizeMeasurement(size: .s, chestCm: "39", lengthCm: "43", shoulderCm: "35"),
+                SizeMeasurement(size: .m, chestCm: "42", lengthCm: "45", shoulderCm: "37"),
+                SizeMeasurement(size: .l, chestCm: "45", lengthCm: "47", shoulderCm: "39"),
+                SizeMeasurement(size: .xl, chestCm: "49", lengthCm: "49", shoulderCm: "41"),
+                SizeMeasurement(size: .xxl, chestCm: "53", lengthCm: "51", shoulderCm: "43")
+            ]
+        case .ribTank:
+            return [
+                SizeMeasurement(size: .s, chestCm: "37", lengthCm: "52", shoulderCm: "26"),
+                SizeMeasurement(size: .m, chestCm: "40", lengthCm: "54", shoulderCm: "28"),
+                SizeMeasurement(size: .l, chestCm: "43", lengthCm: "56", shoulderCm: "30"),
+                SizeMeasurement(size: .xl, chestCm: "47", lengthCm: "58", shoulderCm: "32"),
+                SizeMeasurement(size: .xxl, chestCm: "51", lengthCm: "60", shoulderCm: "34")
+            ]
+        case .croppedHoodie:
+            return [
+                SizeMeasurement(size: .s, chestCm: "53", lengthCm: "49", shoulderCm: "52"),
+                SizeMeasurement(size: .m, chestCm: "56", lengthCm: "51", shoulderCm: "55"),
+                SizeMeasurement(size: .l, chestCm: "59", lengthCm: "53", shoulderCm: "58"),
+                SizeMeasurement(size: .xl, chestCm: "63", lengthCm: "55", shoulderCm: "61"),
+                SizeMeasurement(size: .xxl, chestCm: "67", lengthCm: "57", shoulderCm: "64")
+            ]
+        case .croppedSweatshirt:
+            return [
+                SizeMeasurement(size: .s, chestCm: "52", lengthCm: "48", shoulderCm: "51"),
+                SizeMeasurement(size: .m, chestCm: "55", lengthCm: "50", shoulderCm: "54"),
+                SizeMeasurement(size: .l, chestCm: "58", lengthCm: "52", shoulderCm: "57"),
+                SizeMeasurement(size: .xl, chestCm: "62", lengthCm: "54", shoulderCm: "60"),
+                SizeMeasurement(size: .xxl, chestCm: "66", lengthCm: "56", shoulderCm: "63")
+            ]
+        case .leggings:
+            return [
+                SizeMeasurement(size: .s, chestCm: "64–70", lengthCm: "92", shoulderCm: "88–94"),
+                SizeMeasurement(size: .m, chestCm: "70–76", lengthCm: "94", shoulderCm: "94–100"),
+                SizeMeasurement(size: .l, chestCm: "76–83", lengthCm: "96", shoulderCm: "100–107"),
+                SizeMeasurement(size: .xl, chestCm: "83–91", lengthCm: "98", shoulderCm: "107–115"),
+                SizeMeasurement(size: .xxl, chestCm: "91–99", lengthCm: "100", shoulderCm: "115–123")
+            ]
+        case .joggers:
+            return [
+                SizeMeasurement(size: .s, chestCm: "66–72", lengthCm: "97", shoulderCm: "94–100"),
+                SizeMeasurement(size: .m, chestCm: "72–78", lengthCm: "99", shoulderCm: "100–106"),
+                SizeMeasurement(size: .l, chestCm: "78–85", lengthCm: "101", shoulderCm: "106–113"),
+                SizeMeasurement(size: .xl, chestCm: "85–93", lengthCm: "103", shoulderCm: "113–121"),
+                SizeMeasurement(size: .xxl, chestCm: "93–101", lengthCm: "105", shoulderCm: "121–129")
             ]
         }
     }

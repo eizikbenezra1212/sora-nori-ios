@@ -94,8 +94,10 @@ enum ProductGender: String, Codable {
 enum GarmentCategory: String, CaseIterable, Codable, Identifiable {
     case tees
     case oversize
+    case cropsAndTanks
     case sweatshirts
     case hoodies
+    case bottoms
 
     var id: String { rawValue }
 
@@ -103,8 +105,10 @@ enum GarmentCategory: String, CaseIterable, Codable, Identifiable {
         switch self {
         case .tees: return "חולצות טי"
         case .oversize: return "אוברסייז"
+        case .cropsAndTanks: return "קרופ וגופיות"
         case .sweatshirts: return "סווטשירטים"
         case .hoodies: return "קפוצ׳ונים"
+        case .bottoms: return "טייץ ומכנסיים"
         }
     }
 }
@@ -114,6 +118,16 @@ enum GarmentSilhouette: String, Codable {
     case oversize
     case crewneck
     case hoodie
+    case cropTop
+    case ribTank
+    case croppedHoodie
+    case croppedSweatshirt
+    case leggings
+    case joggers
+
+    var isBottom: Bool {
+        self == .leggings || self == .joggers
+    }
 
     var fitNote: String {
         switch self {
@@ -121,6 +135,12 @@ enum GarmentSilhouette: String, Codable {
         case .oversize: return "גזרת כתף נופלת רחבה ומרווחת (Relaxed Oversize)"
         case .crewneck: return "גזרה קלאסית נוחה עם ריב אלסטי בצווארון ובשרוולים"
         case .hoodie: return "גזרה מרווחת עם קפוצ׳ון דו-שכבתי וכיס קדמי"
+        case .cropTop: return "גזרת קרופ צמודה ומחמיאה מכותנת ריב גמישה (Fitted Rib Crop)"
+        case .ribTank: return "גופיית ריב מחמיאה עם כתפיות רחבות וגזרה צמודה (Fitted Rib Tank)"
+        case .croppedHoodie: return "קפוצ׳ון קרופ בגזרה בוקסית מרווחת עם שולי ריב אלסטיים (Boxy Cropped Fit)"
+        case .croppedSweatshirt: return "סווטשירט קרופ רך עם כתף נופלת וגזרה מודרנית (Relaxed Cropped Fit)"
+        case .leggings: return "טייץ גבוה ומעצב עם חגורת מותן רחבה ואחיזה נוחה (High-Waisted Sculpting Fit)"
+        case .joggers: return "מכנסי טרנינג בגזרה נשית מרווחת עם מותן גבוה וגומי בקרסול (Relaxed Tapered Fit)"
         }
     }
 }
@@ -208,6 +228,9 @@ struct Product: Identifiable, Codable, Hashable {
     var embroiderySpec: String {
         if isGraphicEdition {
             return "רקמת ZQ בולטת בחזה שמאל + הדפס DTG פרימיום בגב על פליז כבד"
+        }
+        if silhouette.isBottom {
+            return "רקמה בולטת (3D Embroidery) עדינה במותן/ירך שמאל — לוגו ZQ ב\(collection.embroideryThread)"
         }
         return "רקמה בולטת (3D Embroidery) קטנה בצד החזה — לוגו ZQ ב\(collection.embroideryThread)"
     }

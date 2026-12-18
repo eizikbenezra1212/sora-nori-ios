@@ -7,13 +7,21 @@ struct CatalogView: View {
     @State private var sortOption: CatalogSort = .featured
     let onSelectProduct: (Product) -> Void
 
-    private var filteredProducts: [Product] {
+    private var baseFilteredProducts: [Product] {
         var list = CatalogData.products
-
         if let col = store.catalogCollectionFilter {
             list = list.filter { $0.collection == col }
         }
-        list = list.filter { $0.gender.matches(store.catalogGenderFilter) }
+        return list.filter { $0.gender.matches(store.catalogGenderFilter) }
+    }
+
+    private var availableCategories: [GarmentCategory] {
+        let present = Set(baseFilteredProducts.map(\.category))
+        return GarmentCategory.allCases.filter { present.contains($0) }
+    }
+
+    private var filteredProducts: [Product] {
+        var list = baseFilteredProducts
 
         if let cat = selectedCategory {
             list = list.filter { $0.category == cat }
@@ -70,6 +78,16 @@ struct CatalogView: View {
             .background(EditorialTheme.alabaster.ignoresSafeArea())
             .navigationTitle("קטלוג")
             .navigationBarTitleDisplayMode(.inline)
+            .onChange(of: store.catalogCollectionFilter) { _, _ in
+                if let cat = selectedCategory, !availableCategories.contains(cat) {
+                    selectedCategory = nil
+                }
+            }
+            .onChange(of: store.catalogGenderFilter) { _, _ in
+                if let cat = selectedCategory, !availableCategories.contains(cat) {
+                    selectedCategory = nil
+                }
+            }
         }
     }
 
@@ -131,15 +149,18 @@ struct CatalogView: View {
         .buttonStyle(.plain)
     }
 
+    @ViewBuilder
     private var categoryChips: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                chip(title: "כל הדגמים", active: selectedCategory == nil) {
-                    selectedCategory = nil
-                }
-                ForEach(GarmentCategory.allCases) { category in
-                    chip(title: category.title, active: selectedCategory == category) {
-                        selectedCategory = category
+        if availableCategories.count > 1 {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    chip(title: "כל הדגמים", active: selectedCategory == nil) {
+                        selectedCategory = nil
+                    }
+                    ForEach(availableCategories) { category in
+                        chip(title: category.title, active: selectedCategory == category) {
+                            selectedCategory = category
+                        }
                     }
                 }
             }

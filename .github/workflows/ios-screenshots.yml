@@ -75,6 +75,7 @@ jobs:
           capture 05_bag bag
           capture 06_graphic_detail graphic_detail
           capture 07_graphic_catalog graphic_catalog
+          capture 08_women_catalog women_catalog
           ls -la screenshots
 
       - name: Collect simulator diagnostics

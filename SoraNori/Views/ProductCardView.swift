@@ -9,10 +9,13 @@ struct ProductCardView: View {
         Button(action: onTap) {
             VStack(alignment: .leading, spacing: 8) {
                 ZStack(alignment: .topLeading) {
-                    Image(product.cardImageName)
-                        .resizable()
-                        .aspectRatio(4 / 5, contentMode: .fill)
-                        .frame(maxWidth: .infinity)
+                    EditorialTheme.stoneSurface
+                        .aspectRatio(4 / 5, contentMode: .fit)
+                        .overlay {
+                            Image(product.cardImageName)
+                                .resizable()
+                                .scaledToFill()
+                        }
                         .clipped()
                         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
 
@@ -70,7 +73,7 @@ struct ProductCardView: View {
                     HStack(spacing: 4) {
                         Image(systemName: "sparkles")
                             .font(.system(size: 9))
-                        Text(product.isGraphicEdition ? "רקמת ZQ בחזה + הדפס DTG בגב" : "רקמת 3D בצד החזה")
+                        Text(product.isGraphicEdition ? "רקמת ZQ בחזה + הדפס DTG בגב" : (product.silhouette.isBottom ? "רקמת 3D עדינה" : "רקמת 3D בצד החזה"))
                             .font(.system(size: 10, weight: .medium))
                             .lineLimit(1)
                     }

@@ -2,8 +2,7 @@
   "images": [
     {
       "filename": "hero_street.jpg",
-      "idiom": "universal",
-      "scale": "2x"
+      "idiom": "universal"
     }
   ],
   "info": {
