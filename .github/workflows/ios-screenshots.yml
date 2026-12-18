@@ -57,10 +57,16 @@ jobs:
           mkdir -p screenshots
           capture() {
             NAME="$1"; SCREEN="$2"
-            xcrun simctl terminate "$DEVICE" com.soranori.fashion || true
-            xcrun simctl launch "$DEVICE" com.soranori.fashion --screenshot-screen "$SCREEN"
-            sleep 5
-            xcrun simctl io "$DEVICE" screenshot "screenshots/$NAME.png"
+            for ATTEMPT in 1 2 3 4; do
+              xcrun simctl terminate "$DEVICE" com.soranori.fashion || true
+              sleep 2
+              xcrun simctl launch "$DEVICE" com.soranori.fashion --screenshot-screen "$SCREEN"
+              sleep 8
+              xcrun simctl io "$DEVICE" screenshot "screenshots/$NAME.png"
+              SIZE=$(stat -f%z "screenshots/$NAME.png")
+              echo "$NAME attempt $ATTEMPT size $SIZE"
+              if [ "$SIZE" -gt 150000 ]; then break; fi
+            done
           }
           capture 01_home home
           capture 02_catalog catalog
