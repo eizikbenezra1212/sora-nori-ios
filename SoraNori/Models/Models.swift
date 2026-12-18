@@ -125,6 +125,7 @@ enum GarmentColor: String, CaseIterable, Codable, Identifiable {
     case olive
     case navy
     case heather
+    case washedCharcoal
 
     var id: String { rawValue }
 
@@ -136,6 +137,7 @@ enum GarmentColor: String, CaseIterable, Codable, Identifiable {
         case .olive: return "זית"
         case .navy: return "כחול נייבי"
         case .heather: return "אפור מלאנז׳"
+        case .washedCharcoal: return "פחם שטוף"
         }
     }
 
@@ -147,6 +149,7 @@ enum GarmentColor: String, CaseIterable, Codable, Identifiable {
         case .olive: return Color(hex: "4B5443")
         case .navy: return Color(hex: "1F2A3A")
         case .heather: return Color(hex: "A6A6A8")
+        case .washedCharcoal: return Color(hex: "3A3A3C")
         }
     }
 }
