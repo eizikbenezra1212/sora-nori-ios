@@ -231,7 +231,7 @@ enum CatalogData {
             careInstructions: "כביסה קרה עדינה, אין להשתמש במייבש חם.",
             description: "קפוצ׳ון החתימה של ZQ Minimal — מרקם קטיפתי מבפנים, צורה נקייה מבחוץ ונשאר מתחת לרף הפטור ממכס בישראל. לוגו ZQ קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
             isFeatured: false
-        )
+        ),
 
         // Graphic Edition 01 — ₪239
         Product(
