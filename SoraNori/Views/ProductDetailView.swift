@@ -226,6 +226,7 @@ struct ProductDetailView: View {
                     .font(.system(size: 14))
                     .foregroundStyle(EditorialTheme.taupe)
                 Divider()
+                detailRow(title: "לוגו ורקמה", value: product.embroiderySpec)
                 detailRow(title: "הרכב בד", value: product.fabricSummary)
                 detailRow(title: "טיפול וכביסה", value: product.careInstructions)
                 detailRow(title: "דגם בסיס", value: product.printfulBlankModel)

@@ -36,6 +36,14 @@ enum BrandCollection: String, CaseIterable, Codable, Identifiable {
         case .minimal: return "hero_minimal"
         }
     }
+
+    /// Raised 3D embroidery thread finish of the small left-chest OWN logo
+    var embroideryThread: String {
+        switch self {
+        case .street: return "חוט כסוף מטאלי"
+        case .minimal: return "חוט טונאלי בגוון הבד"
+        }
+    }
 }
 
 enum GenderFilter: String, CaseIterable, Identifiable {
@@ -181,6 +189,10 @@ struct Product: Identifiable, Codable, Hashable {
 
     var primaryColor: GarmentColor {
         colors.first ?? .black
+    }
+
+    var embroiderySpec: String {
+        "רקמה בולטת (3D Embroidery) קטנה בצד החזה — לוגו OWN ב\(collection.embroideryThread)"
     }
 
     func imageName(for color: GarmentColor) -> String {

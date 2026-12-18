@@ -67,6 +67,15 @@ struct ProductCardView: View {
                             .foregroundStyle(EditorialTheme.taupe)
                     }
 
+                    HStack(spacing: 4) {
+                        Image(systemName: "sparkles")
+                            .font(.system(size: 9))
+                        Text("רקמת 3D בצד החזה")
+                            .font(.system(size: 10, weight: .medium))
+                            .lineLimit(1)
+                    }
+                    .foregroundStyle(EditorialTheme.sand)
+
                     HStack(alignment: .firstTextBaseline) {
                         Text("₪\(product.priceNIS)")
                             .font(.system(size: 16, weight: .semibold))

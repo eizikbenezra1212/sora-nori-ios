@@ -21,7 +21,7 @@ enum CatalogData {
             colors: [.black, .offwhite, .stone, .olive],
             fabricSummary: "100% כותנה סרוקה במשקל 180 גרם/מ״ר, עמידה בכביסות.",
             careInstructions: "כביסה הפוכה ב-30 מעלות. אין לייבש במייבש בחום גבוה.",
-            description: "טי-שירט יומיומית בקו נקי עם לוגו OWN קטן ועדין בצד שמאל של החזה. יושבת בצורה מחמיאה ומדויקת לכל שעות היום.",
+            description: "טי-שירט יומיומית בקו נקי עם לוגו OWN קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה. יושבת בצורה מחמיאה ומדויקת לכל שעות היום.",
             isFeatured: true
         ),
         Product(
@@ -39,7 +39,7 @@ enum CatalogData {
             colors: [.offwhite, .stone, .black, .navy],
             fabricSummary: "100% כותנה איכותית 180 גרם/מ״ר, מגע יציב ונעים.",
             careInstructions: "כביסה עדינה ב-30 מעלות, ייבוש בצל.",
-            description: "בסיס מלתחה נקי בקולקציית OWN Minimal עם לוגו OWN עדין וקטן בצד שמאל של החזה — משתלבת בקלות עם ג׳ינס או בלייזר.",
+            description: "בסיס מלתחה נקי בקולקציית OWN Minimal עם לוגו OWN קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה — משתלבת בקלות עם ג׳ינס או בלייזר.",
             isFeatured: false
         ),
 
@@ -59,7 +59,7 @@ enum CatalogData {
             colors: [.stone, .offwhite, .black, .heather],
             fabricSummary: "100% כותנת Airlume סרוקה וטוויה לטבעות, רכה ונושמת במיוחד.",
             careInstructions: "כביסה קרה ב-30 מעלות, הפוכה. גיהוץ עדין לא על ההדפס.",
-            description: "חולצת הפרימיום של OWN Minimal מבד רך וקליל שמתאים בדיוק לאקלים הישראלי, עם תפרים צדדיים לגזרה מדויקת.",
+            description: "חולצת הפרימיום של OWN Minimal מבד רך וקליל שמתאים בדיוק לאקלים הישראלי, עם תפרים צדדיים לגזרה מדויקת. לוגו OWN קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
             isFeatured: true
         ),
         Product(
@@ -77,7 +77,7 @@ enum CatalogData {
             colors: [.navy, .black, .heather, .offwhite],
             fabricSummary: "כותנת Airlume פרימיום 142 גרם/מ״ר, מגע חלק ונושם.",
             careInstructions: "כביסה הפוכה ב-30 מעלות, ללא הלבנה.",
-            description: "חולצת טי קלה ונושמת לגברים עם לוגו OWN קטן ועדין בצד שמאל של החזה. נוחות מושלמת לימים חמים או כשכבת בסיס.",
+            description: "חולצת טי קלה ונושמת לגברים עם לוגו OWN קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה. נוחות מושלמת לימים חמים או כשכבת בסיס.",
             isFeatured: false
         ),
 
@@ -97,7 +97,7 @@ enum CatalogData {
             colors: [.olive, .black, .stone, .offwhite],
             fabricSummary: "100% כותנה כבדה 207 גרם/מ״ר בצביעת Garment-Dyed למראה עשיר.",
             careInstructions: "כביסה קרה עם צבעים דומים. ייבוש טבעי לשמירה על הגזרה.",
-            description: "חולצת האוברסייז המובילה של OWN Street — בד עבה ועמיד, צווארון מחוזק ונפילה משוחררת בסגנון רחוב עכשווי.",
+            description: "חולצת האוברסייז המובילה של OWN Street — בד עבה ועמיד, צווארון מחוזק ונפילה משוחררת בסגנון רחוב עכשווי. לוגו OWN קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
             isFeatured: true
         ),
         Product(
@@ -115,7 +115,7 @@ enum CatalogData {
             colors: [.stone, .offwhite, .olive, .black],
             fabricSummary: "100% כותנה שטופה וכבדה 207 גרם/מ״ר בגימור רך וטבעי.",
             careInstructions: "כביסה קרה ב-30 מעלות, ללא מייבש.",
-            description: "נפילה משוחררת ונקייה בצבעי אדמה רגועים — המראה האלגנטי-קז׳ואל של OWN Minimal ליום שלם בעיר.",
+            description: "נפילה משוחררת ונקייה בצבעי אדמה רגועים — המראה האלגנטי-קז׳ואל של OWN Minimal ליום שלם בעיר. לוגו OWN קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
             isFeatured: true
         ),
 
@@ -135,7 +135,7 @@ enum CatalogData {
             colors: [.offwhite, .stone, .heather, .black],
             fabricSummary: "50% כותנה, 50% פוליאסטר פליז רך 271 גרם/מ״ר עם ריב אלסטי.",
             careInstructions: "כביסה ב-30 מעלות הפוכה, ייבוש בשכיבה או תלייה בצל.",
-            description: "סווטשירט רך ומחמם לערבים קרירים, בעיצוב נקי ללא כיסים בולטים ובגוונים רגועים.",
+            description: "סווטשירט רך ומחמם לערבים קרירים, בעיצוב נקי ללא כיסים בולטים ובגוונים רגועים. לוגו OWN קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
             isFeatured: false
         ),
         Product(
@@ -153,7 +153,7 @@ enum CatalogData {
             colors: [.heather, .black, .navy, .olive],
             fabricSummary: "תערובת כותנה ופליז עמידה בפני כדוריות, 271 גרם/מ״ר.",
             careInstructions: "כביסה קרה ב-30 מעלות, ללא הלבנה.",
-            description: "סווטשירט יומיומי עמיד ונעים למגע, עם תפירה כפולה בכתפיים ובשרוולים למראה חד ומסודר.",
+            description: "סווטשירט יומיומי עמיד ונעים למגע, עם תפירה כפולה בכתפיים ובשרוולים למראה חד ומסודר. לוגו OWN קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
             isFeatured: false
         ),
 
@@ -173,7 +173,7 @@ enum CatalogData {
             colors: [.black, .heather, .olive, .navy],
             fabricSummary: "50% כותנה, 50% פוליאסטר פליז 271 גרם/מ״ר, כיס קנגורו וקפוצ׳ון כפול.",
             careInstructions: "כביסה הפוכה ב-30 מעלות, תלייה לייבוש.",
-            description: "קפוצ׳ון הדגל של OWN Street — חם, נוח ומעוצב עם לוגו OWN קטן ועדין בצד שמאל של החזה ובמחיר פטור ממכס.",
+            description: "קפוצ׳ון הדגל של OWN Street — חם, נוח ומעוצב עם לוגו OWN קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה ובמחיר פטור ממכס.",
             isFeatured: true
         ),
         Product(
@@ -191,7 +191,7 @@ enum CatalogData {
             colors: [.stone, .offwhite, .black, .heather],
             fabricSummary: "פליז רך מוברש מבפנים 271 גרם/מ״ר, שרוכים תואמי צבע.",
             careInstructions: "כביסה עדינה ב-30 מעלות, הפוכה.",
-            description: "קפוצ׳ון אלגנטי ומחבק בצבעי שמנת ואבן — מושלם ליום קז׳ואל מוקפד.",
+            description: "קפוצ׳ון אלגנטי ומחבק בצבעי שמנת ואבן — מושלם ליום קז׳ואל מוקפד. לוגו OWN קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
             isFeatured: false
         ),
 
@@ -211,7 +211,7 @@ enum CatalogData {
             colors: [.black, .olive, .stone, .navy],
             fabricSummary: "100% פני כותנה סרוקה, פליז כבד 288 גרם/מ״ר בגזרה יוקרתית.",
             careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל.",
-            description: "הקפוצ׳ון האיכותי ביותר בקולקציה — בד עבה ומובנה עם קפוצ׳ון מעוצב היטב וגימור ברמת בוטיק.",
+            description: "הקפוצ׳ון האיכותי ביותר בקולקציה — בד עבה ומובנה עם קפוצ׳ון מעוצב היטב וגימור ברמת בוטיק. לוגו OWN קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
             isFeatured: true
         ),
         Product(
@@ -229,7 +229,7 @@ enum CatalogData {
             colors: [.offwhite, .stone, .navy, .black],
             fabricSummary: "פני 100% כותנה סרוקה רכה, פליז 288 גרם/מ״ר מבפנים.",
             careInstructions: "כביסה קרה עדינה, אין להשתמש במייבש חם.",
-            description: "קפוצ׳ון החתימה של OWN Minimal — מרקם קטיפתי מבפנים, צורה נקייה מבחוץ ונשאר מתחת לרף הפטור ממכס בישראל.",
+            description: "קפוצ׳ון החתימה של OWN Minimal — מרקם קטיפתי מבפנים, צורה נקייה מבחוץ ונשאר מתחת לרף הפטור ממכס בישראל. לוגו OWN קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
             isFeatured: false
         )
     ]
