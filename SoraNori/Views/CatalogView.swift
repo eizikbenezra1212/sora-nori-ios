@@ -77,7 +77,7 @@ struct CatalogView: View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass")
                 .foregroundStyle(EditorialTheme.taupe)
-            TextField("חיפוש חולצה, קפוצ׳ון, OWN Street או OWN Minimal...", text: $searchText)
+            TextField("חיפוש חולצה, קפוצ׳ון או קולקציה...", text: $searchText)
                 .font(.system(size: 14))
             if !searchText.isEmpty {
                 Button {
