@@ -346,7 +346,7 @@ struct BagView: View {
                     .font(.system(size: 13))
                     .foregroundStyle(EditorialTheme.taupe)
                 Spacer()
-                Text("7–15 ימי עסקים לישראל")
+                Text("זמן אספקה עד 15 ימים")
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(EditorialTheme.charcoal)
             }

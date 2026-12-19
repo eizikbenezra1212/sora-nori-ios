@@ -56,7 +56,7 @@ struct HomeView: View {
         HStack(spacing: 10) {
             trustBadge(icon: "checkmark.shield", title: "פטור ממכס", subtitle: "כל הפריטים עד ₪249")
             Divider().frame(height: 28)
-            trustBadge(icon: "shippingbox", title: "משלוח לישראל", subtitle: "7–15 ימי עסקים")
+            trustBadge(icon: "shippingbox", title: "משלוח לישראל", subtitle: "זמן אספקה עד 15 ימים")
             Divider().frame(height: 28)
             trustBadge(icon: "ruler", title: "מידות בס״מ", subtitle: "טבלה מדויקת")
         }
