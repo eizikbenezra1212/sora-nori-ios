@@ -373,6 +373,8 @@ struct OrderRecord: Identifiable, Codable, Hashable {
     let isCustomsFree: Bool
     let address: ShippingAddress
     let lines: [OrderLineSnapshot]
+    /// Shipping fee charged on this order (nil for orders saved before shipping fees)
+    var shippingNIS: Int?
     var steps: [OrderStatusStep]
     var paypalCaptureId: String?
     var paymentStatus: String?
@@ -388,6 +390,7 @@ struct OrderRecord: Identifiable, Codable, Hashable {
         isCustomsFree: Bool,
         address: ShippingAddress,
         lines: [OrderLineSnapshot],
+        shippingNIS: Int? = nil,
         steps: [OrderStatusStep],
         paypalCaptureId: String? = nil,
         paymentStatus: String? = "PAID",
@@ -402,6 +405,7 @@ struct OrderRecord: Identifiable, Codable, Hashable {
         self.isCustomsFree = isCustomsFree
         self.address = address
         self.lines = lines
+        self.shippingNIS = shippingNIS
         self.steps = steps
         self.paypalCaptureId = paypalCaptureId
         self.paymentStatus = paymentStatus
@@ -419,6 +423,7 @@ struct OrderRecord: Identifiable, Codable, Hashable {
         isCustomsFree = try c.decodeIfPresent(Bool.self, forKey: .isCustomsFree) ?? (totalNIS <= 249)
         address = try c.decode(ShippingAddress.self, forKey: .address)
         lines = try c.decode([OrderLineSnapshot].self, forKey: .lines)
+        shippingNIS = try c.decodeIfPresent(Int.self, forKey: .shippingNIS)
         steps = try c.decode([OrderStatusStep].self, forKey: .steps)
         paypalCaptureId = try c.decodeIfPresent(String.self, forKey: .paypalCaptureId)
         paymentStatus = try c.decodeIfPresent(String.self, forKey: .paymentStatus)
@@ -450,7 +455,7 @@ struct OrderRecord: Identifiable, Codable, Hashable {
         if let trackingNumber, !trackingNumber.isEmpty {
             shippingSubtitle = "מספר מעקב: (trackingNumber)"
         } else {
-            shippingSubtitle = "10–20 ימי עסקים עד נקודת איסוף / שליח"
+            shippingSubtitle = "7–15 ימי עסקים עד נקודת איסוף / שליח"
         }
 
         return [

@@ -26,6 +26,34 @@ final class StoreManager: ObservableObject {
         cartItems.reduce(0) { $0 + $1.quantity }
     }
 
+    /// Total quantity across all items in the bag
+    var totalItemCount: Int {
+        totalBagQuantity
+    }
+
+    /// Shipping to Israel: ₪39 for 1–2 items, free from 3 items
+    static let shippingFeeNIS: Int = 39
+    static let freeShippingMinItems: Int = 3
+
+    var shippingNIS: Int {
+        if cartItems.isEmpty || totalItemCount >= Self.freeShippingMinItems {
+            return 0
+        }
+        return Self.shippingFeeNIS
+    }
+
+    var isFreeShipping: Bool {
+        !cartItems.isEmpty && shippingNIS == 0
+    }
+
+    var itemsUntilFreeShipping: Int {
+        max(0, Self.freeShippingMinItems - totalItemCount)
+    }
+
+    var grandTotalNIS: Int {
+        bagSubtotalNIS + shippingNIS
+    }
+
     var bagSubtotalNIS: Int {
         cartItems.reduce(0) { sum, item in
             let price = CatalogData.product(byId: item.productId)?.priceNIS ?? 0
@@ -89,6 +117,7 @@ final class StoreManager: ObservableObject {
         orderId: String,
         paypalCaptureId: String?,
         totalIls: Int,
+        shippingIls: Int? = nil,
         fulfillmentStatus: String?
     ) -> OrderRecord {
         let snapshots: [OrderLineSnapshot] = cartItems.compactMap { item in
@@ -109,9 +138,10 @@ final class StoreManager: ObservableObject {
             orderNumber: orderId,
             createdAt: Date(),
             totalNIS: totalIls,
-            isCustomsFree: totalIls <= CatalogData.israelCustomsFreeThresholdNIS,
+            isCustomsFree: (totalIls - (shippingIls ?? shippingNIS)) <= CatalogData.israelCustomsFreeThresholdNIS,
             address: shippingAddress,
             lines: snapshots,
+            shippingNIS: shippingIls,
             steps: OrderRecord.buildSteps(fulfillmentStatus: status, trackingNumber: nil),
             paypalCaptureId: paypalCaptureId,
             paymentStatus: "PAID",

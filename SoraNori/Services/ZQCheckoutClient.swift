@@ -18,6 +18,8 @@ struct ZQCapturedOrderPayload: Decodable {
     let paymentStatus: String
     let fulfillmentStatus: String
     let totalIls: Int
+    let subtotalIls: Int?
+    let shippingIls: Int?
     let trackingNumber: String?
     let trackingUrl: String?
     let createdAt: String?

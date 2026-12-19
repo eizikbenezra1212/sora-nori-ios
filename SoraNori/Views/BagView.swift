@@ -18,6 +18,7 @@ struct BagView: View {
                     } else {
                         customsThresholdCard
                         bagItemsList
+                        freeShippingNote
                         shippingFormCard
                         orderSummaryCard
                     }
@@ -80,6 +81,7 @@ struct BagView: View {
                     orderId: captured.order.orderId,
                     paypalCaptureId: captured.order.paypalCaptureId,
                     totalIls: captured.order.totalIls,
+                    shippingIls: captured.order.shippingIls,
                     fulfillmentStatus: captured.order.fulfillmentStatus
                 )
                 placedOrder = order
@@ -236,6 +238,32 @@ struct BagView: View {
         }
     }
 
+    private var freeShippingNote: some View {
+        let isFree = store.isFreeShipping
+        let text: String = {
+            if isFree {
+                return "משלוח חינם לישראל (3+ פריטים)"
+            }
+            if store.itemsUntilFreeShipping == 1 {
+                return "הוסיפו עוד פריט אחד למשלוח חינם"
+            }
+            return "הוסיפו עוד \(store.itemsUntilFreeShipping) פריטים למשלוח חינם"
+        }()
+        return HStack(spacing: 10) {
+            Image(systemName: isFree ? "checkmark.seal.fill" : "shippingbox")
+                .foregroundStyle(isFree ? EditorialTheme.sage : EditorialTheme.charcoal)
+            Text(text)
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundStyle(isFree ? EditorialTheme.sage : EditorialTheme.charcoal)
+            Spacer()
+        }
+        .padding(14)
+        .background(
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .fill(isFree ? EditorialTheme.sageSoft : EditorialTheme.stoneSurface)
+        )
+    }
+
     private var shippingFormCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("כתובת למשלוח בישראל")
@@ -282,11 +310,33 @@ struct BagView: View {
     private var orderSummaryCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text("סה״כ מוצרים (כולל משלוח)")
+                Text("סה״כ מוצרים")
                     .font(.system(size: 14))
                     .foregroundStyle(EditorialTheme.taupe)
                 Spacer()
                 Text("₪\(store.bagSubtotalNIS)")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(EditorialTheme.charcoal)
+            }
+
+            HStack {
+                Text("משלוח לישראל")
+                    .font(.system(size: 14))
+                    .foregroundStyle(EditorialTheme.taupe)
+                Spacer()
+                Text(store.shippingNIS == 0 ? "חינם" : "₪\(store.shippingNIS)")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(store.shippingNIS == 0 ? EditorialTheme.sage : EditorialTheme.charcoal)
+            }
+
+            Divider()
+
+            HStack {
+                Text("סה״כ לתשלום")
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundStyle(EditorialTheme.charcoal)
+                Spacer()
+                Text("₪\(store.grandTotalNIS)")
                     .font(.system(size: 17, weight: .bold))
                     .foregroundStyle(EditorialTheme.charcoal)
             }
@@ -296,7 +346,7 @@ struct BagView: View {
                     .font(.system(size: 13))
                     .foregroundStyle(EditorialTheme.taupe)
                 Spacer()
-                Text("10–20 ימי עסקים לישראל")
+                Text("7–15 ימי עסקים לישראל")
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(EditorialTheme.charcoal)
             }
@@ -315,7 +365,7 @@ struct BagView: View {
                     Text(
                         isProcessingCheckout
                         ? "מתחבר ל־PayPal..."
-                        : "לתשלום מאובטח ב־PayPal / אשראי · ₪\(store.bagSubtotalNIS)"
+                        : "לתשלום מאובטח ב־PayPal / אשראי · ₪\(store.grandTotalNIS)"
                     )
                     .font(.system(size: 15, weight: .semibold))
                 }

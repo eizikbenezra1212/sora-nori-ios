@@ -154,7 +154,7 @@ struct ProductDetailView: View {
                 Text("₪\(product.priceNIS)")
                     .font(.system(size: 24, weight: .bold))
                     .foregroundStyle(EditorialTheme.charcoal)
-                Text("כולל משלוח לישראל")
+                Text("משלוח לישראל: ₪39 · חינם מ־3 פריטים")
                     .font(.system(size: 12))
                     .foregroundStyle(EditorialTheme.taupe)
             }
@@ -257,7 +257,7 @@ struct ProductDetailView: View {
     private var shippingAndDetails: some View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 8) {
-                Label("זמן אספקה משוער: 10–20 ימי עסקים לישראל", systemImage: "shippingbox")
+                Label("זמן אספקה משוער: 7–15 ימי עסקים לישראל", systemImage: "shippingbox")
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(EditorialTheme.charcoal)
                 Text("ייצור לפי דרישה ומשלוח בינלאומי ישיר לישראל. מומלץ לבדוק את טבלת המידות בס״מ לפני ההזמנה.")
