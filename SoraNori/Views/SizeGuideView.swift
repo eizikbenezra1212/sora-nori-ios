@@ -81,6 +81,15 @@ struct SizeGuideView: View {
                 silhouetteChip(.chino, "צ׳ינו")
                 silhouetteChip(.shorts, "שורט")
                 silhouetteChip(.widePants, "מכנסיים רחבים")
+                silhouetteChip(.cropZipHoodie, "קפוצ׳ון קרופ עם רוכסן")
+                silhouetteChip(.washedCropTee, "קרופ שטוף")
+                silhouetteChip(.longSleeve, "שרוול ארוך")
+                silhouetteChip(.longlineBra, "גוזיית ספורט")
+                silhouetteChip(.windbreaker, "ג׳קט רוח")
+                silhouetteChip(.teeDress, "שמלת טי")
+                silhouetteChip(.bodyconDress, "שמלת מידי")
+                silhouetteChip(.bikerShorts, "בייקר שורט")
+                silhouetteChip(.skaterSkirt, "חצאית סקייטר")
             }
         }
     }

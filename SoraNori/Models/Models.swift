@@ -99,6 +99,8 @@ enum GarmentCategory: String, CaseIterable, Codable, Identifiable {
     case sweatshirts
     case hoodies
     case bottoms
+    case dresses
+    case jackets
 
     var id: String { rawValue }
 
@@ -110,6 +112,8 @@ enum GarmentCategory: String, CaseIterable, Codable, Identifiable {
         case .sweatshirts: return "סווטשירטים"
         case .hoodies: return "קפוצ׳ונים"
         case .bottoms: return "מכנסיים"
+        case .dresses: return "שמלות וחצאיות"
+        case .jackets: return "ג׳קטים"
         }
     }
 }
@@ -130,9 +134,18 @@ enum GarmentSilhouette: String, Codable {
     case chino
     case shorts
     case widePants
+    case cropZipHoodie
+    case washedCropTee
+    case longSleeve
+    case bikerShorts
+    case longlineBra
+    case teeDress
+    case bodyconDress
+    case skaterSkirt
+    case windbreaker
 
     var isBottom: Bool {
-        [.leggings, .joggers, .sweatpants, .cargo, .chino, .shorts, .widePants].contains(self)
+        [.leggings, .joggers, .sweatpants, .cargo, .chino, .shorts, .widePants, .bikerShorts, .skaterSkirt].contains(self)
     }
 
     var fitNote: String {
@@ -152,6 +165,15 @@ enum GarmentSilhouette: String, Codable {
         case .chino: return "מכנסי צ׳ינו אלגנטיים בגזרה ישרה ומחויטת (Tailored Straight Fit)"
         case .shorts: return "מכנסי שורט מכותנה כבדה באורך ברך עם מותן אלסטי ושרוך (Relaxed Knee-Length Fit)"
         case .widePants: return "מכנסיים רחבים אלגנטיים לנשים עם מותן גבוה וקפל קדמי (High-Waisted Wide-Leg Fit)"
+        case .cropZipHoodie: return "קפוצ׳ון קרופ עם רוכסן קדמי מלא וגזרה בוקסית קצרה (Cropped Zip-Up Fit)"
+        case .washedCropTee: return "חולצת קרופ שטופה בגזרת אוברסייז בוקסית עם כתף נופלת (Washed Boxy Crop Fit)"
+        case .longSleeve: return "חולצת שרוול ארוך מכותנה כבדה בגזרה משוחררת ונקייה (Relaxed Long Sleeve Fit)"
+        case .bikerShorts: return "מכנסי בייקר שורט בגזרה גבוהה ומעצבת עד אמצע הירך (High-Waisted Biker Fit)"
+        case .longlineBra: return "גוזיית ספורט ארוכה עם תמיכה נוחה ופס תחתון רחב (Longline Support Fit)"
+        case .teeDress: return "שמלת טי מכותנה בגזרה משוחררת ואלגנטית עד הברך (Relaxed Tee Dress Fit)"
+        case .bodyconDress: return "שמלת מידי צמודה ומחמיאה באורך מידי (Fitted Bodycon Midi Fit)"
+        case .skaterSkirt: return "חצאית מיני סקייטר נקייה עם מותן גבוה ונפילה מתרחבת (High-Waisted Skater Fit)"
+        case .windbreaker: return "ג׳קט רוח קל עם רוכסן קדמי, צווארון עומד וגומי בשרוולים ובשוליים (Lightweight Zip Fit)"
         }
     }
 }
@@ -248,6 +270,10 @@ struct Product: Identifiable, Codable, Hashable {
     /// Front view photo of the garment in the chosen color
     func imageName(for color: GarmentColor) -> String {
         if isGraphicEdition {
+            // Women's Graphic Edition uses the women's minimal hoodie front photos
+            if gender == .women {
+                return "garment_minimal_hoodie_\(color.rawValue)"
+            }
             return "garment_street_hoodie_\(color.rawValue)"
         }
         return "garment_\(collection.rawValue)_\(silhouette.rawValue)_\(color.rawValue)"

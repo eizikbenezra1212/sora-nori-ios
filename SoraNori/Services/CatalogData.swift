@@ -703,6 +703,272 @@ enum CatalogData {
             description: "מכנסי טרנינג פרימיום בגזרה נשית מרווחת עם מותן גבוה וגימור גומי מדויק בקרסול. משתלבים מושלם עם קפוצ׳ון הקרופ של ZQ Street.",
             isFeatured: false
         ),
+
+        // MARK: - Women's Line Expansion (Build 11)
+
+        // Women 07 — ₪229
+        Product(
+            id: "women-crop-zip-hoodie",
+            collection: .street,
+            gender: .women,
+            category: .hoodies,
+            silhouette: .cropZipHoodie,
+            englishName: "ZQ Street Crop Zip Hoodie",
+            hebrewTitle: "קפוצ׳ון קרופ עם רוכסן",
+            garmentBlankModel: "Lane Seven LS88003",
+            supplierStyleId: 1775,
+            priceNIS: 229,
+            estimatedCostNIS: 118,
+            colors: [.washedCharcoal, .black, .offwhite, .stone],
+            fabricSummary: "פליז כותנה רך 300 גרם/מ״ר, רוכסן קדמי מלא בגימור כסוף מט, שולי ריב אלסטיים.",
+            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל.",
+            description: "קפוצ׳ון קרופ עם רוכסן לנשים מקולקציית ZQ Street, גזרה בוקסית קצרה עם כתף נופלת ורוכסן קדמי מלא. לוגו ZQ קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
+            isFeatured: true
+        ),
+
+        // Women 08 — ₪159
+        Product(
+            id: "women-washed-crop-tee",
+            collection: .street,
+            gender: .women,
+            category: .cropsAndTanks,
+            silhouette: .washedCropTee,
+            englishName: "ZQ Street Washed Crop Tee",
+            hebrewTitle: "חולצת קרופ שטופה אוברסייז",
+            garmentBlankModel: "Lane Seven LS86000GD",
+            supplierStyleId: 1776,
+            priceNIS: 159,
+            estimatedCostNIS: 82,
+            colors: [.washedCharcoal, .stone, .black, .offwhite],
+            fabricSummary: "100% כותנה שטופה וכבדה 220 גרם/מ״ר בגימור וינטג׳ רך.",
+            careInstructions: "כביסה קרה עם צבעים דומים, ייבוש בצל.",
+            description: "חולצת קרופ שטופה אוברסייז לנשים בגזרה בוקסית משוחררת עם כתף נופלת, מושלמת עם טייץ גבוה או מכנסיים רחבים. לוגו ZQ קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
+            isFeatured: true
+        ),
+
+        // Women 09 — ₪179
+        Product(
+            id: "women-heavy-long-sleeve",
+            collection: .minimal,
+            gender: .women,
+            category: .tees,
+            silhouette: .longSleeve,
+            englishName: "ZQ Minimal Heavy Long Sleeve",
+            hebrewTitle: "חולצת שרוול ארוך כותנה כבדה",
+            garmentBlankModel: "Comfort Colors 6014",
+            supplierStyleId: 753,
+            priceNIS: 179,
+            estimatedCostNIS: 92,
+            colors: [.offwhite, .stone, .black, .olive],
+            fabricSummary: "100% כותנה כבדה שטופה 181 גרם/מ״ר, צווארון ריב מחוזק ושרוולים ארוכים.",
+            careInstructions: "כביסה קרה ב-30 מעלות, ייבוש בצל.",
+            description: "חולצת שרוול ארוך מכותנה כבדה לנשים מקולקציית ZQ Minimal, גזרה משוחררת ונקייה בגוונים רגועים לשכבות של סתיו וחורף. לוגו ZQ קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
+            isFeatured: false
+        ),
+
+        // Women 10 — ₪149
+        Product(
+            id: "women-biker-shorts",
+            collection: .minimal,
+            gender: .women,
+            category: .bottoms,
+            silhouette: .bikerShorts,
+            englishName: "ZQ Minimal Biker Shorts",
+            hebrewTitle: "מכנסי בייקר שורט",
+            garmentBlankModel: "Premium Stretch 507",
+            supplierStyleId: 507,
+            priceNIS: 149,
+            estimatedCostNIS: 76,
+            colors: [.black, .stone, .washedCharcoal],
+            fabricSummary: "בד סטרץ׳ מעצב 250 גרם/מ״ר, 82% פוליאסטר 18% אלסטן, מותן גבוה ורחב.",
+            careInstructions: "כביסה קרה ב-30 מעלות ללא מרכך, ייבוש בצל.",
+            description: "מכנסי בייקר שורט לנשים בגזרה גבוהה ומעצבת עד אמצע הירך, בגימור מט חלק שנשאר במקום לאורך כל היום. רקמת ZQ קטנה בירך שמאל.",
+            isFeatured: false
+        ),
+
+        // Women 11 — ₪149
+        Product(
+            id: "women-longline-bra",
+            collection: .minimal,
+            gender: .women,
+            category: .cropsAndTanks,
+            silhouette: .longlineBra,
+            englishName: "ZQ Minimal Longline Bra",
+            hebrewTitle: "גוזיית ספורט ארוכה",
+            garmentBlankModel: "Premium Sculpt 477",
+            supplierStyleId: 477,
+            priceNIS: 149,
+            estimatedCostNIS: 76,
+            colors: [.black, .offwhite, .stone],
+            fabricSummary: "בד סטרץ׳ מעצב ורך 240 גרם/מ״ר, 80% פוליאסטר 20% אלסטן, פס תחתון רחב.",
+            careInstructions: "כביסה עדינה ב-30 מעלות, ייבוש בצל.",
+            description: "גוזיית ספורט ארוכה לנשים מקולקציית ZQ Minimal עם מחשוף עגול נקי, כתפיות רחבות ותמיכה נוחה לסטודיו וליומיום. רקמת ZQ טונאלית קטנה בצד החזה.",
+            isFeatured: false
+        ),
+
+        // Women 12 — ₪209
+        Product(
+            id: "women-cotton-tee-dress",
+            collection: .minimal,
+            gender: .women,
+            category: .dresses,
+            silhouette: .teeDress,
+            englishName: "ZQ Minimal Cotton Tee Dress",
+            hebrewTitle: "שמלת טי כותנה אלגנטית",
+            garmentBlankModel: "Cotton Atelier 1476",
+            supplierStyleId: 1476,
+            priceNIS: 209,
+            estimatedCostNIS: 106,
+            colors: [.black, .stone, .offwhite],
+            fabricSummary: "100% כותנה רכה ונושמת 180 גרם/מ״ר, גזרה ישרה משוחררת עד הברך.",
+            careInstructions: "כביסה קרה ב-30 מעלות, ייבוש בצל.",
+            description: "שמלת טי כותנה אלגנטית לנשים בגזרה משוחררת ונקייה, נוחה ליום שלם ומתאימה לסניקרס או לסנדלים. לוגו ZQ קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
+            isFeatured: true
+        ),
+
+        // Women 13 — ₪219
+        Product(
+            id: "women-bodycon-dress",
+            collection: .minimal,
+            gender: .women,
+            category: .dresses,
+            silhouette: .bodyconDress,
+            englishName: "ZQ Minimal Bodycon Dress",
+            hebrewTitle: "שמלת מידי צמודה",
+            garmentBlankModel: "Sculpt Cotton 1478",
+            supplierStyleId: 1478,
+            priceNIS: 219,
+            estimatedCostNIS: 112,
+            colors: [.black, .stone, .washedCharcoal],
+            fabricSummary: "כותנה עם אלסטן 220 גרם/מ״ר, גמישה ומחמיאה, אורך מידי מתחת לברך.",
+            careInstructions: "כביסה קרה ב-30 מעלות, ייבוש בצל לשמירה על הגמישות.",
+            description: "שמלת מידי צמודה לנשים מקולקציית ZQ Minimal, גזרה מחמיאה שמלווה את הגוף בקו נקי ואלגנטי לערב ולאירועים. לוגו ZQ קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
+            isFeatured: true
+        ),
+
+        // Women 14 — ₪179
+        Product(
+            id: "women-skater-skirt",
+            collection: .minimal,
+            gender: .women,
+            category: .dresses,
+            silhouette: .skaterSkirt,
+            englishName: "ZQ Minimal Skater Skirt",
+            hebrewTitle: "חצאית מיני סקייטר נקייה",
+            garmentBlankModel: "Atelier Skirt 314",
+            supplierStyleId: 314,
+            priceNIS: 179,
+            estimatedCostNIS: 92,
+            colors: [.black, .stone, .offwhite],
+            fabricSummary: "בד סטרץ׳ חלק 230 גרם/מ״ר, מותן גבוה ורחב עם נפילה מתרחבת.",
+            careInstructions: "כביסה קרה ב-30 מעלות, ייבוש בצל.",
+            description: "חצאית מיני סקייטר נקייה לנשים עם מותן גבוה ונפילה מתרחבת ועדינה, משתלבת עם קרופ-טופ או סווטשירט. רקמת ZQ קטנה בירך שמאל.",
+            isFeatured: false
+        ),
+
+        // Women 15 — ₪245
+        Product(
+            id: "women-zip-windbreaker",
+            collection: .street,
+            gender: .women,
+            category: .jackets,
+            silhouette: .windbreaker,
+            englishName: "ZQ Street Zip Windbreaker",
+            hebrewTitle: "ג׳קט רוח קל עם רוכסן",
+            garmentBlankModel: "Independent EXP54LWZ",
+            supplierStyleId: 629,
+            priceNIS: 245,
+            estimatedCostNIS: 128,
+            colors: [.black, .stone, .olive],
+            fabricSummary: "ניילון קל ועמיד לרוח ולמים קלים, בטנה רשת נושמת, רוכסן קדמי מלא.",
+            careInstructions: "כביסה קרה ב-30 מעלות, ייבוש בתלייה.",
+            description: "ג׳קט רוח קל עם רוכסן לנשים מקולקציית ZQ Street, צווארון עומד, כיסי צד וגומי בשרוולים ובשוליים. לוגו ZQ קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
+            isFeatured: true
+        ),
+
+        // Women Graphic Edition 02 — ₪239
+        Product(
+            id: "women-graphic-wave",
+            collection: .graphic,
+            gender: .women,
+            category: .hoodies,
+            silhouette: .hoodie,
+            englishName: "ZQ Women Graphic Japanese Wave Hoodie",
+            hebrewTitle: "קפוצ׳ון גל יפני לנשים",
+            garmentBlankModel: "Cotton Heritage M2580",
+            supplierStyleId: 380,
+            priceNIS: 239,
+            estimatedCostNIS: 160,
+            colors: [.washedCharcoal, .black, .offwhite, .stone],
+            fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
+            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על איור הגב.",
+            description: "קפוצ׳ון ZQ Graphic Edition לנשים עם איור ״גל יפני בתחריט דיו״ על הגב. רקמת ZQ בולטת בחזה שמאל + איור פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
+            isFeatured: true,
+            backArtworkAssetName: "graphic_02_wave"
+        ),
+
+        // Women Graphic Edition 06 — ₪245
+        Product(
+            id: "women-graphic-kintsugi",
+            collection: .graphic,
+            gender: .women,
+            category: .hoodies,
+            silhouette: .hoodie,
+            englishName: "ZQ Women Graphic Kintsugi Hoodie",
+            hebrewTitle: "קפוצ׳ון פסל שיש קינטסוגי לנשים",
+            garmentBlankModel: "Cotton Heritage M2580",
+            supplierStyleId: 380,
+            priceNIS: 245,
+            estimatedCostNIS: 160,
+            colors: [.black, .washedCharcoal, .offwhite, .stone],
+            fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
+            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על איור הגב.",
+            description: "קפוצ׳ון ZQ Graphic Edition לנשים עם איור ״פסל שיש קינטסוגי״ על הגב. רקמת ZQ בולטת בחזה שמאל + איור פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
+            isFeatured: false,
+            backArtworkAssetName: "graphic_06_kintsugi"
+        ),
+
+        // Women Graphic Edition 07 — ₪239
+        Product(
+            id: "women-graphic-rosette",
+            collection: .graphic,
+            gender: .women,
+            category: .hoodies,
+            silhouette: .hoodie,
+            englishName: "ZQ Women Graphic Rose Window Hoodie",
+            hebrewTitle: "קפוצ׳ון חלון רוזטה גותי לנשים",
+            garmentBlankModel: "Cotton Heritage M2580",
+            supplierStyleId: 380,
+            priceNIS: 239,
+            estimatedCostNIS: 160,
+            colors: [.washedCharcoal, .black, .offwhite, .stone],
+            fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
+            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על איור הגב.",
+            description: "קפוצ׳ון ZQ Graphic Edition לנשים עם איור ״חלון רוזטה גותי״ על הגב. רקמת ZQ בולטת בחזה שמאל + איור פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
+            isFeatured: false,
+            backArtworkAssetName: "graphic_07_rosette"
+        ),
+
+        // Women Graphic Edition 12 — ₪245
+        Product(
+            id: "women-graphic-phoenix",
+            collection: .graphic,
+            gender: .women,
+            category: .hoodies,
+            silhouette: .hoodie,
+            englishName: "ZQ Women Graphic Phoenix Hoodie",
+            hebrewTitle: "קפוצ׳ון עוף החול לנשים",
+            garmentBlankModel: "Cotton Heritage M2580",
+            supplierStyleId: 380,
+            priceNIS: 245,
+            estimatedCostNIS: 160,
+            colors: [.black, .washedCharcoal, .offwhite, .stone],
+            fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
+            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על איור הגב.",
+            description: "קפוצ׳ון ZQ Graphic Edition לנשים עם איור ״עוף החול פרוש כנפיים״ על הגב. רקמת ZQ בולטת בחזה שמאל + איור פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
+            isFeatured: true,
+            backArtworkAssetName: "graphic_12_phoenix"
+        ),
     ]
 
     static func product(byId id: String) -> Product? {
@@ -831,6 +1097,78 @@ enum CatalogData {
                 SizeMeasurement(size: .l, chestCm: "76–80", lengthCm: "106", shoulderCm: "104–108"),
                 SizeMeasurement(size: .xl, chestCm: "83–87", lengthCm: "107", shoulderCm: "111–115"),
                 SizeMeasurement(size: .xxl, chestCm: "90–94", lengthCm: "108", shoulderCm: "118–122")
+            ]
+        case .cropZipHoodie:
+            return [
+                SizeMeasurement(size: .s, chestCm: "52", lengthCm: "48", shoulderCm: "51"),
+                SizeMeasurement(size: .m, chestCm: "55", lengthCm: "50", shoulderCm: "54"),
+                SizeMeasurement(size: .l, chestCm: "58", lengthCm: "52", shoulderCm: "57"),
+                SizeMeasurement(size: .xl, chestCm: "62", lengthCm: "54", shoulderCm: "60"),
+                SizeMeasurement(size: .xxl, chestCm: "66", lengthCm: "56", shoulderCm: "63")
+            ]
+        case .washedCropTee:
+            return [
+                SizeMeasurement(size: .s, chestCm: "48", lengthCm: "45", shoulderCm: "45"),
+                SizeMeasurement(size: .m, chestCm: "51", lengthCm: "47", shoulderCm: "48"),
+                SizeMeasurement(size: .l, chestCm: "55", lengthCm: "49", shoulderCm: "51"),
+                SizeMeasurement(size: .xl, chestCm: "59", lengthCm: "51", shoulderCm: "54"),
+                SizeMeasurement(size: .xxl, chestCm: "63", lengthCm: "53", shoulderCm: "57")
+            ]
+        case .longSleeve:
+            return [
+                SizeMeasurement(size: .s, chestCm: "48", lengthCm: "68", shoulderCm: "43"),
+                SizeMeasurement(size: .m, chestCm: "52", lengthCm: "71", shoulderCm: "47"),
+                SizeMeasurement(size: .l, chestCm: "57", lengthCm: "73", shoulderCm: "51"),
+                SizeMeasurement(size: .xl, chestCm: "62", lengthCm: "76", shoulderCm: "55"),
+                SizeMeasurement(size: .xxl, chestCm: "67", lengthCm: "78", shoulderCm: "59")
+            ]
+        case .bikerShorts:
+            return [
+                SizeMeasurement(size: .s, chestCm: "62–68", lengthCm: "40", shoulderCm: "84–90"),
+                SizeMeasurement(size: .m, chestCm: "68–74", lengthCm: "42", shoulderCm: "90–96"),
+                SizeMeasurement(size: .l, chestCm: "74–81", lengthCm: "44", shoulderCm: "96–103"),
+                SizeMeasurement(size: .xl, chestCm: "81–89", lengthCm: "46", shoulderCm: "103–111"),
+                SizeMeasurement(size: .xxl, chestCm: "89–97", lengthCm: "48", shoulderCm: "111–119")
+            ]
+        case .longlineBra:
+            return [
+                SizeMeasurement(size: .s, chestCm: "34", lengthCm: "36", shoulderCm: "28"),
+                SizeMeasurement(size: .m, chestCm: "37", lengthCm: "38", shoulderCm: "30"),
+                SizeMeasurement(size: .l, chestCm: "40", lengthCm: "40", shoulderCm: "32"),
+                SizeMeasurement(size: .xl, chestCm: "44", lengthCm: "42", shoulderCm: "34"),
+                SizeMeasurement(size: .xxl, chestCm: "48", lengthCm: "44", shoulderCm: "36")
+            ]
+        case .teeDress:
+            return [
+                SizeMeasurement(size: .s, chestCm: "47", lengthCm: "92", shoulderCm: "40"),
+                SizeMeasurement(size: .m, chestCm: "51", lengthCm: "94", shoulderCm: "43"),
+                SizeMeasurement(size: .l, chestCm: "55", lengthCm: "96", shoulderCm: "46"),
+                SizeMeasurement(size: .xl, chestCm: "60", lengthCm: "98", shoulderCm: "50"),
+                SizeMeasurement(size: .xxl, chestCm: "65", lengthCm: "100", shoulderCm: "54")
+            ]
+        case .bodyconDress:
+            return [
+                SizeMeasurement(size: .s, chestCm: "40", lengthCm: "110", shoulderCm: "36"),
+                SizeMeasurement(size: .m, chestCm: "43", lengthCm: "112", shoulderCm: "38"),
+                SizeMeasurement(size: .l, chestCm: "47", lengthCm: "114", shoulderCm: "41"),
+                SizeMeasurement(size: .xl, chestCm: "51", lengthCm: "116", shoulderCm: "44"),
+                SizeMeasurement(size: .xxl, chestCm: "56", lengthCm: "118", shoulderCm: "48")
+            ]
+        case .skaterSkirt:
+            return [
+                SizeMeasurement(size: .s, chestCm: "62–68", lengthCm: "42", shoulderCm: "86–92"),
+                SizeMeasurement(size: .m, chestCm: "68–74", lengthCm: "43", shoulderCm: "92–98"),
+                SizeMeasurement(size: .l, chestCm: "74–81", lengthCm: "44", shoulderCm: "98–105"),
+                SizeMeasurement(size: .xl, chestCm: "81–89", lengthCm: "45", shoulderCm: "105–113"),
+                SizeMeasurement(size: .xxl, chestCm: "89–97", lengthCm: "46", shoulderCm: "113–121")
+            ]
+        case .windbreaker:
+            return [
+                SizeMeasurement(size: .s, chestCm: "52", lengthCm: "64", shoulderCm: "44"),
+                SizeMeasurement(size: .m, chestCm: "55", lengthCm: "66", shoulderCm: "47"),
+                SizeMeasurement(size: .l, chestCm: "59", lengthCm: "68", shoulderCm: "50"),
+                SizeMeasurement(size: .xl, chestCm: "63", lengthCm: "70", shoulderCm: "53"),
+                SizeMeasurement(size: .xxl, chestCm: "67", lengthCm: "72", shoulderCm: "56")
             ]
         }
     }
