@@ -866,26 +866,6 @@ enum CatalogData {
             isFeatured: false
         ),
 
-        // Women 15 — ₪245
-        Product(
-            id: "women-zip-windbreaker",
-            collection: .street,
-            gender: .women,
-            category: .jackets,
-            silhouette: .windbreaker,
-            englishName: "ZQ Street Zip Windbreaker",
-            hebrewTitle: "ג׳קט רוח קל עם רוכסן",
-            garmentBlankModel: "Independent EXP54LWZ",
-            supplierStyleId: 629,
-            priceNIS: 245,
-            estimatedCostNIS: 128,
-            colors: [.black, .stone, .olive],
-            fabricSummary: "ניילון קל ועמיד לרוח ולמים קלים, בטנה רשת נושמת, רוכסן קדמי מלא.",
-            careInstructions: "כביסה קרה ב-30 מעלות, ייבוש בתלייה.",
-            description: "ג׳קט רוח קל עם רוכסן לנשים מקולקציית ZQ Street, צווארון עומד, כיסי צד וגומי בשרוולים ובשוליים. לוגו ZQ קטן ברקמה בולטת (3D Embroidery) בצד שמאל של החזה.",
-            isFeatured: true
-        ),
-
         // Women Graphic Edition 02 — ₪239
         Product(
             id: "women-graphic-wave",
@@ -1161,14 +1141,6 @@ enum CatalogData {
                 SizeMeasurement(size: .l, chestCm: "74–81", lengthCm: "44", shoulderCm: "98–105"),
                 SizeMeasurement(size: .xl, chestCm: "81–89", lengthCm: "45", shoulderCm: "105–113"),
                 SizeMeasurement(size: .xxl, chestCm: "89–97", lengthCm: "46", shoulderCm: "113–121")
-            ]
-        case .windbreaker:
-            return [
-                SizeMeasurement(size: .s, chestCm: "52", lengthCm: "64", shoulderCm: "44"),
-                SizeMeasurement(size: .m, chestCm: "55", lengthCm: "66", shoulderCm: "47"),
-                SizeMeasurement(size: .l, chestCm: "59", lengthCm: "68", shoulderCm: "50"),
-                SizeMeasurement(size: .xl, chestCm: "63", lengthCm: "70", shoulderCm: "53"),
-                SizeMeasurement(size: .xxl, chestCm: "67", lengthCm: "72", shoulderCm: "56")
             ]
         }
     }

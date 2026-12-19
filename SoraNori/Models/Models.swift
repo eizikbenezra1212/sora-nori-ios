@@ -100,7 +100,6 @@ enum GarmentCategory: String, CaseIterable, Codable, Identifiable {
     case hoodies
     case bottoms
     case dresses
-    case jackets
 
     var id: String { rawValue }
 
@@ -113,7 +112,6 @@ enum GarmentCategory: String, CaseIterable, Codable, Identifiable {
         case .hoodies: return "קפוצ׳ונים"
         case .bottoms: return "מכנסיים"
         case .dresses: return "שמלות וחצאיות"
-        case .jackets: return "ג׳קטים"
         }
     }
 }
@@ -142,7 +140,6 @@ enum GarmentSilhouette: String, Codable {
     case teeDress
     case bodyconDress
     case skaterSkirt
-    case windbreaker
 
     var isBottom: Bool {
         [.leggings, .joggers, .sweatpants, .cargo, .chino, .shorts, .widePants, .bikerShorts, .skaterSkirt].contains(self)
@@ -173,7 +170,6 @@ enum GarmentSilhouette: String, Codable {
         case .teeDress: return "שמלת טי מכותנה בגזרה משוחררת ואלגנטית עד הברך (Relaxed Tee Dress Fit)"
         case .bodyconDress: return "שמלת מידי צמודה ומחמיאה באורך מידי (Fitted Bodycon Midi Fit)"
         case .skaterSkirt: return "חצאית מיני סקייטר נקייה עם מותן גבוה ונפילה מתרחבת (High-Waisted Skater Fit)"
-        case .windbreaker: return "ג׳קט רוח קל עם רוכסן קדמי, צווארון עומד וגומי בשרוולים ובשוליים (Lightweight Zip Fit)"
         }
     }
 }

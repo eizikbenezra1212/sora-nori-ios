@@ -85,7 +85,6 @@ struct SizeGuideView: View {
                 silhouetteChip(.washedCropTee, "קרופ שטוף")
                 silhouetteChip(.longSleeve, "שרוול ארוך")
                 silhouetteChip(.longlineBra, "גוזיית ספורט")
-                silhouetteChip(.windbreaker, "ג׳קט רוח")
                 silhouetteChip(.teeDress, "שמלת טי")
                 silhouetteChip(.bodyconDress, "שמלת מידי")
                 silhouetteChip(.bikerShorts, "בייקר שורט")
