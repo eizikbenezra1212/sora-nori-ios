@@ -260,7 +260,7 @@ struct ProductDetailView: View {
                 Label("זמן אספקה משוער: 7–15 ימי עסקים לישראל", systemImage: "shippingbox")
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(EditorialTheme.charcoal)
-                Text("ייצור לפי דרישה ומשלוח בינלאומי ישיר לישראל. מומלץ לבדוק את טבלת המידות בס״מ לפני ההזמנה.")
+                Text("המשלוח נשלח ישירות עד אליך בישראל. מומלץ לבדוק את טבלת המידות בס״מ לפני ההזמנה.")
                     .font(.system(size: 12))
                     .foregroundStyle(EditorialTheme.taupe)
             }

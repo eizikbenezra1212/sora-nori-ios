@@ -435,13 +435,13 @@ struct OrderRecord: Identifiable, Codable, Hashable {
     var statusBadgeText: String {
         switch fulfillmentStatus {
         case "IN_PRODUCTION":
-            return "בייצור ובקרת איכות"
+            return "שולם · המשלוח בהכנה"
         case "SHIPPED":
-            return "נשלח לישראל"
+            return "יצא למשלוח"
         case "DELIVERED":
             return "נמסר"
         default:
-            return "שולם · ממתין לייצור"
+            return "שולם · המשלוח בהכנה"
         }
     }
 
@@ -453,24 +453,24 @@ struct OrderRecord: Identifiable, Codable, Hashable {
 
         let shippingSubtitle: String
         if let trackingNumber, !trackingNumber.isEmpty {
-            shippingSubtitle = "מספר מעקב: (trackingNumber)"
+            shippingSubtitle = "מספר מעקב: \(trackingNumber)"
         } else {
             shippingSubtitle = "7–15 ימי עסקים עד נקודת איסוף / שליח"
         }
 
         return [
             OrderStatusStep(
-                title: "שולם · ממתין לייצור",
+                title: "ההזמנה התקבלה",
                 subtitle: "התשלום אושר וההזמנה נקלטה",
                 isCompleted: true
             ),
             OrderStatusStep(
-                title: "ייצור ובקרת איכות",
-                subtitle: "הדפסה / רקמה ובדיקת איכות",
+                title: "המשלוח בהכנה",
+                subtitle: "מכינים ואורזים את ההזמנה שלך",
                 isCompleted: inProductionDone
             ),
             OrderStatusStep(
-                title: "משלוח בינלאומי לישראל",
+                title: "יצא למשלוח",
                 subtitle: shippingSubtitle,
                 isCompleted: shippedDone
             ),

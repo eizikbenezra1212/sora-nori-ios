@@ -243,7 +243,15 @@ final class StoreManager: ObservableObject {
         }
         if let d = UserDefaults.standard.data(forKey: ordersKey),
            let arr = try? dec.decode([OrderRecord].self, from: d) {
-            orders = arr
+            // Rebuild timeline labels so saved orders always use the current tracking copy
+            orders = arr.map { saved in
+                var order = saved
+                order.steps = OrderRecord.buildSteps(
+                    fulfillmentStatus: order.fulfillmentStatus,
+                    trackingNumber: order.trackingNumber
+                )
+                return order
+            }
         }
         if let d = UserDefaults.standard.data(forKey: addressKey),
            let addr = try? dec.decode(ShippingAddress.self, from: d) {

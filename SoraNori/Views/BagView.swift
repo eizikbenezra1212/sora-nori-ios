@@ -515,7 +515,7 @@ struct OrderConfirmationSheet: View {
                 Text("מספר הזמנה \(order.orderNumber) · סה״כ ₪\(order.totalNIS)")
                     .font(.system(size: 15, weight: .medium))
                     .foregroundStyle(EditorialTheme.taupe)
-                Text("שולם · ממתין לייצור")
+                Text("שולם · המשלוח בהכנה")
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(EditorialTheme.sage)
                     .padding(.horizontal, 14)
