@@ -455,7 +455,7 @@ struct OrderRecord: Identifiable, Codable, Hashable {
         if let trackingNumber, !trackingNumber.isEmpty {
             shippingSubtitle = "מספר מעקב: \(trackingNumber)"
         } else {
-            shippingSubtitle = "7–15 ימי עסקים עד נקודת איסוף / שליח"
+            shippingSubtitle = "8–11 ימי עסקים עד נקודת איסוף / שליח"
         }
 
         return [
