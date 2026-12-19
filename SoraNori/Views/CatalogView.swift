@@ -7,12 +7,16 @@ struct CatalogView: View {
     @State private var sortOption: CatalogSort = .featured
     let onSelectProduct: (Product) -> Void
 
+    private var genderMatchedProducts: [Product] {
+        CatalogData.products.filter { $0.gender.matches(store.catalogGenderFilter) }
+    }
+
     private var baseFilteredProducts: [Product] {
-        var list = CatalogData.products
+        var list = genderMatchedProducts
         if let col = store.catalogCollectionFilter {
             list = list.filter { $0.collection == col }
         }
-        return list.filter { $0.gender.matches(store.catalogGenderFilter) }
+        return list
     }
 
     private var availableCategories: [GarmentCategory] {
@@ -47,12 +51,25 @@ struct CatalogView: View {
         }
     }
 
+    private var showAllButtonTitle: String {
+        let totalForGender = genderMatchedProducts.count
+        switch store.catalogGenderFilter {
+        case .women:
+            return "הצג את כל \(totalForGender) פריטי הנשים"
+        case .men:
+            return "הצג את כל \(totalForGender) פריטי הגברים"
+        case .all:
+            return "הצג את כל \(totalForGender) הפריטים"
+        }
+    }
+
     var body: some View {
         NavigationStack {
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 14) {
                     searchBar
-                    collectionAndGenderFilters
+                    genderAndCollectionFilters
+                    activeCollectionBanner
                     categoryChips
                     sortAndCountBar
 
@@ -98,7 +115,7 @@ struct CatalogView: View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass")
                 .foregroundStyle(EditorialTheme.taupe)
-            TextField("חיפוש חולצה, קפוצ׳ון או קולקציה...", text: $searchText)
+            TextField("חיפוש חולצה, שמלה, קפוצ׳ון או קולקציה...", text: $searchText)
                 .font(.system(size: 14))
             if !searchText.isEmpty {
                 Button {
@@ -114,42 +131,103 @@ struct CatalogView: View {
         .editorialCard(cornerRadius: 12)
     }
 
-    private var collectionAndGenderFilters: some View {
-        VStack(spacing: 10) {
-            HStack(spacing: 8) {
-                filterPill(title: "הכל", active: store.catalogCollectionFilter == nil) {
-                    store.catalogCollectionFilter = nil
-                }
-                ForEach(BrandCollection.allCases) { col in
-                    filterPill(title: col.title, active: store.catalogCollectionFilter == col) {
-                        store.catalogCollectionFilter = col
-                    }
-                }
-            }
-
+    private var genderAndCollectionFilters: some View {
+        VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 8) {
                 ForEach(GenderFilter.allCases) { gender in
-                    filterPill(title: gender.title, active: store.catalogGenderFilter == gender, subtle: true) {
+                    genderPill(title: gender.title, active: store.catalogGenderFilter == gender) {
                         store.catalogGenderFilter = gender
                     }
                 }
             }
+
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    collectionPill(title: "כל הקולקציות", active: store.catalogCollectionFilter == nil) {
+                        store.catalogCollectionFilter = nil
+                        selectedCategory = nil
+                        searchText = ""
+                    }
+                    ForEach(BrandCollection.allCases) { col in
+                        collectionPill(title: col.title, active: store.catalogCollectionFilter == col) {
+                            store.catalogCollectionFilter = col
+                        }
+                    }
+                }
+                .padding(.vertical, 1)
+            }
         }
     }
 
-    private func filterPill(title: String, active: Bool, subtle: Bool = false, action: @escaping () -> Void) -> some View {
+    private func genderPill(title: String, active: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(.system(size: 14, weight: active ? .semibold : .regular))
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .foregroundStyle(active ? EditorialTheme.alabaster : EditorialTheme.charcoal)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 10)
+                .background(
+                    Capsule()
+                        .fill(active ? EditorialTheme.charcoal : EditorialTheme.stoneSurface)
+                )
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func collectionPill(title: String, active: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
                 .font(.system(size: 13, weight: active ? .semibold : .regular))
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
                 .foregroundStyle(active ? EditorialTheme.alabaster : EditorialTheme.charcoal)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 8)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 9)
                 .background(
                     Capsule()
-                        .fill(active ? (subtle ? EditorialTheme.sand : EditorialTheme.charcoal) : EditorialTheme.stoneSurface)
+                        .fill(active ? EditorialTheme.sand : EditorialTheme.stoneSurface)
                 )
+                .contentShape(Capsule())
         }
         .buttonStyle(.plain)
+    }
+
+    @ViewBuilder
+    private var activeCollectionBanner: some View {
+        if let col = store.catalogCollectionFilter, genderMatchedProducts.count > baseFilteredProducts.count {
+            HStack(spacing: 10) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("מוצגת קולקציית \(col.title) בלבד")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(EditorialTheme.charcoal)
+                    Text("מציג \(baseFilteredProducts.count) מתוך \(genderMatchedProducts.count) פריטים")
+                        .font(.system(size: 11))
+                        .foregroundStyle(EditorialTheme.taupe)
+                }
+                Spacer(minLength: 6)
+                Button {
+                    store.catalogCollectionFilter = nil
+                    selectedCategory = nil
+                } label: {
+                    Text(showAllButtonTitle)
+                        .font(.system(size: 12, weight: .semibold))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                        .foregroundStyle(EditorialTheme.alabaster)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 8)
+                        .background(Capsule().fill(EditorialTheme.charcoal))
+                        .contentShape(Capsule())
+                }
+                .buttonStyle(.plain)
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
+            .editorialCard(cornerRadius: 12)
+        }
     }
 
     @ViewBuilder
@@ -174,9 +252,11 @@ struct CatalogView: View {
         Button(action: action) {
             Text(title)
                 .font(.system(size: 13, weight: active ? .semibold : .regular))
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
                 .foregroundStyle(active ? EditorialTheme.charcoal : EditorialTheme.taupe)
                 .padding(.horizontal, 14)
-                .padding(.vertical, 7)
+                .padding(.vertical, 8)
                 .background(
                     Capsule()
                         .fill(active ? EditorialTheme.cardWhite : Color.clear)
@@ -185,6 +265,7 @@ struct CatalogView: View {
                     Capsule()
                         .stroke(active ? EditorialTheme.charcoal : EditorialTheme.hairline, lineWidth: 1)
                 )
+                .contentShape(Capsule())
         }
         .buttonStyle(.plain)
     }

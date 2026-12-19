@@ -5,14 +5,41 @@ struct HomeView: View {
     @State private var selectedGender: GenderFilter = .all
     let onSelectProduct: (Product) -> Void
 
+    private var totalForSelectedGender: Int {
+        CatalogData.products.filter { $0.gender.matches(selectedGender) }.count
+    }
+
+    private var viewAllButtonTitle: String {
+        switch selectedGender {
+        case .women:
+            return "לכל \(totalForSelectedGender) פריטי הנשים בקטלוג"
+        case .men:
+            return "לכל \(totalForSelectedGender) פריטי הגברים בקטלוג"
+        case .all:
+            return "לכל \(totalForSelectedGender) הפריטים בקטלוג"
+        }
+    }
+
     private var highlightedProducts: [Product] {
         let filtered = CatalogData.products.filter { $0.gender.matches(selectedGender) }
+        if selectedGender == .women {
+            let showcaseOrder = [
+                "women-bodycon-dress",
+                "women-cotton-tee-dress",
+                "women-crop-zip-hoodie",
+                "women-skater-skirt",
+                "women-washed-crop-tee",
+                "women-graphic-wave"
+            ]
+            let byId = Dictionary(uniqueKeysWithValues: filtered.map { ($0.id, $0) })
+            let prioritized = showcaseOrder.compactMap { byId[$0] }
+            if prioritized.count >= 6 {
+                return Array(prioritized.prefix(6))
+            }
+        }
         let featured = filtered.filter { $0.isFeatured }
         var list = featured.isEmpty ? filtered : featured
-        if selectedGender == .women {
-            // Dedicated women's pieces first
-            list = list.filter { $0.gender == .women } + list.filter { $0.gender != .women }
-        } else if selectedGender == .men {
+        if selectedGender == .men {
             list = list.filter { $0.gender == .men } + list.filter { $0.gender != .men }
         }
         return Array(list.prefix(6))
@@ -188,6 +215,7 @@ struct HomeView: View {
                 } label: {
                     Text(gender.title)
                         .font(.system(size: 14, weight: selectedGender == gender ? .semibold : .regular))
+                        .lineLimit(1)
                         .foregroundStyle(selectedGender == gender ? EditorialTheme.alabaster : EditorialTheme.charcoal)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 10)
@@ -195,6 +223,7 @@ struct HomeView: View {
                             Capsule()
                                 .fill(selectedGender == gender ? EditorialTheme.charcoal : EditorialTheme.stoneSurface)
                         )
+                        .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
             }
@@ -222,6 +251,27 @@ struct HomeView: View {
                     }
                 }
             }
+
+            Button {
+                store.openCatalog(collection: nil, gender: selectedGender)
+            } label: {
+                HStack(spacing: 6) {
+                    Text(viewAllButtonTitle)
+                        .font(.system(size: 14, weight: .semibold))
+                    Image(systemName: "chevron.left")
+                        .font(.system(size: 12, weight: .semibold))
+                }
+                .foregroundStyle(EditorialTheme.alabaster)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 13)
+                .background(
+                    Capsule()
+                        .fill(EditorialTheme.charcoal)
+                )
+                .contentShape(Capsule())
+            }
+            .buttonStyle(.plain)
+            .padding(.top, 4)
         }
     }
 }

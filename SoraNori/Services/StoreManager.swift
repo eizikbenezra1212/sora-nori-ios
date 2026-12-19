@@ -10,6 +10,8 @@ final class StoreManager: ObservableObject {
     @Published var selectedTab: Int = 0
     @Published var catalogCollectionFilter: BrandCollection? = nil
     @Published var catalogGenderFilter: GenderFilter = .all
+    /// Tracks programmatic navigation to Catalog so manual tab taps clear stale collection filters
+    private var isNavigatingViaOpenCatalog: Bool = false
     /// Category preselected for automated screenshots (nil in normal use)
     var screenshotCategory: GarmentCategory? = nil
 
@@ -170,9 +172,17 @@ final class StoreManager: ObservableObject {
     }
 
     func openCatalog(collection: BrandCollection? = nil, gender: GenderFilter = .all) {
+        isNavigatingViaOpenCatalog = true
         catalogCollectionFilter = collection
         catalogGenderFilter = gender
         selectedTab = 1
+    }
+
+    func handleTabSelection(_ newTab: Int) {
+        if newTab == 1 && !isNavigatingViaOpenCatalog {
+            catalogCollectionFilter = nil
+        }
+        isNavigatingViaOpenCatalog = false
     }
 
     #if DEBUG

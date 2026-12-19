@@ -32,6 +32,9 @@ struct RootTabView: View {
                 .tag(3)
         }
         .tint(EditorialTheme.charcoal)
+        .onChange(of: store.selectedTab) { _, newTab in
+            store.handleTabSelection(newTab)
+        }
         .sheet(item: $selectedProduct) { product in
             ProductDetailView(product: product)
                 .environmentObject(store)
