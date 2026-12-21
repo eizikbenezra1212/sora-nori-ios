@@ -234,6 +234,10 @@ struct ProductDetailView: View {
                     Text("מידות אירופאיות (EU)")
                         .font(.system(size: 12))
                         .foregroundStyle(EditorialTheme.taupe)
+                } else if product.silhouette.isHat {
+                    Text("מידה אחידה")
+                        .font(.system(size: 12))
+                        .foregroundStyle(EditorialTheme.taupe)
                 } else {
                 Button {
                     showSizeGuide = true

@@ -102,6 +102,7 @@ enum GarmentCategory: String, CaseIterable, Codable, Identifiable {
     case dresses
     case jackets
     case shoes
+    case accessories
 
     var id: String { rawValue }
 
@@ -116,6 +117,7 @@ enum GarmentCategory: String, CaseIterable, Codable, Identifiable {
         case .dresses: return "שמלות וחצאיות"
         case .jackets: return "ז׳קטים"
         case .shoes: return "נעליים"
+        case .accessories: return "כובעים ואביזרים"
         }
     }
 }
@@ -148,9 +150,17 @@ enum GarmentSilhouette: String, Codable {
     case shoeLaceUp
     case shoeAthletic
     case shoeSlipOn
+    case windbreaker
+    case polo
+    case hat
+    case slides
 
     var isShoe: Bool {
-        [.shoeLaceUp, .shoeAthletic, .shoeSlipOn].contains(self)
+        [.shoeLaceUp, .shoeAthletic, .shoeSlipOn, .slides].contains(self)
+    }
+
+    var isHat: Bool {
+        self == .hat
     }
 
     var isBottom: Bool {
@@ -230,6 +240,7 @@ enum GarmentColor: String, CaseIterable, Codable, Identifiable {
 }
 
 enum GarmentSize: String, CaseIterable, Codable, Identifiable {
+    case xs = "XS"
     case s = "S"
     case m = "M"
     case l = "L"
@@ -247,6 +258,7 @@ enum GarmentSize: String, CaseIterable, Codable, Identifiable {
     case eu44 = "44"
     case eu45 = "45"
     case eu46 = "46"
+    case oneSize = "One Size"
 
     var id: String { rawValue }
 
@@ -287,10 +299,18 @@ struct Product: Identifiable, Codable, Hashable {
     var imageAssetOverride: String? = nil
     /// Price before the winter sale (shown crossed out). priceNIS is always the price charged.
     var originalPriceNIS: Int? = nil
+    /// Optional explicit sizes list (e.g. in-stock sizes or One Size)
+    var sizesOverride: [GarmentSize]? = nil
     var isOnWinterSale: Bool { if let o = originalPriceNIS { return o > priceNIS } else { return false } }
 
     /// Sizes offered for this product: EU sizes for shoes, S-2XL for clothing
     var availableSizes: [GarmentSize] {
+        if let override = sizesOverride, !override.isEmpty {
+            return override
+        }
+        if silhouette.isHat {
+            return [.oneSize]
+        }
         if silhouette.isShoe {
             return gender == .women ? GarmentSize.womenShoeSizes : GarmentSize.menShoeSizes
         }
@@ -308,6 +328,12 @@ struct Product: Identifiable, Codable, Hashable {
     var embroiderySpec: String {
         if isGraphicEdition {
             return "סמל ZQ קטן ומינימליסטי בחזה שמאל + איור אמנותי בגב על פליז כבד"
+        }
+        if silhouette == .slides {
+            return "סמל ZQ קטן ומינימליסטי על רצועת הכפכף"
+        }
+        if silhouette.isHat {
+            return "סמל ZQ קטן ומינימליסטי בחזית הכובע"
         }
         if silhouette.isShoe {
             return "סמל ZQ קטן ומינימליסטי בצד הנעל"

@@ -73,7 +73,7 @@ struct ProductCardView: View {
                     HStack(spacing: 4) {
                         Image(systemName: "sparkles")
                             .font(.system(size: 9))
-                        Text(product.isGraphicEdition ? "סמל ZQ בחזה + איור בגב" : (product.silhouette.isShoe ? "סמל ZQ קטן בצד הנעל" : (product.silhouette.isBottom ? "סמל ZQ עדין" : "סמל ZQ קטן בצד החזה")))
+                        Text(product.isGraphicEdition ? "סמל ZQ בחזה + איור בגב" : (product.silhouette == .slides ? "סמל ZQ קטן על הרצועה" : (product.silhouette.isHat ? "סמל ZQ קטן בחזית" : (product.silhouette.isShoe ? "סמל ZQ קטן בצד הנעל" : (product.silhouette.isBottom ? "סמל ZQ עדין" : "סמל ZQ קטן בצד החזה")))))
                             .font(.system(size: 10, weight: .medium))
                             .lineLimit(1)
                     }

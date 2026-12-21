@@ -1152,6 +1152,446 @@ enum CatalogData {
             isFeatured: false,
             imageAssetOverride: "zq_women_slipon_black"
         ),
+
+        // MARK: - ZQ Summer 2026 Collection (Build 17) — strict men / women separation (regular price)
+
+        // Men 1 — ז׳קט רוח דוחה מים שחור — ₪159 (S, L, XL, 2XL in stock)
+        Product(
+            id: "men-summer-windbreaker-black",
+            collection: .street,
+            gender: .men,
+            category: .jackets,
+            silhouette: .windbreaker,
+            englishName: "ZQ Summer Windbreaker Black",
+            hebrewTitle: "ז׳קט רוח דוחה מים שחור",
+            garmentBlankModel: "SOL'S 32000",
+            supplierStyleId: 661,
+            priceNIS: 159,
+            estimatedCostNIS: 69,
+            colors: [.black],
+            fabricSummary: "בד ניילון קל משקל ודוחה מים, רוכסן קדמי מלא, צווארון גבוה וכיסי צד עם רוכסן.",
+            careInstructions: "כביסה עדינה ב-30 מעלות, ייבוש באוויר.",
+            description: "ז׳קט רוח קליל לגברים בגזרה נקייה ומדויקת, עם סמל ZQ קטן ומינימליסטי בצד שמאל של החזה. שכבה עליונה אידיאלית לערבי קיץ ולנסיעות.",
+            isFeatured: true,
+            imageAssetOverride: "zq_summer_men_windbreaker_black",
+            sizesOverride: [.s, .l, .xl, .xxl]
+        ),
+
+        // Men 2 — ז׳קט רוח דוחה מים כחול נייבי — ₪159
+        Product(
+            id: "men-summer-windbreaker-navy",
+            collection: .minimal,
+            gender: .men,
+            category: .jackets,
+            silhouette: .windbreaker,
+            englishName: "ZQ Summer Windbreaker Navy",
+            hebrewTitle: "ז׳קט רוח דוחה מים כחול נייבי",
+            garmentBlankModel: "SOL'S 32000",
+            supplierStyleId: 661,
+            priceNIS: 159,
+            estimatedCostNIS: 69,
+            colors: [.navy],
+            fabricSummary: "בד ניילון קל משקל ודוחה מים, רוכסן קדמי מלא, צווארון גבוה וכיסי צד עם רוכסן.",
+            careInstructions: "כביסה עדינה ב-30 מעלות, ייבוש באוויר.",
+            description: "ז׳קט רוח קליל בגוון כחול נייבי עמוק לגברים, עם סמל ZQ קטן ומינימליסטי בצד שמאל של החזה. אלגנטיות שקטה לערבי הקיץ.",
+            isFeatured: true,
+            imageAssetOverride: "zq_summer_men_windbreaker_navy",
+            sizesOverride: [.s, .m, .l, .xl, .xxl]
+        ),
+
+        // Men 3 — טי שירט כותנה כבדה שנהב — ₪125
+        Product(
+            id: "men-summer-tee-ivory",
+            collection: .minimal,
+            gender: .men,
+            category: .tees,
+            silhouette: .tee,
+            englishName: "ZQ Heavyweight Tee Ivory",
+            hebrewTitle: "טי שירט כותנה כבדה שנהב",
+            garmentBlankModel: "Comfort Colors 1717",
+            supplierStyleId: 586,
+            priceNIS: 125,
+            estimatedCostNIS: 57,
+            colors: [.offwhite],
+            fabricSummary: "100% כותנה כבדה ושטופה במגע רך, צווארון ריב יציב וגזרה קלאסית נוחה.",
+            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל.",
+            description: "חולצת טי מכותנה כבדה בגוון שנהב חם לגברים, עם סמל ZQ קטן ומינימליסטי בצד שמאל של החזה. בסיס מושלם לכל לוק קיצי.",
+            isFeatured: true,
+            imageAssetOverride: "zq_summer_men_tee_ivory",
+            sizesOverride: [.s, .m, .l, .xl, .xxl]
+        ),
+
+        // Men 4 — טי שירט אוברסייז אפור שדואו — ₪125
+        Product(
+            id: "men-summer-tee-shadow",
+            collection: .street,
+            gender: .men,
+            category: .oversize,
+            silhouette: .oversize,
+            englishName: "ZQ Oversized Drop-Shoulder Tee Shadow",
+            hebrewTitle: "טי שירט אוברסייז אפור שדואו",
+            garmentBlankModel: "Shaka Wear SHGDD",
+            supplierStyleId: 1626,
+            priceNIS: 125,
+            estimatedCostNIS: 69,
+            colors: [.washedCharcoal],
+            fabricSummary: "כותנה כבדה בגימור שטוף, כתף שמוטה וגזרת אוברסייז מרווחת עם צווארון ריב עבה.",
+            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל.",
+            description: "טי שירט אוברסייז לגברים בגוון אפור שדואו שטוף, עם סמל ZQ קטן ומינימליסטי בצד שמאל של החזה. נוכחות נקייה וסטריט יוקרתי לקיץ.",
+            isFeatured: true,
+            imageAssetOverride: "zq_summer_men_tee_shadow",
+            sizesOverride: [.s, .m, .l, .xl, .xxl]
+        ),
+
+        // Men 5 — חולצת פולו כחול נייבי — ₪149
+        Product(
+            id: "men-summer-polo-navy",
+            collection: .minimal,
+            gender: .men,
+            category: .tees,
+            silhouette: .polo,
+            englishName: "ZQ Pique Polo Navy",
+            hebrewTitle: "חולצת פולו כחול נייבי",
+            garmentBlankModel: "SOL'S 11362",
+            supplierStyleId: 810,
+            priceNIS: 149,
+            estimatedCostNIS: 66,
+            colors: [.navy],
+            fabricSummary: "100% כותנת פיקה סרוקה איכותית (210 גרם), צווארון ריב קלאסי ופלאקט כפתורים בגוון תואם.",
+            careInstructions: "כביסה עדינה ב-30 מעלות, ייבוש בצל.",
+            description: "חולצת פולו קלאסית לגברים בגוון כחול נייבי עשיר, עם סמל ZQ קטן ומינימליסטי בצד שמאל של החזה. לוק מוקפד לימים חמים ולערב.",
+            isFeatured: true,
+            imageAssetOverride: "zq_summer_men_polo_navy",
+            sizesOverride: [.s, .m, .l, .xl, .xxl]
+        ),
+
+        // Men 6 — גופיית כותנה שחורה — ₪109
+        Product(
+            id: "men-summer-tank-black",
+            collection: .street,
+            gender: .men,
+            category: .cropsAndTanks,
+            silhouette: .ribTank,
+            englishName: "ZQ Summer Cotton Tank Black",
+            hebrewTitle: "גופיית כותנה שחורה",
+            garmentBlankModel: "Cotton Heritage MC1790",
+            supplierStyleId: 537,
+            priceNIS: 109,
+            estimatedCostNIS: 55,
+            colors: [.black],
+            fabricSummary: "100% כותנה סרוקה רכה ונושמת בגזרה ישרה ונקייה לקיץ.",
+            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל.",
+            description: "גופיית כותנה שחורה מינימליסטית לגברים, עם סמל ZQ קטן ועדין בצד שמאל של החזה. קלילה, נושמת ומדויקת לימי הקיץ החמים.",
+            isFeatured: false,
+            imageAssetOverride: "zq_summer_men_tank_black",
+            sizesOverride: [.s, .m, .l, .xl, .xxl]
+        ),
+
+        // Men 7 — מכנסי שורט פליז אפור אבן — ₪149
+        Product(
+            id: "men-summer-shorts-stone",
+            collection: .minimal,
+            gender: .men,
+            category: .bottoms,
+            silhouette: .shorts,
+            englishName: "ZQ Fleece Shorts Stone Grey",
+            hebrewTitle: "מכנסי שורט פליז אפור אבן",
+            garmentBlankModel: "Independent IND20SRT",
+            supplierStyleId: 482,
+            priceNIS: 149,
+            estimatedCostNIS: 88,
+            colors: [.heather],
+            fabricSummary: "פליז כותנה איכותי בגזרה נוחה, מותן אלסטי עם שרוך תואם וכיסי צד עמוקים.",
+            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל.",
+            description: "מכנסי שורט בגוון אפור אבן לגברים, עם סמל ZQ קטן ומינימליסטי במכפלת השמאלית. שילוב מושלם של נוחות ומראה מסודר.",
+            isFeatured: true,
+            imageAssetOverride: "zq_summer_men_shorts_stone",
+            sizesOverride: [.s, .m, .l, .xl, .xxl]
+        ),
+
+        // Men 8 — מכנסי רשת קיץ שחורים — ₪149
+        Product(
+            id: "men-summer-mesh-shorts-black",
+            collection: .street,
+            gender: .men,
+            category: .bottoms,
+            silhouette: .shorts,
+            englishName: "ZQ Summer Mesh Shorts Black",
+            hebrewTitle: "מכנסי רשת קיץ שחורים",
+            garmentBlankModel: "Recycled Mesh Shorts",
+            supplierStyleId: 693,
+            priceNIS: 149,
+            estimatedCostNIS: 92,
+            colors: [.black],
+            fabricSummary: "בד רשת קליל, אוורירי ונושם עם מותן אלסטי, שרוך קשירה וכיסי צד.",
+            careInstructions: "כביסה עדינה ב-30 מעלות, ייבוש באוויר.",
+            description: "מכנסי רשת שחורים קלילים לקיץ לגברים, עם סמל ZQ קטן ומינימליסטי במכפלת השמאלית. אידיאליים לים, לאימון ולרחוב.",
+            isFeatured: true,
+            imageAssetOverride: "zq_summer_men_mesh_shorts_black",
+            sizesOverride: [.s, .m, .l, .xl, .xxl]
+        ),
+
+        // Men 9 — כובע מצחייה אבן — ₪99
+        Product(
+            id: "men-summer-dad-hat-stone",
+            collection: .minimal,
+            gender: .men,
+            category: .accessories,
+            silhouette: .hat,
+            englishName: "ZQ Classic Dad Hat Stone",
+            hebrewTitle: "כובע מצחייה אבן",
+            garmentBlankModel: "Yupoong 6245CM",
+            supplierStyleId: 206,
+            priceNIS: 99,
+            estimatedCostNIS: 51,
+            colors: [.stone],
+            fabricSummary: "100% כותנת טוויל איכותית, מצחייה מעוגלת ורצועת התאמה אחורית עם אבזם.",
+            careInstructions: "ניקוי נקודתי במטלית לחה, ייבוש בצל.",
+            description: "כובע מצחייה קלאסי בגוון אבן לגברים, עם סמל ZQ קטן ועדין בחזית. משלים כל הופעת קיץ בטאץ׳ מינימליסטי.",
+            isFeatured: false,
+            imageAssetOverride: "zq_summer_men_dad_hat_stone",
+            sizesOverride: [.oneSize]
+        ),
+
+        // Men 10 — כפכפי סלייד שחורים — ₪179
+        Product(
+            id: "men-summer-slides-black",
+            collection: .street,
+            gender: .men,
+            category: .shoes,
+            silhouette: .slides,
+            englishName: "ZQ Men Slides Black",
+            hebrewTitle: "כפכפי סלייד שחורים",
+            garmentBlankModel: "ZQ Men Slides",
+            supplierStyleId: 597,
+            priceNIS: 179,
+            estimatedCostNIS: 110,
+            colors: [.black],
+            fabricSummary: "סוליה ארגונומית קלילה ורכה, רצועה עליונה מרופדת בגימור מט אלגנטי.",
+            careInstructions: "ניקוי במטלית לחה ומים פושרים.",
+            description: "כפכפי סלייד שחורים לגברים בעיצוב נקי ומודרני, עם סמל ZQ קטן ומינימליסטי על הרצועה. נוחות מקסימלית לבריכה, לים וליומיום.",
+            isFeatured: true,
+            imageAssetOverride: "zq_summer_men_slides_black"
+        ),
+
+        // Women 1 — ז׳קט רוח דוחה מים ירוק יער — ₪159
+        Product(
+            id: "women-summer-windbreaker-forest",
+            collection: .minimal,
+            gender: .women,
+            category: .jackets,
+            silhouette: .windbreaker,
+            englishName: "ZQ Summer Windbreaker Forest Green",
+            hebrewTitle: "ז׳קט רוח דוחה מים ירוק יער",
+            garmentBlankModel: "SOL'S 32000",
+            supplierStyleId: 661,
+            priceNIS: 159,
+            estimatedCostNIS: 69,
+            colors: [.olive],
+            fabricSummary: "בד ניילון קל משקל ודוחה מים, רוכסן קדמי מלא, צווארון גבוה וכיסי צד עם רוכסן.",
+            careInstructions: "כביסה עדינה ב-30 מעלות, ייבוש באוויר.",
+            description: "ז׳קט רוח קליל לנשים בגוון ירוק יער עמוק, עם סמל ZQ קטן ומינימליסטי בצד שמאל של החזה. שכבה קלילה ואלגנטית לערבי קיץ.",
+            isFeatured: true,
+            imageAssetOverride: "zq_summer_women_windbreaker_forest",
+            sizesOverride: [.s, .m, .l, .xl, .xxl]
+        ),
+
+        // Women 2 — טי שירט קרופ עצם — ₪119
+        Product(
+            id: "women-summer-crop-tee-bone",
+            collection: .minimal,
+            gender: .women,
+            category: .cropsAndTanks,
+            silhouette: .cropTop,
+            englishName: "ZQ Women Crop Tee Bone",
+            hebrewTitle: "טי שירט קרופ עצם",
+            garmentBlankModel: "AS Colour 4062",
+            supplierStyleId: 636,
+            priceNIS: 119,
+            estimatedCostNIS: 47,
+            colors: [.offwhite],
+            fabricSummary: "100% כותנה סרוקה רכה בגזרת קרופ בוקסית ומחמיאה.",
+            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל.",
+            description: "טי שירט קרופ בגוון עצם חם לנשים, עם סמל ZQ קטן ועדין בצד שמאל של החזה. משתלבת בקלות עם בייקר שורט או מכנסיים בגזרה גבוהה.",
+            isFeatured: true,
+            imageAssetOverride: "zq_summer_women_crop_tee_bone",
+            sizesOverride: [.xs, .s, .m, .l, .xl]
+        ),
+
+        // Women 3 — גופיית ריב לבנה — ₪109
+        Product(
+            id: "women-summer-rib-tank-white",
+            collection: .minimal,
+            gender: .women,
+            category: .cropsAndTanks,
+            silhouette: .ribTank,
+            englishName: "ZQ Women Micro-Rib Tank White",
+            hebrewTitle: "גופיית ריב לבנה",
+            garmentBlankModel: "Bella+Canvas 1012",
+            supplierStyleId: 780,
+            priceNIS: 109,
+            estimatedCostNIS: 57,
+            colors: [.white],
+            fabricSummary: "בד מיקרו-ריב רך ואלסטי במיוחד בגזרה מחמיאה ומדויקת.",
+            careInstructions: "כביסה עדינה ב-30 מעלות, ייבוש בצל.",
+            description: "גופיית ריב לבנה ונקייה לנשים, עם סמל ZQ קטן ועדין בצד שמאל של החזה. פריט בסיס יוקרתי ונושם לכל יום קיץ.",
+            isFeatured: true,
+            imageAssetOverride: "zq_summer_women_rib_tank_white",
+            sizesOverride: [.s, .m, .l, .xl]
+        ),
+
+        // Women 4 — טי שירט צמודה שחורה — ₪119
+        Product(
+            id: "women-summer-fitted-tee-black",
+            collection: .minimal,
+            gender: .women,
+            category: .tees,
+            silhouette: .tee,
+            englishName: "ZQ Women Fitted Tee Black",
+            hebrewTitle: "טי שירט צמודה שחורה",
+            garmentBlankModel: "Stanley/Stella SATW002",
+            supplierStyleId: 825,
+            priceNIS: 119,
+            estimatedCostNIS: 38,
+            colors: [.black],
+            fabricSummary: "100% כותנה אורגנית רכה ונושמת בגזרה נשית מדויקת וצווארון ריב עדין.",
+            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל.",
+            description: "טי שירט שחורה צמודה ומחמיאה לנשים, עם סמל ZQ קטן ומינימליסטי בצד שמאל של החזה. מראה נקי ואלגנטי מהבוקר ועד הערב.",
+            isFeatured: false,
+            imageAssetOverride: "zq_summer_women_fitted_tee_black",
+            sizesOverride: [.s, .m, .l, .xl]
+        ),
+
+        // Women 5 — שמלת טי שירט אבן — ₪169
+        Product(
+            id: "women-summer-tee-dress-stone",
+            collection: .minimal,
+            gender: .women,
+            category: .dresses,
+            silhouette: .teeDress,
+            englishName: "ZQ Women T-Shirt Dress Stone",
+            hebrewTitle: "שמלת טי שירט אבן",
+            garmentBlankModel: "Cotton T-Shirt Dress",
+            supplierStyleId: 1476,
+            priceNIS: 169,
+            estimatedCostNIS: 77,
+            colors: [.stone],
+            fabricSummary: "95% כותנה, 5% אלסטן — בד כותנה איכותי ונעים עם נפילה רכה וגמישות עדינה.",
+            careInstructions: "כביסה עדינה ב-30 מעלות, ייבוש בצל.",
+            description: "שמלת טי שירט קיצית בגוון אבן רגוע לנשים, עם סמל ZQ קטן ומינימליסטי בצד שמאל של החזה. לוק קליל ויוקרתי בפריט אחד.",
+            isFeatured: true,
+            imageAssetOverride: "zq_summer_women_tee_dress_stone",
+            sizesOverride: [.xs, .s, .m, .l, .xl]
+        ),
+
+        // Women 6 — חולצת פולו לבנה — ₪145
+        Product(
+            id: "women-summer-polo-white",
+            collection: .minimal,
+            gender: .women,
+            category: .tees,
+            silhouette: .polo,
+            englishName: "ZQ Women Pique Polo White",
+            hebrewTitle: "חולצת פולו לבנה",
+            garmentBlankModel: "Gildan 64800L",
+            supplierStyleId: 664,
+            priceNIS: 145,
+            estimatedCostNIS: 61,
+            colors: [.white],
+            fabricSummary: "כותנת פיקה איכותית בגזרה נשית מחמיאה, צווארון קלאסי ופלאקט כפתורים נקי.",
+            careInstructions: "כביסה עדינה ב-30 מעלות, ייבוש בצל.",
+            description: "חולצת פולו לבנה קלאסית לנשים, עם סמל ZQ קטן ומינימליסטי בצד שמאל של החזה. אסתטיקת ריזורט נקייה ואלגנטית לקיץ.",
+            isFeatured: true,
+            imageAssetOverride: "zq_summer_women_polo_white",
+            sizesOverride: [.s, .m, .l, .xl]
+        ),
+
+        // Women 7 — בייקר שורט אבן — ₪149
+        Product(
+            id: "women-summer-biker-shorts-stone",
+            collection: .minimal,
+            gender: .women,
+            category: .bottoms,
+            silhouette: .bikerShorts,
+            englishName: "ZQ Women Biker Shorts Stone",
+            hebrewTitle: "בייקר שורט אבן",
+            garmentBlankModel: "Biker Shorts",
+            supplierStyleId: 507,
+            priceNIS: 149,
+            estimatedCostNIS: 89,
+            colors: [.stone],
+            fabricSummary: "בד אלסטי נעים ומעצב בגזרה גבוהה עם חגורת מותן רחבה ואחיזה מושלמת.",
+            careInstructions: "כביסה עדינה ב-30 מעלות, ייבוש בצל.",
+            description: "מכנסי בייקר שורט בגוון אבן לנשים, עם סמל ZQ קטן ועדין במכפלת השמאלית. משלימים באופן מושלם את טי שירט הקרופ או גופיית הריב.",
+            isFeatured: true,
+            imageAssetOverride: "zq_summer_women_biker_shorts_stone",
+            sizesOverride: [.xs, .s, .m, .l, .xl]
+        ),
+
+        // Women 8 — כובע באקט נטורל — ₪99
+        Product(
+            id: "women-summer-bucket-hat-natural",
+            collection: .minimal,
+            gender: .women,
+            category: .accessories,
+            silhouette: .hat,
+            englishName: "ZQ Women Bucket Hat Natural",
+            hebrewTitle: "כובע באקט נטורל",
+            garmentBlankModel: "Stanley/Stella STAU893",
+            supplierStyleId: 1688,
+            priceNIS: 99,
+            estimatedCostNIS: 46,
+            colors: [.stone],
+            fabricSummary: "100% כותנה אורגנית איכותית בגימור טבעי ושוליים מעוגלים עם תיפורים עדינים.",
+            careInstructions: "ניקוי נקודתי במטלית לחה, ייבוש בצל.",
+            description: "כובע באקט מינימליסטי בגוון נטורל לנשים, עם סמל ZQ קטן ועדין בחזית. פריט קיץ שיקי לים, לעיר ולחופשות.",
+            isFeatured: false,
+            imageAssetOverride: "zq_summer_women_bucket_hat_natural",
+            sizesOverride: [.oneSize]
+        ),
+
+        // Women 9 — כפכפי סלייד לבנים — ₪179
+        Product(
+            id: "women-summer-slides-white",
+            collection: .minimal,
+            gender: .women,
+            category: .shoes,
+            silhouette: .slides,
+            englishName: "ZQ Women Slides White",
+            hebrewTitle: "כפכפי סלייד לבנים",
+            garmentBlankModel: "ZQ Women Slides",
+            supplierStyleId: 598,
+            priceNIS: 179,
+            estimatedCostNIS: 110,
+            colors: [.white],
+            fabricSummary: "סוליה ארגונומית קלילה ורכה, רצועה עליונה מרופדת בגימור לבן נקי.",
+            careInstructions: "ניקוי במטלית לחה ומים פושרים.",
+            description: "כפכפי סלייד לבנים לנשים בקו נקי ומעודן, עם סמל ZQ קטן ומינימליסטי על הרצועה. אלגנטיות קלילה לכל יום קיץ.",
+            isFeatured: true,
+            imageAssetOverride: "zq_summer_women_slides_white"
+        ),
+
+        // Women 10 — כפכפי סלייד שחורים — ₪179
+        Product(
+            id: "women-summer-slides-black",
+            collection: .minimal,
+            gender: .women,
+            category: .shoes,
+            silhouette: .slides,
+            englishName: "ZQ Women Slides Black",
+            hebrewTitle: "כפכפי סלייד שחורים",
+            garmentBlankModel: "ZQ Women Slides",
+            supplierStyleId: 598,
+            priceNIS: 179,
+            estimatedCostNIS: 110,
+            colors: [.black],
+            fabricSummary: "סוליה ארגונומית קלילה ורכה, רצועה עליונה מרופדת בגימור שחור מט אלגנטי.",
+            careInstructions: "ניקוי במטלית לחה ומים פושרים.",
+            description: "כפכפי סלייד שחורים לנשים בעיצוב נקי ומינימליסטי, עם סמל ZQ קטן ועדין על הרצועה. נוחות וסטייל שקט מהחוף ועד העיר.",
+            isFeatured: false,
+            imageAssetOverride: "zq_summer_women_slides_black"
+        )
+
     ]
 
     static func product(byId id: String) -> Product? {
@@ -1353,7 +1793,23 @@ enum CatalogData {
                 SizeMeasurement(size: .xl, chestCm: "65", lengthCm: "72", shoulderCm: "54"),
                 SizeMeasurement(size: .xxl, chestCm: "68", lengthCm: "74", shoulderCm: "56")
             ]
-        case .shoeLaceUp, .shoeAthletic, .shoeSlipOn:
+        case .windbreaker:
+            return [
+                SizeMeasurement(size: .s, chestCm: "55", lengthCm: "67", shoulderCm: "46"),
+                SizeMeasurement(size: .m, chestCm: "58", lengthCm: "69", shoulderCm: "48"),
+                SizeMeasurement(size: .l, chestCm: "61", lengthCm: "71", shoulderCm: "50"),
+                SizeMeasurement(size: .xl, chestCm: "64", lengthCm: "73", shoulderCm: "52"),
+                SizeMeasurement(size: .xxl, chestCm: "67", lengthCm: "75", shoulderCm: "54")
+            ]
+        case .polo:
+            return [
+                SizeMeasurement(size: .s, chestCm: "49", lengthCm: "69", shoulderCm: "43"),
+                SizeMeasurement(size: .m, chestCm: "52", lengthCm: "71", shoulderCm: "45"),
+                SizeMeasurement(size: .l, chestCm: "55", lengthCm: "73", shoulderCm: "47"),
+                SizeMeasurement(size: .xl, chestCm: "58", lengthCm: "75", shoulderCm: "49"),
+                SizeMeasurement(size: .xxl, chestCm: "61", lengthCm: "77", shoulderCm: "51")
+            ]
+        case .shoeLaceUp, .shoeAthletic, .shoeSlipOn, .slides, .hat:
             return []
         }
     }
