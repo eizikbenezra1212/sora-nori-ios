@@ -31,7 +31,7 @@ enum BrandCollection: String, CaseIterable, Codable, Identifiable {
         case .minimal:
             return "קולקציית קפסולה מינימליסטית בגווני אבן, לבן שבור ושחור — אלגנטיות שקטה."
         case .graphic:
-            return "קפוצ׳ונים במהדורה מיוחדת: רקמת ZQ בולטת בחזה שמאל + הדפס DTG פרימיום בגב על פליז כבד."
+            return "קפוצ׳ונים במהדורה מיוחדת: סמל ZQ קטן בחזה שמאל ואיור אמנותי בגב על פליז כבד."
         }
     }
 
@@ -48,7 +48,7 @@ enum BrandCollection: String, CaseIterable, Codable, Identifiable {
         switch self {
         case .street: return "חוט כסוף מטאלי"
         case .minimal: return "חוט טונאלי בגוון הבד"
-        case .graphic: return "הדפס DTG"
+        case .graphic: return "איור אמנותי"
         }
     }
 }
@@ -100,6 +100,8 @@ enum GarmentCategory: String, CaseIterable, Codable, Identifiable {
     case hoodies
     case bottoms
     case dresses
+    case jackets
+    case shoes
 
     var id: String { rawValue }
 
@@ -112,6 +114,8 @@ enum GarmentCategory: String, CaseIterable, Codable, Identifiable {
         case .hoodies: return "קפוצ׳ונים"
         case .bottoms: return "מכנסיים"
         case .dresses: return "שמלות וחצאיות"
+        case .jackets: return "ז׳קטים"
+        case .shoes: return "נעליים"
         }
     }
 }
@@ -140,6 +144,14 @@ enum GarmentSilhouette: String, Codable {
     case teeDress
     case bodyconDress
     case skaterSkirt
+    case bomber
+    case shoeLaceUp
+    case shoeAthletic
+    case shoeSlipOn
+
+    var isShoe: Bool {
+        [.shoeLaceUp, .shoeAthletic, .shoeSlipOn].contains(self)
+    }
 
     var isBottom: Bool {
         [.leggings, .joggers, .sweatpants, .cargo, .chino, .shorts, .widePants, .bikerShorts, .skaterSkirt].contains(self)
@@ -170,6 +182,10 @@ enum GarmentSilhouette: String, Codable {
         case .teeDress: return "שמלת טי מכותנה בגזרה משוחררת ואלגנטית עד הברך (Relaxed Tee Dress Fit)"
         case .bodyconDress: return "שמלת מידי צמודה ומחמיאה באורך מידי (Fitted Bodycon Midi Fit)"
         case .skaterSkirt: return "חצאית מיני סקייטר נקייה עם מותן גבוה ונפילה מתרחבת (High-Waisted Skater Fit)"
+        case .bomber: return "ז׳קט בומבר קלאסי בגזרה נקייה עם צווארון, חפתים ושוליים בריב (Classic Bomber Fit)"
+        case .shoeLaceUp: return "סניקרס לואו-טופ נקיות עם שרוכים וסוליה לבנה (Clean Low-Top Fit)"
+        case .shoeAthletic: return "סניקרס ספורט קלילות בפרופיל נמוך (Lightweight Low-Profile Fit)"
+        case .shoeSlipOn: return "סניקרס סליפ-און נקיות ללא שרוכים (Clean Slip-On Fit)"
         }
     }
 }
@@ -182,6 +198,7 @@ enum GarmentColor: String, CaseIterable, Codable, Identifiable {
     case navy
     case heather
     case washedCharcoal
+    case white
 
     var id: String { rawValue }
 
@@ -194,6 +211,7 @@ enum GarmentColor: String, CaseIterable, Codable, Identifiable {
         case .navy: return "כחול נייבי"
         case .heather: return "אפור מלאנז׳"
         case .washedCharcoal: return "פחם שטוף"
+        case .white: return "לבן"
         }
     }
 
@@ -206,6 +224,7 @@ enum GarmentColor: String, CaseIterable, Codable, Identifiable {
         case .navy: return Color(hex: "1F2A3A")
         case .heather: return Color(hex: "A6A6A8")
         case .washedCharcoal: return Color(hex: "3A3A3C")
+        case .white: return Color(hex: "F7F7F5")
         }
     }
 }
@@ -216,8 +235,24 @@ enum GarmentSize: String, CaseIterable, Codable, Identifiable {
     case l = "L"
     case xl = "XL"
     case xxl = "2XL"
+    // EU shoe sizes
+    case eu36 = "36"
+    case eu37 = "37"
+    case eu38 = "38"
+    case eu39 = "39"
+    case eu40 = "40"
+    case eu41 = "41"
+    case eu42 = "42"
+    case eu43 = "43"
+    case eu44 = "44"
+    case eu45 = "45"
+    case eu46 = "46"
 
     var id: String { rawValue }
+
+    static let clothingSizes: [GarmentSize] = [.s, .m, .l, .xl, .xxl]
+    static let menShoeSizes: [GarmentSize] = [.eu40, .eu41, .eu42, .eu43, .eu44, .eu45, .eu46]
+    static let womenShoeSizes: [GarmentSize] = [.eu36, .eu37, .eu38, .eu39, .eu40, .eu41]
 }
 
 struct SizeMeasurement: Identifiable, Hashable {
@@ -248,6 +283,23 @@ struct Product: Identifiable, Codable, Hashable {
     /// Back-artwork asset for ZQ Graphic Edition hoodies (nil for regular products)
     var backArtworkAssetName: String? = nil
     var isGraphicEdition: Bool { backArtworkAssetName != nil }
+    /// Dedicated photo asset (used when the product has its own single photo)
+    var imageAssetOverride: String? = nil
+    /// Price before the winter sale (shown crossed out). priceNIS is always the price charged.
+    var originalPriceNIS: Int? = nil
+    var isOnWinterSale: Bool { if let o = originalPriceNIS { return o > priceNIS } else { return false } }
+
+    /// Sizes offered for this product: EU sizes for shoes, S-2XL for clothing
+    var availableSizes: [GarmentSize] {
+        if silhouette.isShoe {
+            return gender == .women ? GarmentSize.womenShoeSizes : GarmentSize.menShoeSizes
+        }
+        return GarmentSize.clothingSizes
+    }
+
+    var defaultSize: GarmentSize {
+        availableSizes.contains(.m) ? .m : availableSizes[availableSizes.count / 2]
+    }
 
     var primaryColor: GarmentColor {
         colors.first ?? .black
@@ -255,16 +307,22 @@ struct Product: Identifiable, Codable, Hashable {
 
     var embroiderySpec: String {
         if isGraphicEdition {
-            return "רקמת ZQ בולטת בחזה שמאל + הדפס DTG פרימיום בגב על פליז כבד"
+            return "סמל ZQ קטן ומינימליסטי בחזה שמאל + איור אמנותי בגב על פליז כבד"
+        }
+        if silhouette.isShoe {
+            return "סמל ZQ קטן ומינימליסטי בצד הנעל"
         }
         if silhouette.isBottom {
-            return "רקמה בולטת (3D Embroidery) עדינה במותן/ירך שמאל — לוגו ZQ ב\(collection.embroideryThread)"
+            return "סמל ZQ קטן ומינימליסטי במותן/ירך שמאל"
         }
-        return "רקמה בולטת (3D Embroidery) קטנה בצד החזה — לוגו ZQ ב\(collection.embroideryThread)"
+        return "סמל ZQ קטן ומינימליסטי בצד שמאל של החזה"
     }
 
     /// Front view photo of the garment in the chosen color
     func imageName(for color: GarmentColor) -> String {
+        if let override = imageAssetOverride {
+            return override
+        }
         if isGraphicEdition {
             // Women's Graphic Edition uses the women's minimal hoodie front photos
             if gender == .women {

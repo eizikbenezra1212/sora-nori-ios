@@ -73,16 +73,29 @@ struct ProductCardView: View {
                     HStack(spacing: 4) {
                         Image(systemName: "sparkles")
                             .font(.system(size: 9))
-                        Text(product.isGraphicEdition ? "רקמת ZQ בחזה + הדפס DTG בגב" : (product.silhouette.isBottom ? "רקמת 3D עדינה" : "רקמת 3D בצד החזה"))
+                        Text(product.isGraphicEdition ? "סמל ZQ בחזה + איור בגב" : (product.silhouette.isShoe ? "סמל ZQ קטן בצד הנעל" : (product.silhouette.isBottom ? "סמל ZQ עדין" : "סמל ZQ קטן בצד החזה")))
                             .font(.system(size: 10, weight: .medium))
                             .lineLimit(1)
                     }
                     .foregroundStyle(EditorialTheme.sand)
 
-                    HStack(alignment: .firstTextBaseline) {
+                    HStack(alignment: .firstTextBaseline, spacing: 6) {
                         Text("₪\(product.priceNIS)")
                             .font(.system(size: 16, weight: .semibold))
                             .foregroundStyle(EditorialTheme.charcoal)
+                        if let original = product.originalPriceNIS, product.isOnWinterSale {
+                            Text("₪\(original)")
+                                .font(.system(size: 12))
+                                .strikethrough()
+                                .foregroundStyle(EditorialTheme.taupe)
+                            Text("מבצע חורף")
+                                .font(.system(size: 9, weight: .medium, design: .serif))
+                                .tracking(0.6)
+                                .foregroundStyle(EditorialTheme.charcoal)
+                                .padding(.horizontal, 6)
+                                .padding(.vertical, 2)
+                                .overlay(Capsule().stroke(EditorialTheme.sand, lineWidth: 0.8))
+                        }
                         Spacer()
                         Text("פטור ממכס")
                             .font(.system(size: 10, weight: .medium))

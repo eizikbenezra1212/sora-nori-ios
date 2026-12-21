@@ -7,7 +7,7 @@ struct ProductDetailView: View {
 
     let product: Product
     @State private var selectedColor: GarmentColor
-    @State private var selectedSize: GarmentSize = .m
+    @State private var selectedSize: GarmentSize
     @State private var showSizeGuide: Bool = false
     @State private var addedToast: Bool = false
     @State private var showBackArtwork: Bool = true
@@ -15,6 +15,7 @@ struct ProductDetailView: View {
     init(product: Product, initialShowSizeGuide: Bool = false) {
         self.product = product
         _selectedColor = State(initialValue: product.primaryColor)
+        _selectedSize = State(initialValue: product.defaultSize)
         _showSizeGuide = State(initialValue: initialShowSizeGuide)
     }
 
@@ -154,6 +155,19 @@ struct ProductDetailView: View {
                 Text("₪\(product.priceNIS)")
                     .font(.system(size: 24, weight: .bold))
                     .foregroundStyle(EditorialTheme.charcoal)
+                if let original = product.originalPriceNIS, product.isOnWinterSale {
+                    Text("₪\(original)")
+                        .font(.system(size: 16))
+                        .strikethrough()
+                        .foregroundStyle(EditorialTheme.taupe)
+                    Text("מבצע חורף")
+                        .font(.system(size: 11, weight: .medium, design: .serif))
+                        .tracking(0.8)
+                        .foregroundStyle(EditorialTheme.charcoal)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .overlay(Capsule().stroke(EditorialTheme.sand, lineWidth: 0.8))
+                }
                 Text("משלוח לישראל: ₪39 · חינם מ־3 פריטים")
                     .font(.system(size: 12))
                     .foregroundStyle(EditorialTheme.taupe)
@@ -216,6 +230,11 @@ struct ProductDetailView: View {
                     .font(.system(size: 14))
                     .foregroundStyle(EditorialTheme.taupe)
                 Spacer()
+                if product.silhouette.isShoe {
+                    Text("מידות אירופאיות (EU)")
+                        .font(.system(size: 12))
+                        .foregroundStyle(EditorialTheme.taupe)
+                } else {
                 Button {
                     showSizeGuide = true
                 } label: {
@@ -227,10 +246,11 @@ struct ProductDetailView: View {
                         .background(Capsule().fill(EditorialTheme.sandSoft))
                 }
                 .buttonStyle(.plain)
+                }
             }
 
             HStack(spacing: 8) {
-                ForEach(GarmentSize.allCases) { size in
+                ForEach(product.availableSizes) { size in
                     Button {
                         selectedSize = size
                     } label: {
@@ -276,7 +296,7 @@ struct ProductDetailView: View {
                     .font(.system(size: 14))
                     .foregroundStyle(EditorialTheme.taupe)
                 Divider()
-                detailRow(title: product.isGraphicEdition ? "רקמה והדפס" : "לוגו ורקמה", value: product.embroiderySpec)
+                detailRow(title: product.isGraphicEdition ? "סמל ועיצוב" : "סמל ZQ", value: product.embroiderySpec)
                 detailRow(title: "הרכב בד", value: product.fabricSummary)
                 detailRow(title: "טיפול וכביסה", value: product.careInstructions)
             }

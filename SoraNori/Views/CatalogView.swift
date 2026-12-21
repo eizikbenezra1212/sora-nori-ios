@@ -67,6 +67,7 @@ struct CatalogView: View {
         NavigationStack {
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 14) {
+                    winterSaleBanner
                     searchBar
                     genderAndCollectionFilters
                     activeCollectionBanner
@@ -129,6 +130,29 @@ struct CatalogView: View {
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
         .editorialCard(cornerRadius: 12)
+    }
+
+    /// Understated winter sale strip — black / warm-stone luxury styling
+    private var winterSaleBanner: some View {
+        HStack(spacing: 10) {
+            Rectangle()
+                .fill(EditorialTheme.sand)
+                .frame(width: 22, height: 1)
+            Text("מבצע חורף")
+                .font(.system(size: 15, weight: .medium, design: .serif))
+                .tracking(2.2)
+                .foregroundStyle(EditorialTheme.alabaster)
+            Rectangle()
+                .fill(EditorialTheme.sand)
+                .frame(width: 22, height: 1)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 11)
+        .background(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .fill(EditorialTheme.charcoal)
+        )
+        .accessibilityLabel("מבצע חורף")
     }
 
     private var genderAndCollectionFilters: some View {
