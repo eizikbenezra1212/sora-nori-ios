@@ -196,6 +196,10 @@ enum GarmentSilhouette: String, Codable {
         case .shoeLaceUp: return "סניקרס לואו-טופ נקיות עם שרוכים וסוליה לבנה (Clean Low-Top Fit)"
         case .shoeAthletic: return "סניקרס ספורט קלילות בפרופיל נמוך (Lightweight Low-Profile Fit)"
         case .shoeSlipOn: return "סניקרס סליפ-און נקיות ללא שרוכים (Clean Slip-On Fit)"
+        case .windbreaker: return "ז׳קט רוח קל משקל ודוחה מים בגזרה נקייה (Lightweight Windbreaker Fit)"
+        case .polo: return "חולצת פולו פיקה קלאסית בגזרה מחמיאה ונקייה (Classic Polo Fit)"
+        case .hat: return "מידה אחידה מתכווננת לנוחות מקסימלית (One Size)"
+        case .slides: return "כפכפי סלייד קלילים עם סוליה ארגונומית נוחה (Contoured Slide Fit)"
         }
     }
 }
