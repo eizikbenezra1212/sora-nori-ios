@@ -35,6 +35,9 @@ struct RootTabView: View {
         .onChange(of: store.selectedTab) { _, newTab in
             store.handleTabSelection(newTab)
         }
+        .sheet(isPresented: $store.showAccessibilitySheet) {
+            AccessibilitySettingsView()
+        }
         .sheet(item: $selectedProduct) { product in
             ProductDetailView(product: product)
                 .environmentObject(store)

@@ -82,12 +82,34 @@ enum ProductGender: String, Codable {
         }
     }
 
-    /// Strict separation: men shows only men's items, women shows only women's items
+    /// Strict separation: each section shows only its own gender. ".all" is never used for browsing
+    /// and is treated as men's, so men's and women's items are never mixed on one screen.
     func matches(_ filter: GenderFilter) -> Bool {
         switch filter {
-        case .all: return true
-        case .men: return self == .men
+        case .all, .men: return self == .men
         case .women: return self == .women
+        }
+    }
+}
+
+/// Season of a garment, decided strictly by the garment type (not by when it was added)
+enum GarmentSeason: String, CaseIterable, Codable, Identifiable {
+    case summer
+    case winter
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .summer: return "קיץ"
+        case .winter: return "חורף"
+        }
+    }
+
+    var icon: String {
+        switch self {
+        case .summer: return "sun.max.fill"
+        case .winter: return "snowflake"
         }
     }
 }
@@ -154,6 +176,20 @@ enum GarmentSilhouette: String, Codable {
     case polo
     case hat
     case slides
+
+    /// Summer: short sleeves, polos, crops, tanks, bras, shorts, dresses, skirts, slides, hats.
+    /// Winter: hoodies, sweatshirts, jackets, long sleeves, long pants, leggings, sneakers.
+    var season: GarmentSeason {
+        switch self {
+        case .tee, .oversize, .polo, .cropTop, .ribTank, .washedCropTee, .longlineBra,
+             .shorts, .bikerShorts, .teeDress, .bodyconDress, .skaterSkirt, .slides, .hat:
+            return .summer
+        case .crewneck, .hoodie, .croppedHoodie, .croppedSweatshirt, .cropZipHoodie, .longSleeve,
+             .leggings, .joggers, .sweatpants, .cargo, .chino, .widePants, .bomber, .windbreaker,
+             .shoeLaceUp, .shoeAthletic, .shoeSlipOn:
+            return .winter
+        }
+    }
 
     var isShoe: Bool {
         [.shoeLaceUp, .shoeAthletic, .shoeSlipOn, .slides].contains(self)
@@ -306,6 +342,9 @@ struct Product: Identifiable, Codable, Hashable {
     /// Optional explicit sizes list (e.g. in-stock sizes or One Size)
     var sizesOverride: [GarmentSize]? = nil
     var isOnWinterSale: Bool { if let o = originalPriceNIS { return o > priceNIS } else { return false } }
+
+    /// Season derived from the actual garment type
+    var season: GarmentSeason { silhouette.season }
 
     /// Sizes offered for this product: EU sizes for shoes, S-2XL for clothing
     var availableSizes: [GarmentSize] {

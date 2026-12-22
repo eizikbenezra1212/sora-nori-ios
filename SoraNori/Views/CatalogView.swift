@@ -7,8 +7,25 @@ struct CatalogView: View {
     @State private var sortOption: CatalogSort = .featured
     let onSelectProduct: (Product) -> Void
 
+    private var gender: GenderFilter {
+        store.catalogGenderFilter == .women ? .women : .men
+    }
+
+    private var genderTitle: String { gender == .women ? "נשים" : "גברים" }
+
+    /// Strict: only the selected gender AND the selected season
     private var genderMatchedProducts: [Product] {
-        CatalogData.products.filter { $0.gender.matches(store.catalogGenderFilter) }
+        var list = CatalogData.products.filter { $0.gender.matches(gender) && $0.season == store.catalogSeasonFilter }
+        if store.catalogSaleOnly {
+            list = list.filter { $0.isOnWinterSale }
+        }
+        return list
+    }
+
+    /// Collections that actually have items in the current gender + season
+    private var availableCollections: [BrandCollection] {
+        let present = Set(genderMatchedProducts.map(\.collection))
+        return BrandCollection.allCases.filter { present.contains($0) }
     }
 
     private var baseFilteredProducts: [Product] {
@@ -53,23 +70,21 @@ struct CatalogView: View {
 
     private var showAllButtonTitle: String {
         let totalForGender = genderMatchedProducts.count
-        switch store.catalogGenderFilter {
-        case .women:
-            return "הצג את כל \(totalForGender) פריטי הנשים"
-        case .men:
-            return "הצג את כל \(totalForGender) פריטי הגברים"
-        case .all:
-            return "הצג את כל \(totalForGender) הפריטים"
-        }
+        _ = totalForGender
+        return "הצג את כל פריטי \(genderTitle) · \(store.catalogSeasonFilter.title)"
     }
 
     var body: some View {
         NavigationStack {
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 14) {
-                    winterSaleBanner
+                    GenderSelectorView()
+                    SeasonSelectorView()
+                    if store.catalogSeasonFilter == .winter {
+                        winterSaleBanner
+                    }
                     searchBar
-                    genderAndCollectionFilters
+                    collectionFilters
                     activeCollectionBanner
                     categoryChips
                     sortAndCountBar
@@ -94,8 +109,13 @@ struct CatalogView: View {
                 .padding(.bottom, 28)
             }
             .background(EditorialTheme.alabaster.ignoresSafeArea())
-            .navigationTitle("קטלוג")
+            .navigationTitle("קטלוג \(genderTitle) · \(store.catalogSeasonFilter.title)")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    AccessibilityHeaderButton()
+                }
+            }
             .onAppear {
                 if let c = store.screenshotCategory { selectedCategory = c }
             }
@@ -105,9 +125,10 @@ struct CatalogView: View {
                 }
             }
             .onChange(of: store.catalogGenderFilter) { _, _ in
-                if let cat = selectedCategory, !availableCategories.contains(cat) {
-                    selectedCategory = nil
-                }
+                resetDependentFilters()
+            }
+            .onChange(of: store.catalogSeasonFilter) { _, _ in
+                resetDependentFilters()
             }
         }
     }
@@ -115,15 +136,16 @@ struct CatalogView: View {
     private var searchBar: some View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass")
-                .foregroundStyle(EditorialTheme.taupe)
-            TextField("חיפוש חולצה, שמלה, קפוצ׳ון או קולקציה...", text: $searchText)
-                .font(.system(size: 14))
+                .zqSecondaryText()
+            TextField("חיפוש ב\(genderTitle) · \(store.catalogSeasonFilter.title)...", text: $searchText)
+                .accessibilityLabel("חיפוש בקטלוג \(genderTitle) \(store.catalogSeasonFilter.title)")
+                .zqFont(size: 14)
             if !searchText.isEmpty {
                 Button {
                     searchText = ""
                 } label: {
                     Image(systemName: "xmark.circle.fill")
-                        .foregroundStyle(EditorialTheme.taupe)
+                        .zqSecondaryText()
                 }
             }
         }
@@ -132,39 +154,51 @@ struct CatalogView: View {
         .editorialCard(cornerRadius: 12)
     }
 
-    /// Understated winter sale strip — black / warm-stone luxury styling
+    /// Understated winter sale strip — black / warm-stone luxury styling; tap to show only sale items
     private var winterSaleBanner: some View {
-        HStack(spacing: 10) {
-            Rectangle()
-                .fill(EditorialTheme.sand)
-                .frame(width: 22, height: 1)
-            Text("מבצע חורף")
-                .font(.system(size: 15, weight: .medium, design: .serif))
-                .tracking(2.2)
-                .foregroundStyle(EditorialTheme.alabaster)
-            Rectangle()
-                .fill(EditorialTheme.sand)
-                .frame(width: 22, height: 1)
+        Button {
+            store.catalogSaleOnly.toggle()
+        } label: {
+            HStack(spacing: 10) {
+                Rectangle()
+                    .fill(EditorialTheme.sand)
+                    .frame(width: 22, height: 1)
+                Text(store.catalogSaleOnly ? "מבצע חורף · \(genderTitle) · מוצג" : "מבצע חורף · \(genderTitle)")
+                    .zqFont(size: 15, weight: .medium, design: .serif)
+                    .tracking(2.2)
+                    .foregroundStyle(EditorialTheme.alabaster)
+                Rectangle()
+                    .fill(EditorialTheme.sand)
+                    .frame(width: 22, height: 1)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 11)
+            .background(
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .fill(EditorialTheme.charcoal)
+            )
+            .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 11)
-        .background(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .fill(EditorialTheme.charcoal)
-        )
-        .accessibilityLabel("מבצע חורף")
+        .buttonStyle(.plain)
+        .accessibilityLabel("מבצע חורף \(genderTitle)")
+        .accessibilityHint(store.catalogSaleOnly ? "מציג שוב את כל פריטי החורף" : "מציג רק את פריטי מבצע החורף של \(genderTitle)")
+        .accessibilityAddTraits(store.catalogSaleOnly ? [.isSelected, .isButton] : .isButton)
     }
 
-    private var genderAndCollectionFilters: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 8) {
-                ForEach(GenderFilter.allCases) { gender in
-                    genderPill(title: gender.title, active: store.catalogGenderFilter == gender) {
-                        store.catalogGenderFilter = gender
-                    }
-                }
-            }
+    private func resetDependentFilters() {
+        if let col = store.catalogCollectionFilter, !availableCollections.contains(col) {
+            store.catalogCollectionFilter = nil
+        }
+        if let cat = selectedCategory, !availableCategories.contains(cat) {
+            selectedCategory = nil
+        }
+        if store.catalogSeasonFilter == .summer {
+            store.catalogSaleOnly = false
+        }
+    }
 
+    private var collectionFilters: some View {
+        VStack(alignment: .leading, spacing: 10) {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     collectionPill(title: "כל הקולקציות", active: store.catalogCollectionFilter == nil) {
@@ -172,7 +206,7 @@ struct CatalogView: View {
                         selectedCategory = nil
                         searchText = ""
                     }
-                    ForEach(BrandCollection.allCases) { col in
+                    ForEach(availableCollections) { col in
                         collectionPill(title: col.title, active: store.catalogCollectionFilter == col) {
                             store.catalogCollectionFilter = col
                         }
@@ -186,7 +220,7 @@ struct CatalogView: View {
     private func genderPill(title: String, active: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
-                .font(.system(size: 14, weight: active ? .semibold : .regular))
+                .zqFont(size: 14, weight: active ? .semibold : .regular)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
                 .foregroundStyle(active ? EditorialTheme.alabaster : EditorialTheme.charcoal)
@@ -204,7 +238,7 @@ struct CatalogView: View {
     private func collectionPill(title: String, active: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
-                .font(.system(size: 13, weight: active ? .semibold : .regular))
+                .zqFont(size: 13, weight: active ? .semibold : .regular)
                 .lineLimit(1)
                 .fixedSize(horizontal: true, vertical: false)
                 .foregroundStyle(active ? EditorialTheme.alabaster : EditorialTheme.charcoal)
@@ -225,11 +259,11 @@ struct CatalogView: View {
             HStack(spacing: 10) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("מוצגת קולקציית \(col.title) בלבד")
-                        .font(.system(size: 12, weight: .semibold))
+                        .zqFont(size: 12, weight: .semibold)
                         .foregroundStyle(EditorialTheme.charcoal)
                     Text("מציג \(baseFilteredProducts.count) מתוך \(genderMatchedProducts.count) פריטים")
-                        .font(.system(size: 11))
-                        .foregroundStyle(EditorialTheme.taupe)
+                        .zqFont(size: 11)
+                        .zqSecondaryText()
                 }
                 Spacer(minLength: 6)
                 Button {
@@ -237,7 +271,7 @@ struct CatalogView: View {
                     selectedCategory = nil
                 } label: {
                     Text(showAllButtonTitle)
-                        .font(.system(size: 12, weight: .semibold))
+                        .zqFont(size: 12, weight: .semibold)
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
                         .foregroundStyle(EditorialTheme.alabaster)
@@ -275,7 +309,7 @@ struct CatalogView: View {
     private func chip(title: String, active: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
-                .font(.system(size: 13, weight: active ? .semibold : .regular))
+                .zqFont(size: 13, weight: active ? .semibold : .regular)
                 .lineLimit(1)
                 .fixedSize(horizontal: true, vertical: false)
                 .foregroundStyle(active ? EditorialTheme.charcoal : EditorialTheme.taupe)
@@ -296,9 +330,9 @@ struct CatalogView: View {
 
     private var sortAndCountBar: some View {
         HStack {
-            Text("\(filteredProducts.count) פריטים")
-                .font(.system(size: 13))
-                .foregroundStyle(EditorialTheme.taupe)
+            Text("\(filteredProducts.count) פריטים · \(genderTitle) · \(store.catalogSeasonFilter.title)")
+                .zqFont(size: 13)
+                .zqSecondaryText()
             Spacer()
             Menu {
                 ForEach(CatalogSort.allCases) { option in
@@ -315,9 +349,9 @@ struct CatalogView: View {
             } label: {
                 HStack(spacing: 5) {
                     Image(systemName: "arrow.up.arrow.down")
-                        .font(.system(size: 11))
+                        .zqFont(size: 11)
                     Text(sortOption.title)
-                        .font(.system(size: 13, weight: .medium))
+                        .zqFont(size: 13, weight: .medium)
                 }
                 .foregroundStyle(EditorialTheme.charcoal)
                 .padding(.horizontal, 10)
@@ -330,19 +364,19 @@ struct CatalogView: View {
     private var emptyState: some View {
         VStack(spacing: 10) {
             Image(systemName: "magnifyingglass")
-                .font(.system(size: 28))
-                .foregroundStyle(EditorialTheme.taupe)
+                .zqFont(size: 28)
+                .zqSecondaryText()
             Text("לא נמצאו פריטים תואמים")
-                .font(.system(size: 16, weight: .medium))
+                .zqFont(size: 16, weight: .medium)
                 .foregroundStyle(EditorialTheme.charcoal)
             Button("איפוס סינונים") {
                 searchText = ""
                 store.catalogCollectionFilter = nil
-                store.catalogGenderFilter = .all
+                store.catalogSaleOnly = false
                 selectedCategory = nil
             }
-            .font(.system(size: 14, weight: .semibold))
-            .foregroundStyle(EditorialTheme.sand)
+            .zqFont(size: 14, weight: .semibold)
+            .zqSecondaryText(EditorialTheme.sand)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 48)

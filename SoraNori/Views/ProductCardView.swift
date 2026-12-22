@@ -21,7 +21,7 @@ struct ProductCardView: View {
 
                     HStack {
                         Text(product.collection.title)
-                            .font(.system(size: 10, weight: .semibold, design: .serif))
+                            .zqFont(size: 10, weight: .semibold, design: .serif)
                             .tracking(1.2)
                             .foregroundStyle(product.collection == .minimal ? EditorialTheme.charcoal : EditorialTheme.alabaster)
                             .padding(.horizontal, 8)
@@ -37,19 +37,20 @@ struct ProductCardView: View {
                             store.toggleWishlist(product.id)
                         } label: {
                             Image(systemName: store.isWishlisted(product.id) ? "heart.fill" : "heart")
-                                .font(.system(size: 14, weight: .medium))
+                                .zqFont(size: 14, weight: .medium)
                                 .foregroundStyle(store.isWishlisted(product.id) ? EditorialTheme.charcoal : EditorialTheme.taupe)
                                 .frame(width: 30, height: 30)
                                 .background(Circle().fill(EditorialTheme.alabaster.opacity(0.92)))
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel(store.isWishlisted(product.id) ? "הסרה מהמועדפים" : "הוספה למועדפים")
                     }
                     .padding(8)
                 }
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text(product.hebrewTitle)
-                        .font(.system(size: 14, weight: .medium))
+                        .zqFont(size: 14, weight: .medium)
                         .foregroundStyle(EditorialTheme.charcoal)
                         .lineLimit(2)
                         .multilineTextAlignment(.leading)
@@ -66,30 +67,30 @@ struct ProductCardView: View {
                         }
                         Spacer()
                         Text(product.gender.label)
-                            .font(.system(size: 11))
-                            .foregroundStyle(EditorialTheme.taupe)
+                            .zqFont(size: 11)
+                            .zqSecondaryText()
                     }
 
                     HStack(spacing: 4) {
                         Image(systemName: "sparkles")
-                            .font(.system(size: 9))
+                            .zqFont(size: 9)
                         Text(product.isGraphicEdition ? "סמל ZQ בחזה + איור בגב" : (product.silhouette == .slides ? "סמל ZQ קטן על הרצועה" : (product.silhouette.isHat ? "סמל ZQ קטן בחזית" : (product.silhouette.isShoe ? "סמל ZQ קטן בצד הנעל" : (product.silhouette.isBottom ? "סמל ZQ עדין" : "סמל ZQ קטן בצד החזה")))))
-                            .font(.system(size: 10, weight: .medium))
+                            .zqFont(size: 10, weight: .medium)
                             .lineLimit(1)
                     }
-                    .foregroundStyle(EditorialTheme.sand)
+                    .zqSecondaryText(EditorialTheme.sand)
 
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
                         Text("₪\(product.priceNIS)")
-                            .font(.system(size: 16, weight: .semibold))
+                            .zqFont(size: 16, weight: .semibold)
                             .foregroundStyle(EditorialTheme.charcoal)
                         if let original = product.originalPriceNIS, product.isOnWinterSale {
                             Text("₪\(original)")
-                                .font(.system(size: 12))
+                                .zqFont(size: 12)
                                 .strikethrough()
-                                .foregroundStyle(EditorialTheme.taupe)
+                                .zqSecondaryText()
                             Text("מבצע חורף")
-                                .font(.system(size: 9, weight: .medium, design: .serif))
+                                .zqFont(size: 9, weight: .medium, design: .serif)
                                 .tracking(0.6)
                                 .foregroundStyle(EditorialTheme.charcoal)
                                 .padding(.horizontal, 6)
@@ -98,7 +99,7 @@ struct ProductCardView: View {
                         }
                         Spacer()
                         Text("פטור ממכס")
-                            .font(.system(size: 10, weight: .medium))
+                            .zqFont(size: 10, weight: .medium)
                             .foregroundStyle(EditorialTheme.sage)
                     }
                 }
@@ -106,5 +107,16 @@ struct ProductCardView: View {
             }
         }
         .buttonStyle(.plain)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(accessibilitySummary)
+        .accessibilityHint("פותח את עמוד הפריט")
+    }
+
+    private var accessibilitySummary: String {
+        var parts = [product.hebrewTitle, product.gender.label, product.season.title, "מחיר \(product.priceNIS) שקלים"]
+        if product.isOnWinterSale, let o = product.originalPriceNIS {
+            parts.append("מבצע חורף, במקום \(o) שקלים")
+        }
+        return parts.joined(separator: ", ")
     }
 }

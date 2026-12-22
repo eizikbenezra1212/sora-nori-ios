@@ -24,44 +24,7 @@ enum CatalogData {
             description: "טי-שירט יומיומית בקו נקי עם לוגו ZQ קטן בעיצוב מינימליסטי בצד שמאל של החזה. יושבת בצורה מחמיאה ומדויקת לכל שעות היום.",
             isFeatured: true
         ),
-        Product(
-            id: "minimal-studio-essential-tee",
-            collection: .minimal,
-            gender: .women,
-            category: .tees,
-            silhouette: .tee,
-            englishName: "ZQ Minimal Studio Essential Tee",
-            hebrewTitle: "חולצת טי נקייה ליומיום",
-            garmentBlankModel: "Gildan 5000",
-            supplierStyleId: 438,
-            priceNIS: 139,
-            estimatedCostNIS: 73,
-            colors: [.offwhite, .stone, .black, .navy, .washedCharcoal],
-            fabricSummary: "100% כותנה איכותית 180 גרם/מ״ר, מגע יציב ונעים.",
-            careInstructions: "כביסה עדינה ב-30 מעלות, ייבוש בצל.",
-            description: "בסיס מלתחה נקי בקולקציית ZQ Minimal עם לוגו ZQ קטן בעיצוב מינימליסטי בצד שמאל של החזה — משתלבת בקלות עם ג׳ינס או בלייזר.",
-            isFeatured: false
-        ),
 
-        // 2. Premium Tee (Bella+Canvas 3001) — ₪159
-        Product(
-            id: "minimal-soft-cotton-tee",
-            collection: .minimal,
-            gender: .women,
-            category: .tees,
-            silhouette: .tee,
-            englishName: "ZQ Minimal Soft Cotton Tee",
-            hebrewTitle: "חולצת טי כותנה רכה פרימיום",
-            garmentBlankModel: "Bella+Canvas 3001",
-            supplierStyleId: 71,
-            priceNIS: 159,
-            estimatedCostNIS: 81,
-            colors: [.stone, .offwhite, .black, .heather, .washedCharcoal],
-            fabricSummary: "100% כותנת Airlume סרוקה וטוויה לטבעות, רכה ונושמת במיוחד.",
-            careInstructions: "כביסה קרה ב-30 מעלות, הפוכה. גיהוץ עדין לא על הסמל.",
-            description: "חולצת הפרימיום של ZQ Minimal מבד רך וקליל שמתאים בדיוק לאקלים הישראלי, עם תפרים צדדיים לגזרה מדויקת. לוגו ZQ קטן בעיצוב מינימליסטי בצד שמאל של החזה.",
-            isFeatured: true
-        ),
         Product(
             id: "street-urban-fit-tee",
             collection: .street,
@@ -100,45 +63,7 @@ enum CatalogData {
             description: "חולצת האוברסייז המובילה של ZQ Street — בד עבה ועמיד, צווארון מחוזק ונפילה משוחררת בסגנון רחוב עכשווי. לוגו ZQ קטן בעיצוב מינימליסטי בצד שמאל של החזה.",
             isFeatured: true
         ),
-        Product(
-            id: "minimal-relaxed-drape-tee",
-            collection: .minimal,
-            gender: .women,
-            category: .oversize,
-            silhouette: .oversize,
-            englishName: "ZQ Minimal Relaxed Drape Tee",
-            hebrewTitle: "חולצת אוברסייז אלגנטית שטופה",
-            garmentBlankModel: "Comfort Colors 1717",
-            supplierStyleId: 586,
-            priceNIS: 179,
-            estimatedCostNIS: 93,
-            colors: [.stone, .offwhite, .olive, .black, .washedCharcoal],
-            fabricSummary: "100% כותנה שטופה וכבדה 207 גרם/מ״ר בגימור רך וטבעי.",
-            careInstructions: "כביסה קרה ב-30 מעלות, ללא מייבש.",
-            description: "נפילה משוחררת ונקייה בצבעי אדמה רגועים — המראה האלגנטי-קז׳ואל של ZQ Minimal ליום שלם בעיר. לוגו ZQ קטן בעיצוב מינימליסטי בצד שמאל של החזה.",
-            isFeatured: true
-        ),
 
-        // 4. Everyday Crewneck Sweatshirt (Gildan 18000) — ₪209
-        Product(
-            id: "minimal-crewneck",
-            collection: .minimal,
-            gender: .women,
-            category: .sweatshirts,
-            silhouette: .crewneck,
-            englishName: "ZQ Minimal Crewneck",
-            hebrewTitle: "סווטשירט צווארון עגול מינימליסטי",
-            garmentBlankModel: "Gildan 18000",
-            supplierStyleId: 145,
-            priceNIS: 179,
-            estimatedCostNIS: 122,
-            colors: [.offwhite, .stone, .heather, .black, .washedCharcoal],
-            fabricSummary: "50% כותנה, 50% פוליאסטר פליז רך 271 גרם/מ״ר עם ריב אלסטי.",
-            careInstructions: "כביסה ב-30 מעלות הפוכה, ייבוש בשכיבה או תלייה בצל.",
-            description: "סווטשירט רך ומחמם לערבים קרירים, בעיצוב נקי ללא כיסים בולטים ובגוונים רגועים. לוגו ZQ קטן בעיצוב מינימליסטי בצד שמאל של החזה.",
-            isFeatured: false,
-            originalPriceNIS: 209
-        ),
         Product(
             id: "street-daily-fleece-crew",
             collection: .street,
@@ -179,25 +104,6 @@ enum CatalogData {
             isFeatured: true,
             originalPriceNIS: 229
         ),
-        Product(
-            id: "minimal-soft-silhouette-hoodie",
-            collection: .minimal,
-            gender: .women,
-            category: .hoodies,
-            silhouette: .hoodie,
-            englishName: "ZQ Minimal Soft Silhouette Hoodie",
-            hebrewTitle: "קפוצ׳ון נקי ורך",
-            garmentBlankModel: "Gildan 18500",
-            supplierStyleId: 146,
-            priceNIS: 199,
-            estimatedCostNIS: 134,
-            colors: [.stone, .offwhite, .black, .heather, .washedCharcoal],
-            fabricSummary: "פליז רך מוברש מבפנים 271 גרם/מ״ר, שרוכים תואמי צבע.",
-            careInstructions: "כביסה עדינה ב-30 מעלות, הפוכה.",
-            description: "קפוצ׳ון אלגנטי ומחבק בצבעי שמנת ואבן — מושלם ליום קז׳ואל מוקפד. לוגו ZQ קטן בעיצוב מינימליסטי בצד שמאל של החזה.",
-            isFeatured: false,
-            originalPriceNIS: 229
-        ),
 
         // 6. Premium Hoodie (Cotton Heritage M2580) — ₪245
         Product(
@@ -217,25 +123,6 @@ enum CatalogData {
             careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל.",
             description: "הקפוצ׳ון האיכותי ביותר בקולקציה — בד עבה ומובנה עם קפוצ׳ון מעוצב היטב וגימור ברמת בוטיק. לוגו ZQ קטן בעיצוב מינימליסטי בצד שמאל של החזה.",
             isFeatured: true,
-            originalPriceNIS: 245
-        ),
-        Product(
-            id: "minimal-signature-fleece-hoodie",
-            collection: .minimal,
-            gender: .women,
-            category: .hoodies,
-            silhouette: .hoodie,
-            englishName: "ZQ Minimal Signature Fleece Hoodie",
-            hebrewTitle: "קפוצ׳ון פרימיום בגימור קטיפתי",
-            garmentBlankModel: "Cotton Heritage M2580",
-            supplierStyleId: 380,
-            priceNIS: 209,
-            estimatedCostNIS: 151,
-            colors: [.offwhite, .stone, .navy, .black, .washedCharcoal],
-            fabricSummary: "פני 100% כותנה סרוקה רכה, פליז 288 גרם/מ״ר מבפנים.",
-            careInstructions: "כביסה קרה עדינה, אין להשתמש במייבש חם.",
-            description: "קפוצ׳ון החתימה של ZQ Minimal — מרקם קטיפתי מבפנים, צורה נקייה מבחוץ ונשאר מתחת לרף הפטור ממכס בישראל. לוגו ZQ קטן בעיצוב מינימליסטי בצד שמאל של החזה.",
-            isFeatured: false,
             originalPriceNIS: 245
         ),
 
@@ -891,93 +778,9 @@ enum CatalogData {
             isFeatured: false
         ),
 
-        // Women Graphic Edition 02 — ₪239
-        Product(
-            id: "women-graphic-wave",
-            collection: .graphic,
-            gender: .women,
-            category: .hoodies,
-            silhouette: .hoodie,
-            englishName: "ZQ Women Graphic Japanese Wave Hoodie",
-            hebrewTitle: "קפוצ׳ון גל יפני לנשים",
-            garmentBlankModel: "Cotton Heritage M2580",
-            supplierStyleId: 380,
-            priceNIS: 209,
-            estimatedCostNIS: 160,
-            colors: [.washedCharcoal, .black, .offwhite, .stone],
-            fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
-            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על איור הגב.",
-            description: "קפוצ׳ון ZQ Graphic Edition לנשים עם איור ״גל יפני בתחריט דיו״ על הגב. סמל ZQ בולט בחזה שמאל + איור פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
-            isFeatured: true,
-            backArtworkAssetName: "graphic_02_wave",
-            originalPriceNIS: 239
-        ),
 
-        // Women Graphic Edition 06 — ₪245
-        Product(
-            id: "women-graphic-kintsugi",
-            collection: .graphic,
-            gender: .women,
-            category: .hoodies,
-            silhouette: .hoodie,
-            englishName: "ZQ Women Graphic Kintsugi Hoodie",
-            hebrewTitle: "קפוצ׳ון פסל שיש קינטסוגי לנשים",
-            garmentBlankModel: "Cotton Heritage M2580",
-            supplierStyleId: 380,
-            priceNIS: 215,
-            estimatedCostNIS: 160,
-            colors: [.black, .washedCharcoal, .offwhite, .stone],
-            fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
-            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על איור הגב.",
-            description: "קפוצ׳ון ZQ Graphic Edition לנשים עם איור ״פסל שיש קינטסוגי״ על הגב. סמל ZQ בולט בחזה שמאל + איור פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
-            isFeatured: false,
-            backArtworkAssetName: "graphic_06_kintsugi",
-            originalPriceNIS: 245
-        ),
 
-        // Women Graphic Edition 07 — ₪239
-        Product(
-            id: "women-graphic-rosette",
-            collection: .graphic,
-            gender: .women,
-            category: .hoodies,
-            silhouette: .hoodie,
-            englishName: "ZQ Women Graphic Rose Window Hoodie",
-            hebrewTitle: "קפוצ׳ון חלון רוזטה גותי לנשים",
-            garmentBlankModel: "Cotton Heritage M2580",
-            supplierStyleId: 380,
-            priceNIS: 209,
-            estimatedCostNIS: 160,
-            colors: [.washedCharcoal, .black, .offwhite, .stone],
-            fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
-            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על איור הגב.",
-            description: "קפוצ׳ון ZQ Graphic Edition לנשים עם איור ״חלון רוזטה גותי״ על הגב. סמל ZQ בולט בחזה שמאל + איור פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
-            isFeatured: false,
-            backArtworkAssetName: "graphic_07_rosette",
-            originalPriceNIS: 239
-        ),
 
-        // Women Graphic Edition 12 — ₪245
-        Product(
-            id: "women-graphic-phoenix",
-            collection: .graphic,
-            gender: .women,
-            category: .hoodies,
-            silhouette: .hoodie,
-            englishName: "ZQ Women Graphic Phoenix Hoodie",
-            hebrewTitle: "קפוצ׳ון עוף החול לנשים",
-            garmentBlankModel: "Cotton Heritage M2580",
-            supplierStyleId: 380,
-            priceNIS: 215,
-            estimatedCostNIS: 160,
-            colors: [.black, .washedCharcoal, .offwhite, .stone],
-            fabricSummary: "פני 100% כותנה סרוקה, פליז כבד 288 גרם/מ״ר, גזרה מרווחת.",
-            careInstructions: "כביסה קרה הפוכה ב-30 מעלות, ייבוש בצל, לא לגהץ על איור הגב.",
-            description: "קפוצ׳ון ZQ Graphic Edition לנשים עם איור ״עוף החול פרוש כנפיים״ על הגב. סמל ZQ בולט בחזה שמאל + איור פרימיום בגב על פליז כבד. נשאר מתחת לרף הפטור ממכס בישראל.",
-            isFeatured: true,
-            backArtworkAssetName: "graphic_12_phoenix",
-            originalPriceNIS: 245
-        ),
 
         // MARK: - Jackets, Hoodies & Shoes (Build 16) — strict men / women separation
 
@@ -1067,27 +870,6 @@ enum CatalogData {
             imageAssetOverride: "zq_men_athletic_black"
         ),
 
-        // Women — ז׳קט בומבר זית — ₪239 (winter sale, was ₪289)
-        Product(
-            id: "women-bomber-jacket-olive",
-            collection: .minimal,
-            gender: .women,
-            category: .jackets,
-            silhouette: .bomber,
-            englishName: "ZQ Minimal Olive Bomber Jacket",
-            hebrewTitle: "ז׳קט בומבר זית",
-            garmentBlankModel: "Shaka Wear SHBJ",
-            supplierStyleId: 1769,
-            priceNIS: 239,
-            estimatedCostNIS: 195,
-            colors: [.olive],
-            fabricSummary: "מעטפת ניילון עמידה עם בטנה פנימית, צווארון, חפתים ושוליים בריב, רוכסן קדמי וכיס בשרוול.",
-            careInstructions: "כביסה עדינה ב-30 מעלות, ייבוש באוויר.",
-            description: "ז׳קט בומבר לנשים בגוון זית רגוע ובקו נקי, עם סמל ZQ קטן ומינימליסטי בצד שמאל של החזה. שכבה אלגנטית לימים קרירים מעל סוודר או שמלה.",
-            isFeatured: true,
-            imageAssetOverride: "zq_women_bomber_olive",
-            originalPriceNIS: 289
-        ),
 
         // Women — קפוצ׳ון רוכסן קרופ אבן — ₪179 (winter sale, was ₪229)
         Product(
@@ -1374,27 +1156,6 @@ enum CatalogData {
             imageAssetOverride: "zq_summer_men_slides_black"
         ),
 
-        // Women 1 — ז׳קט רוח דוחה מים ירוק יער — ₪159
-        Product(
-            id: "women-summer-windbreaker-forest",
-            collection: .minimal,
-            gender: .women,
-            category: .jackets,
-            silhouette: .windbreaker,
-            englishName: "ZQ Summer Windbreaker Forest Green",
-            hebrewTitle: "ז׳קט רוח דוחה מים ירוק יער",
-            garmentBlankModel: "SOL'S 32000",
-            supplierStyleId: 661,
-            priceNIS: 159,
-            estimatedCostNIS: 69,
-            colors: [.olive],
-            fabricSummary: "בד ניילון קל משקל ודוחה מים, רוכסן קדמי מלא, צווארון גבוה וכיסי צד עם רוכסן.",
-            careInstructions: "כביסה עדינה ב-30 מעלות, ייבוש באוויר.",
-            description: "ז׳קט רוח קליל לנשים בגוון ירוק יער עמוק, עם סמל ZQ קטן ומינימליסטי בצד שמאל של החזה. שכבה קלילה ואלגנטית לערבי קיץ.",
-            isFeatured: true,
-            imageAssetOverride: "zq_summer_women_windbreaker_forest",
-            sizesOverride: [.s, .m, .l, .xl, .xxl]
-        ),
 
         // Women 2 — טי שירט קרופ עצם — ₪119
         Product(
@@ -1571,26 +1332,6 @@ enum CatalogData {
             imageAssetOverride: "zq_summer_women_slides_white"
         ),
 
-        // Women 10 — כפכפי סלייד שחורים — ₪179
-        Product(
-            id: "women-summer-slides-black",
-            collection: .minimal,
-            gender: .women,
-            category: .shoes,
-            silhouette: .slides,
-            englishName: "ZQ Women Slides Black",
-            hebrewTitle: "כפכפי סלייד שחורים",
-            garmentBlankModel: "ZQ Women Slides",
-            supplierStyleId: 598,
-            priceNIS: 179,
-            estimatedCostNIS: 110,
-            colors: [.black],
-            fabricSummary: "סוליה ארגונומית קלילה ורכה, רצועה עליונה מרופדת בגימור שחור מט אלגנטי.",
-            careInstructions: "ניקוי במטלית לחה ומים פושרים.",
-            description: "כפכפי סלייד שחורים לנשים בעיצוב נקי ומינימליסטי, עם סמל ZQ קטן ועדין על הרצועה. נוחות וסטייל שקט מהחוף ועד העיר.",
-            isFeatured: false,
-            imageAssetOverride: "zq_summer_women_slides_black"
-        )
 
     ]
 

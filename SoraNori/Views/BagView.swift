@@ -33,6 +33,11 @@ struct BagView: View {
             .background(EditorialTheme.alabaster.ignoresSafeArea())
             .navigationTitle("סל קניות והזמנות")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    AccessibilityHeaderButton()
+                }
+            }
             .alert(alertTitle, isPresented: $showAlert) {
                 Button("הבנתי", role: .cancel) {}
             } message: {
@@ -94,20 +99,20 @@ struct BagView: View {
     private var emptyBagCard: some View {
         VStack(spacing: 12) {
             Image(systemName: "bag")
-                .font(.system(size: 34, weight: .light))
-                .foregroundStyle(EditorialTheme.sand)
+                .zqFont(size: 34, weight: .light)
+                .zqSecondaryText(EditorialTheme.sand)
             Text("הסל שלך ריק")
-                .font(EditorialTheme.editorialTitle(20))
+                .zqEditorialTitle(20)
                 .foregroundStyle(EditorialTheme.charcoal)
             Text("הוסיפו פריטים מקולקציות ZQ Street ו-ZQ Minimal — כל פריט בודד מתחת לרף הפטור ממכס.")
-                .font(.system(size: 13))
-                .foregroundStyle(EditorialTheme.taupe)
+                .zqFont(size: 13)
+                .zqSecondaryText()
                 .multilineTextAlignment(.center)
             Button {
                 store.openCatalog()
             } label: {
                 Text("לגלות את הקולקציות")
-                    .font(.system(size: 14, weight: .semibold))
+                    .zqFont(size: 14, weight: .semibold)
                     .foregroundStyle(EditorialTheme.alabaster)
                     .padding(.horizontal, 22)
                     .padding(.vertical, 11)
@@ -126,11 +131,11 @@ struct BagView: View {
                 Image(systemName: store.isCustomsFree ? "checkmark.seal.fill" : "exclamationmark.triangle.fill")
                     .foregroundStyle(store.isCustomsFree ? EditorialTheme.sage : EditorialTheme.amber)
                 Text(store.isCustomsFree ? "הזמנה זו פטורה ממכס ומע״מ!" : "מעל רף הפטור ממכס (₪249)")
-                    .font(.system(size: 14, weight: .semibold))
+                    .zqFont(size: 14, weight: .semibold)
                     .foregroundStyle(store.isCustomsFree ? EditorialTheme.sage : EditorialTheme.amber)
                 Spacer()
                 Text("₪\(store.bagSubtotalNIS) / ₪\(CatalogData.israelCustomsFreeThresholdNIS)")
-                    .font(.system(size: 12, weight: .semibold))
+                    .zqFont(size: 12, weight: .semibold)
                     .foregroundStyle(EditorialTheme.charcoal)
             }
 
@@ -150,8 +155,8 @@ struct BagView: View {
                 ? "נותרו ₪\(store.remainingToCustomsThresholdNIS) עד רף $75. משלוח לישראל ללא תשלום מע״מ נוסף."
                 : "מעל ₪249 ($75) חל מע״מ 18% בכניסה לישראל. ניתן לפצל ל-2 הזמנות נפרדות כדי לשמור על פטור."
             )
-            .font(.system(size: 12))
-            .foregroundStyle(EditorialTheme.taupe)
+            .zqFont(size: 12)
+            .zqSecondaryText()
         }
         .padding(14)
         .background(
@@ -179,31 +184,32 @@ struct BagView: View {
                         VStack(alignment: .leading, spacing: 4) {
                             HStack {
                                 Text(product.collection.title)
-                                    .font(.system(size: 11, weight: .semibold, design: .serif))
+                                    .zqFont(size: 11, weight: .semibold, design: .serif)
                                     .tracking(1.2)
-                                    .foregroundStyle(EditorialTheme.sand)
+                                    .zqSecondaryText(EditorialTheme.sand)
                                 Spacer()
                                 Button {
                                     store.removeItem(item.id)
                                 } label: {
                                     Image(systemName: "trash")
-                                        .font(.system(size: 13))
-                                        .foregroundStyle(EditorialTheme.taupe)
+                                        .zqFont(size: 13)
+                                        .zqSecondaryText()
                                 }
+                                .accessibilityLabel("הסרת \(product.hebrewTitle) מהסל")
                             }
 
                             Text(product.hebrewTitle)
-                                .font(.system(size: 14, weight: .semibold))
+                                .zqFont(size: 14, weight: .semibold)
                                 .foregroundStyle(EditorialTheme.charcoal)
                                 .lineLimit(1)
 
                             Text("צבע: \(item.color.hebrewName) · מידה: \(item.size.rawValue)")
-                                .font(.system(size: 12))
-                                .foregroundStyle(EditorialTheme.taupe)
+                                .zqFont(size: 12)
+                                .zqSecondaryText()
 
                             HStack {
                                 Text("₪\(product.priceNIS * item.quantity)")
-                                    .font(.system(size: 15, weight: .bold))
+                                    .zqFont(size: 15, weight: .bold)
                                     .foregroundStyle(EditorialTheme.charcoal)
                                 Spacer()
                                 HStack(spacing: 12) {
@@ -211,20 +217,23 @@ struct BagView: View {
                                         store.updateQuantity(for: item.id, delta: -1)
                                     } label: {
                                         Image(systemName: "minus")
-                                            .font(.system(size: 12, weight: .semibold))
+                                            .zqFont(size: 12, weight: .semibold)
                                             .frame(width: 26, height: 26)
                                             .background(Circle().fill(EditorialTheme.stoneSurface))
                                     }
+                                    .accessibilityLabel("הפחתת כמות של \(product.hebrewTitle)")
                                     Text("\(item.quantity)")
-                                        .font(.system(size: 14, weight: .semibold))
+                                        .accessibilityLabel("כמות: \(item.quantity)")
+                                        .zqFont(size: 14, weight: .semibold)
                                     Button {
                                         store.updateQuantity(for: item.id, delta: 1)
                                     } label: {
                                         Image(systemName: "plus")
-                                            .font(.system(size: 12, weight: .semibold))
+                                            .zqFont(size: 12, weight: .semibold)
                                             .frame(width: 26, height: 26)
                                             .background(Circle().fill(EditorialTheme.stoneSurface))
                                     }
+                                    .accessibilityLabel("הוספת כמות של \(product.hebrewTitle)")
                                 }
                                 .foregroundStyle(EditorialTheme.charcoal)
                             }
@@ -253,7 +262,7 @@ struct BagView: View {
             Image(systemName: isFree ? "checkmark.seal.fill" : "shippingbox")
                 .foregroundStyle(isFree ? EditorialTheme.sage : EditorialTheme.charcoal)
             Text(text)
-                .font(.system(size: 14, weight: .semibold))
+                .zqFont(size: 14, weight: .semibold)
                 .foregroundStyle(isFree ? EditorialTheme.sage : EditorialTheme.charcoal)
             Spacer()
         }
@@ -267,7 +276,7 @@ struct BagView: View {
     private var shippingFormCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("כתובת למשלוח בישראל")
-                .font(.system(size: 15, weight: .semibold))
+                .zqFont(size: 15, weight: .semibold)
                 .foregroundStyle(EditorialTheme.charcoal)
 
             addressField("שם מלא", text: $store.shippingAddress.fullName)
@@ -294,7 +303,8 @@ struct BagView: View {
             .keyboardType(keyboard)
             .textInputAutocapitalization(autocap ? .sentences : .never)
             .autocorrectionDisabled(!autocap)
-            .font(.system(size: 14))
+            .accessibilityLabel(placeholder)
+            .zqFont(size: 14)
             .padding(.horizontal, 12)
             .padding(.vertical, 10)
             .background(
@@ -311,21 +321,21 @@ struct BagView: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Text("סה״כ מוצרים")
-                    .font(.system(size: 14))
-                    .foregroundStyle(EditorialTheme.taupe)
+                    .zqFont(size: 14)
+                    .zqSecondaryText()
                 Spacer()
                 Text("₪\(store.bagSubtotalNIS)")
-                    .font(.system(size: 15, weight: .semibold))
+                    .zqFont(size: 15, weight: .semibold)
                     .foregroundStyle(EditorialTheme.charcoal)
             }
 
             HStack {
                 Text("משלוח לישראל")
-                    .font(.system(size: 14))
-                    .foregroundStyle(EditorialTheme.taupe)
+                    .zqFont(size: 14)
+                    .zqSecondaryText()
                 Spacer()
                 Text(store.shippingNIS == 0 ? "חינם" : "₪\(store.shippingNIS)")
-                    .font(.system(size: 15, weight: .semibold))
+                    .zqFont(size: 15, weight: .semibold)
                     .foregroundStyle(store.shippingNIS == 0 ? EditorialTheme.sage : EditorialTheme.charcoal)
             }
 
@@ -333,21 +343,21 @@ struct BagView: View {
 
             HStack {
                 Text("סה״כ לתשלום")
-                    .font(.system(size: 15, weight: .bold))
+                    .zqFont(size: 15, weight: .bold)
                     .foregroundStyle(EditorialTheme.charcoal)
                 Spacer()
                 Text("₪\(store.grandTotalNIS)")
-                    .font(.system(size: 17, weight: .bold))
+                    .zqFont(size: 17, weight: .bold)
                     .foregroundStyle(EditorialTheme.charcoal)
             }
 
             HStack {
                 Text("זמן אספקה משוער")
-                    .font(.system(size: 13))
-                    .foregroundStyle(EditorialTheme.taupe)
+                    .zqFont(size: 13)
+                    .zqSecondaryText()
                 Spacer()
                 Text("זמן אספקה עד 15 ימים")
-                    .font(.system(size: 13, weight: .medium))
+                    .zqFont(size: 13, weight: .medium)
                     .foregroundStyle(EditorialTheme.charcoal)
             }
 
@@ -360,14 +370,14 @@ struct BagView: View {
                             .tint(EditorialTheme.alabaster)
                     } else {
                         Image(systemName: "lock.fill")
-                            .font(.system(size: 13, weight: .semibold))
+                            .zqFont(size: 13, weight: .semibold)
                     }
                     Text(
                         isProcessingCheckout
                         ? "מתחבר ל־PayPal..."
                         : "לתשלום מאובטח ב־PayPal / אשראי · ₪\(store.grandTotalNIS)"
                     )
-                    .font(.system(size: 15, weight: .semibold))
+                    .zqFont(size: 15, weight: .semibold)
                 }
                 .foregroundStyle(EditorialTheme.alabaster)
                 .frame(maxWidth: .infinity)
@@ -379,10 +389,39 @@ struct BagView: View {
             }
             .disabled(isProcessingCheckout)
             .padding(.top, 4)
+            .accessibilityLabel("לתשלום מאובטח, סך הכל \(store.grandTotalNIS) שקלים")
+            .accessibilityHint("פותח את עמוד התשלום המאובטח")
+
+            Text("בלחיצה על התשלום אני מאשר/ת את התקנון ותנאי השימוש ואת מדיניות ביטול העסקה.")
+                .zqFont(size: 11)
+                .zqSecondaryText()
+                .frame(maxWidth: .infinity, alignment: .leading)
+
+            HStack(spacing: 14) {
+                NavigationLink {
+                    LegalDocumentView(document: .terms)
+                } label: {
+                    Text("תקנון ותנאי שימוש")
+                        .zqFont(size: 12, weight: .semibold)
+                        .underline()
+                        .foregroundStyle(EditorialTheme.charcoal)
+                }
+                .accessibilityHint("פותח את התקנון ותנאי השימוש")
+                NavigationLink {
+                    LegalDocumentView(document: .cancellation)
+                } label: {
+                    Text("ביטול עסקה")
+                        .zqFont(size: 12, weight: .semibold)
+                        .underline()
+                        .foregroundStyle(EditorialTheme.charcoal)
+                }
+                .accessibilityHint("פותח את מדיניות ביטול העסקה")
+                Spacer()
+            }
 
             Text("תשלום מאובטח דרך PayPal (כרטיס אשראי או חשבון PayPal). החיוב מתבצע רק לאחר אישור סופי.")
-                .font(.system(size: 11))
-                .foregroundStyle(EditorialTheme.taupe)
+                .zqFont(size: 11)
+                .zqSecondaryText()
         }
         .padding(14)
         .editorialCard(cornerRadius: 14)
@@ -391,7 +430,7 @@ struct BagView: View {
     private var recentOrdersSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("הזמנות אחרונות ומעקב")
-                .font(EditorialTheme.editorialTitle(19))
+                .zqEditorialTitle(19)
                 .foregroundStyle(EditorialTheme.charcoal)
 
             ForEach(store.orders) { order in
@@ -399,36 +438,36 @@ struct BagView: View {
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("הזמנה \(order.orderNumber)")
-                                .font(.system(size: 15, weight: .semibold))
+                                .zqFont(size: 15, weight: .semibold)
                                 .foregroundStyle(EditorialTheme.charcoal)
                             Text(order.statusBadgeText)
-                                .font(.system(size: 12, weight: .medium))
+                                .zqFont(size: 12, weight: .medium)
                                 .foregroundStyle(EditorialTheme.sage)
                         }
                         Spacer()
                         Text("₪\(order.totalNIS)")
-                            .font(.system(size: 15, weight: .bold))
+                            .zqFont(size: 15, weight: .bold)
                             .foregroundStyle(EditorialTheme.charcoal)
                     }
 
                     ForEach(order.lines) { line in
                         Text("• \(line.collectionTitle) · \(line.hebrewTitle) (\(line.colorName), \(line.size.rawValue)) ×\(line.quantity)")
-                            .font(.system(size: 12))
-                            .foregroundStyle(EditorialTheme.taupe)
+                            .zqFont(size: 12)
+                            .zqSecondaryText()
                     }
 
                     if let tracking = order.trackingNumber, !tracking.isEmpty {
                         HStack(spacing: 8) {
                             Image(systemName: "shippingbox.fill")
-                                .font(.system(size: 12))
+                                .zqFont(size: 12)
                                 .foregroundStyle(EditorialTheme.sage)
                             Text("מספר מעקב: \(tracking)")
-                                .font(.system(size: 12, weight: .semibold))
+                                .zqFont(size: 12, weight: .semibold)
                                 .foregroundStyle(EditorialTheme.charcoal)
                             Spacer()
                             if let urlStr = order.trackingUrl, let url = URL(string: urlStr) {
                                 Link("מעקב חבילה", destination: url)
-                                    .font(.system(size: 12, weight: .semibold))
+                                    .zqFont(size: 12, weight: .semibold)
                                     .foregroundStyle(EditorialTheme.charcoal)
                             }
                         }
@@ -445,15 +484,15 @@ struct BagView: View {
                         ForEach(order.steps) { step in
                             HStack(alignment: .top, spacing: 10) {
                                 Image(systemName: step.isCompleted ? "checkmark.circle.fill" : "circle")
-                                    .font(.system(size: 14))
+                                    .zqFont(size: 14)
                                     .foregroundStyle(step.isCompleted ? EditorialTheme.sage : EditorialTheme.hairline)
                                 VStack(alignment: .leading, spacing: 1) {
                                     Text(step.title)
-                                        .font(.system(size: 13, weight: .medium))
+                                        .zqFont(size: 13, weight: .medium)
                                         .foregroundStyle(EditorialTheme.charcoal)
                                     Text(step.subtitle)
-                                        .font(.system(size: 11))
-                                        .foregroundStyle(EditorialTheme.taupe)
+                                        .zqFont(size: 11)
+                                        .zqSecondaryText()
                                 }
                             }
                         }
@@ -476,10 +515,10 @@ struct BagView: View {
                                     .scaleEffect(0.75)
                             } else {
                                 Image(systemName: "arrow.clockwise")
-                                    .font(.system(size: 12, weight: .semibold))
+                                    .zqFont(size: 12, weight: .semibold)
                             }
                             Text("רענן סטטוס הזמנה")
-                                .font(.system(size: 12, weight: .semibold))
+                                .zqFont(size: 12, weight: .semibold)
                         }
                         .foregroundStyle(EditorialTheme.charcoal)
                         .padding(.horizontal, 12)
@@ -506,24 +545,24 @@ struct OrderConfirmationSheet: View {
             VStack(spacing: 18) {
                 Spacer()
                 Image(systemName: "checkmark.circle.fill")
-                    .font(.system(size: 56))
+                    .zqFont(size: 56)
                     .foregroundStyle(EditorialTheme.sage)
                 Text("התשלום התקבל וההזמנה אושרה!")
-                    .font(EditorialTheme.editorialTitle(24))
+                    .zqEditorialTitle(24)
                     .foregroundStyle(EditorialTheme.charcoal)
                     .multilineTextAlignment(.center)
                 Text("מספר הזמנה \(order.orderNumber) · סה״כ ₪\(order.totalNIS)")
-                    .font(.system(size: 15, weight: .medium))
-                    .foregroundStyle(EditorialTheme.taupe)
+                    .zqFont(size: 15, weight: .medium)
+                    .zqSecondaryText()
                 Text("שולם · המשלוח בהכנה")
-                    .font(.system(size: 13, weight: .semibold))
+                    .zqFont(size: 13, weight: .semibold)
                     .foregroundStyle(EditorialTheme.sage)
                     .padding(.horizontal, 14)
                     .padding(.vertical, 6)
                     .background(Capsule().fill(EditorialTheme.sageSoft))
                 Text("נשלח אל: \(order.address.fullName), \(order.address.street), \(order.address.city)")
-                    .font(.system(size: 13))
-                    .foregroundStyle(EditorialTheme.taupe)
+                    .zqFont(size: 13)
+                    .zqSecondaryText()
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 24)
                 Spacer()
@@ -531,7 +570,7 @@ struct OrderConfirmationSheet: View {
                     dismiss()
                 } label: {
                     Text("חזרה לסל ולמעקב")
-                        .font(.system(size: 15, weight: .semibold))
+                        .zqFont(size: 15, weight: .semibold)
                         .foregroundStyle(EditorialTheme.alabaster)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 14)

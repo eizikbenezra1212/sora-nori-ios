@@ -48,7 +48,8 @@ struct ScreenshotRootView: View {
             }
             if screen == .pants_catalog {
                 store.catalogCollectionFilter = nil
-                store.catalogGenderFilter = .all
+                store.catalogGenderFilter = .men
+                store.catalogSeasonFilter = .winter
                 store.screenshotCategory = .bottoms
             }
             if screen == .women_catalog {

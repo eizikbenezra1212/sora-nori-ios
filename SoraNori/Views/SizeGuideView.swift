@@ -43,18 +43,18 @@ struct SizeGuideView: View {
     private var headerNote: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(garmentName)
-                .font(EditorialTheme.editorialTitle(20))
+                .zqEditorialTitle(20)
                 .foregroundStyle(EditorialTheme.charcoal)
             Text(activeSilhouette.fitNote)
-                .font(.system(size: 13))
-                .foregroundStyle(EditorialTheme.taupe)
+                .zqFont(size: 13)
+                .zqSecondaryText()
 
             HStack(alignment: .top, spacing: 8) {
                 Image(systemName: "info.circle.fill")
                     .foregroundStyle(EditorialTheme.amber)
                     .padding(.top, 2)
                 Text("מכיוון שכל פריט מיוצר במיוחד לפי הזמנה, אין החלפות על מידה שגויה. מדדו חולצה אהובה מהארון והשוו בסנטימטרים.")
-                    .font(.system(size: 12))
+                    .zqFont(size: 12)
                     .foregroundStyle(EditorialTheme.charcoal)
             }
             .padding(12)
@@ -98,7 +98,7 @@ struct SizeGuideView: View {
             activeSilhouette = s
         } label: {
             Text(title)
-                .font(.system(size: 13, weight: activeSilhouette == s ? .semibold : .regular))
+                .zqFont(size: 13, weight: activeSilhouette == s ? .semibold : .regular)
                 .foregroundStyle(activeSilhouette == s ? EditorialTheme.alabaster : EditorialTheme.charcoal)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 8)
@@ -117,8 +117,8 @@ struct SizeGuideView: View {
                 Text("אורך (ס״מ)").frame(maxWidth: .infinity)
                 Text(activeSilhouette.isBottom ? "ירכיים (ס״מ)" : "כתפיים (ס״מ)").frame(maxWidth: .infinity)
             }
-            .font(.system(size: 12, weight: .semibold))
-            .foregroundStyle(EditorialTheme.taupe)
+            .zqFont(size: 12, weight: .semibold)
+            .zqSecondaryText()
             .padding(.horizontal, 14)
             .padding(.vertical, 12)
             .background(EditorialTheme.stoneSurface)
@@ -129,7 +129,7 @@ struct SizeGuideView: View {
                 } label: {
                     HStack {
                         Text(row.size.rawValue)
-                            .font(.system(size: 15, weight: .bold))
+                            .zqFont(size: 15, weight: .bold)
                             .frame(maxWidth: .infinity, alignment: .leading)
                         Text(row.chestCm)
                             .frame(maxWidth: .infinity)
@@ -138,7 +138,7 @@ struct SizeGuideView: View {
                         Text(row.shoulderCm)
                             .frame(maxWidth: .infinity)
                     }
-                    .font(.system(size: 14, weight: highlightedSize == row.size ? .semibold : .regular))
+                    .zqFont(size: 14, weight: highlightedSize == row.size ? .semibold : .regular)
                     .foregroundStyle(EditorialTheme.charcoal)
                     .padding(.horizontal, 14)
                     .padding(.vertical, 13)
@@ -154,7 +154,7 @@ struct SizeGuideView: View {
     private var howToMeasureCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("איך מודדים נכון?")
-                .font(.system(size: 15, weight: .semibold))
+                .zqFont(size: 15, weight: .semibold)
                 .foregroundStyle(EditorialTheme.charcoal)
             if activeSilhouette.isBottom {
                 measureLine("מותניים:", "מדדו היקף סביב החלק הצר ביותר של המותן (בס״מ).")
@@ -174,11 +174,11 @@ struct SizeGuideView: View {
     private func measureLine(_ label: String, _ desc: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(label)
-                .font(.system(size: 13, weight: .semibold))
+                .zqFont(size: 13, weight: .semibold)
                 .foregroundStyle(EditorialTheme.charcoal)
             Text(desc)
-                .font(.system(size: 13))
-                .foregroundStyle(EditorialTheme.taupe)
+                .zqFont(size: 13)
+                .zqSecondaryText()
         }
     }
 }

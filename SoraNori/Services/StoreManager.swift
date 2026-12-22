@@ -9,7 +9,18 @@ final class StoreManager: ObservableObject {
     @Published var shippingAddress: ShippingAddress = ShippingAddress()
     @Published var selectedTab: Int = 0
     @Published var catalogCollectionFilter: BrandCollection? = nil
-    @Published var catalogGenderFilter: GenderFilter = .all
+    /// Browsing gender — always exactly one of .men / .women (never mixed)
+    @Published var catalogGenderFilter: GenderFilter = StoreManager.loadGender() {
+        didSet { UserDefaults.standard.set(catalogGenderFilter.rawValue, forKey: StoreManager.genderKey) }
+    }
+    /// Browsing season — always exactly one of summer / winter
+    @Published var catalogSeasonFilter: GarmentSeason = StoreManager.loadSeason() {
+        didSet { UserDefaults.standard.set(catalogSeasonFilter.rawValue, forKey: StoreManager.seasonKey) }
+    }
+    /// Catalog shows only winter-sale items when true
+    @Published var catalogSaleOnly: Bool = false
+    /// Accessibility settings sheet
+    @Published var showAccessibilitySheet: Bool = false
     /// Tracks programmatic navigation to Catalog so manual tab taps clear stale collection filters
     private var isNavigatingViaOpenCatalog: Bool = false
     /// Category preselected for automated screenshots (nil in normal use)
@@ -171,11 +182,41 @@ final class StoreManager: ObservableObject {
         save()
     }
 
-    func openCatalog(collection: BrandCollection? = nil, gender: GenderFilter = .all) {
+    func openCatalog(collection: BrandCollection? = nil, gender: GenderFilter? = nil, season: GarmentSeason? = nil, saleOnly: Bool = false) {
         isNavigatingViaOpenCatalog = true
         catalogCollectionFilter = collection
-        catalogGenderFilter = gender
+        if let gender, gender != .all {
+            catalogGenderFilter = gender
+        }
+        if let season {
+            catalogSeasonFilter = season
+        }
+        catalogSaleOnly = saleOnly
         selectedTab = 1
+    }
+
+    /// Products for the current gender + season selection (strict separation)
+    func browseProducts(gender: GenderFilter? = nil, season: GarmentSeason? = nil) -> [Product] {
+        let g = gender ?? catalogGenderFilter
+        let s = season ?? catalogSeasonFilter
+        return CatalogData.products.filter { $0.gender.matches(g) && $0.season == s }
+    }
+
+    private static let genderKey = "zq_browse_gender_v1"
+    private static let seasonKey = "zq_browse_season_v1"
+
+    private static func loadGender() -> GenderFilter {
+        if let raw = UserDefaults.standard.string(forKey: genderKey), raw == GenderFilter.women.rawValue {
+            return .women
+        }
+        return .men
+    }
+
+    private static func loadSeason() -> GarmentSeason {
+        if let raw = UserDefaults.standard.string(forKey: seasonKey), let s = GarmentSeason(rawValue: raw) {
+            return s
+        }
+        return .winter
     }
 
     func handleTabSelection(_ newTab: Int) {
@@ -228,7 +269,7 @@ final class StoreManager: ObservableObject {
                 )
             ]
         }
-        wishlistIds.insert("minimal-soft-cotton-tee")
+        wishlistIds.insert("women-crop-top")
         wishlistIds.insert("street-atelier-heavy-hoodie")
     }
     #endif

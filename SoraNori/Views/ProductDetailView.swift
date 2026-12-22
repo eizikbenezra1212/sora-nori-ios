@@ -4,6 +4,7 @@ import UIKit
 struct ProductDetailView: View {
     @EnvironmentObject private var store: StoreManager
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.zqReduceMotion) private var reduceMotion
 
     let product: Product
     @State private var selectedColor: GarmentColor
@@ -43,13 +44,15 @@ struct ProductDetailView: View {
                         dismiss()
                     } label: {
                         Image(systemName: "xmark")
-                            .font(.system(size: 14, weight: .semibold))
+                            .zqFont(size: 14, weight: .semibold)
                             .foregroundStyle(EditorialTheme.charcoal)
                     }
+                    .accessibilityLabel("סגירה")
+                    .accessibilityHint("סוגר את עמוד הפריט")
                 }
                 ToolbarItem(placement: .principal) {
                     Text(product.collection.title)
-                        .font(.system(size: 16, weight: .medium, design: .serif))
+                        .zqFont(size: 16, weight: .medium, design: .serif)
                         .tracking(2.5)
                         .foregroundStyle(EditorialTheme.charcoal)
                 }
@@ -60,6 +63,7 @@ struct ProductDetailView: View {
                         Image(systemName: store.isWishlisted(product.id) ? "heart.fill" : "heart")
                             .foregroundStyle(EditorialTheme.charcoal)
                     }
+                    .accessibilityLabel(store.isWishlisted(product.id) ? "הסרה מהמועדפים" : "הוספה למועדפים")
                 }
             }
             .sheet(isPresented: $showSizeGuide) {
@@ -86,6 +90,7 @@ struct ProductDetailView: View {
                     .resizable()
                     .scaledToFill()
                     .id(heroImageName)
+                    .accessibilityLabel("תמונת \(product.hebrewTitle), צבע \(selectedColor.hebrewName)")
             }
             .clipped()
             .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
@@ -119,7 +124,7 @@ struct ProductDetailView: View {
             }
         } label: {
             Text(title)
-                .font(.system(size: 13, weight: showBackArtwork == back ? .semibold : .regular))
+                .zqFont(size: 13, weight: showBackArtwork == back ? .semibold : .regular)
                 .foregroundStyle(showBackArtwork == back ? EditorialTheme.alabaster : EditorialTheme.charcoal)
                 .padding(.horizontal, 18)
                 .padding(.vertical, 6)
@@ -132,11 +137,11 @@ struct ProductDetailView: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Text("\(product.collection.title) · \(product.gender.label)")
-                    .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(EditorialTheme.sand)
+                    .zqFont(size: 12, weight: .semibold)
+                    .zqSecondaryText(EditorialTheme.sand)
                 Spacer()
                 Label("פטור ממכס בישראל", systemImage: "checkmark.seal.fill")
-                    .font(.system(size: 11, weight: .semibold))
+                    .zqFont(size: 11, weight: .semibold)
                     .foregroundStyle(EditorialTheme.sage)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
@@ -144,24 +149,24 @@ struct ProductDetailView: View {
             }
 
             Text(product.hebrewTitle)
-                .font(EditorialTheme.editorialTitle(24))
+                .zqEditorialTitle(24)
                 .foregroundStyle(EditorialTheme.charcoal)
 
             Text(product.englishName)
-                .font(.system(size: 13))
-                .foregroundStyle(EditorialTheme.taupe)
+                .zqFont(size: 13)
+                .zqSecondaryText()
 
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text("₪\(product.priceNIS)")
-                    .font(.system(size: 24, weight: .bold))
+                    .zqFont(size: 24, weight: .bold)
                     .foregroundStyle(EditorialTheme.charcoal)
                 if let original = product.originalPriceNIS, product.isOnWinterSale {
                     Text("₪\(original)")
-                        .font(.system(size: 16))
+                        .zqFont(size: 16)
                         .strikethrough()
-                        .foregroundStyle(EditorialTheme.taupe)
+                        .zqSecondaryText()
                     Text("מבצע חורף")
-                        .font(.system(size: 11, weight: .medium, design: .serif))
+                        .zqFont(size: 11, weight: .medium, design: .serif)
                         .tracking(0.8)
                         .foregroundStyle(EditorialTheme.charcoal)
                         .padding(.horizontal, 8)
@@ -169,8 +174,8 @@ struct ProductDetailView: View {
                         .overlay(Capsule().stroke(EditorialTheme.sand, lineWidth: 0.8))
                 }
                 Text("משלוח לישראל: ₪39 · חינם מ־3 פריטים")
-                    .font(.system(size: 12))
-                    .foregroundStyle(EditorialTheme.taupe)
+                    .zqFont(size: 12)
+                    .zqSecondaryText()
             }
             .padding(.top, 2)
         }
@@ -180,17 +185,17 @@ struct ProductDetailView: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Text("צבע:")
-                    .font(.system(size: 14, weight: .semibold))
+                    .zqFont(size: 14, weight: .semibold)
                     .foregroundStyle(EditorialTheme.charcoal)
                 Text(selectedColor.hebrewName)
-                    .font(.system(size: 14))
-                    .foregroundStyle(EditorialTheme.taupe)
+                    .zqFont(size: 14)
+                    .zqSecondaryText()
             }
 
             HStack(spacing: 12) {
                 ForEach(product.colors) { color in
                     Button {
-                        withAnimation(.easeInOut(duration: 0.18)) {
+                        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.18)) {
                             selectedColor = color
                             // Graphic Edition: show the front photo in the chosen color
                             showBackArtwork = false
@@ -214,7 +219,9 @@ struct ProductDetailView: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel(color.hebrewName)
+                    .accessibilityLabel("צבע \(color.hebrewName)")
+                    .accessibilityHint("מציג את הפריט בצבע \(color.hebrewName)")
+                    .accessibilityAddTraits(selectedColor == color ? [.isSelected, .isButton] : .isButton)
                 }
             }
         }
@@ -224,32 +231,34 @@ struct ProductDetailView: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Text("מידה:")
-                    .font(.system(size: 14, weight: .semibold))
+                    .zqFont(size: 14, weight: .semibold)
                     .foregroundStyle(EditorialTheme.charcoal)
                 Text(selectedSize.rawValue)
-                    .font(.system(size: 14))
-                    .foregroundStyle(EditorialTheme.taupe)
+                    .zqFont(size: 14)
+                    .zqSecondaryText()
                 Spacer()
                 if product.silhouette.isShoe {
                     Text("מידות אירופאיות (EU)")
-                        .font(.system(size: 12))
-                        .foregroundStyle(EditorialTheme.taupe)
+                        .zqFont(size: 12)
+                        .zqSecondaryText()
                 } else if product.silhouette.isHat {
                     Text("מידה אחידה")
-                        .font(.system(size: 12))
-                        .foregroundStyle(EditorialTheme.taupe)
+                        .zqFont(size: 12)
+                        .zqSecondaryText()
                 } else {
                 Button {
                     showSizeGuide = true
                 } label: {
                     Label("טבלת מידות בס״מ", systemImage: "ruler")
-                        .font(.system(size: 13, weight: .semibold))
+                        .zqFont(size: 13, weight: .semibold)
                         .foregroundStyle(EditorialTheme.charcoal)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 6)
                         .background(Capsule().fill(EditorialTheme.sandSoft))
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel("טבלת מידות בסנטימטרים")
+                .accessibilityHint("פותח את טבלת המידות")
                 }
             }
 
@@ -259,7 +268,7 @@ struct ProductDetailView: View {
                         selectedSize = size
                     } label: {
                         Text(size.rawValue)
-                            .font(.system(size: 14, weight: selectedSize == size ? .semibold : .regular))
+                            .zqFont(size: 14, weight: selectedSize == size ? .semibold : .regular)
                             .foregroundStyle(selectedSize == size ? EditorialTheme.alabaster : EditorialTheme.charcoal)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 11)
@@ -273,6 +282,9 @@ struct ProductDetailView: View {
                             )
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel("מידה \(size.rawValue)")
+                    .accessibilityHint("בוחר מידה \(size.rawValue)")
+                    .accessibilityAddTraits(selectedSize == size ? [.isSelected, .isButton] : .isButton)
                 }
             }
         }
@@ -282,11 +294,11 @@ struct ProductDetailView: View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 8) {
                 Label("זמן אספקה משוער: עד 15 ימים לישראל", systemImage: "shippingbox")
-                    .font(.system(size: 13, weight: .semibold))
+                    .zqFont(size: 13, weight: .semibold)
                     .foregroundStyle(EditorialTheme.charcoal)
                 Text("המשלוח נשלח ישירות עד אליך בישראל. מומלץ לבדוק את טבלת המידות בס״מ לפני ההזמנה.")
-                    .font(.system(size: 12))
-                    .foregroundStyle(EditorialTheme.taupe)
+                    .zqFont(size: 12)
+                    .zqSecondaryText()
             }
             .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -294,11 +306,11 @@ struct ProductDetailView: View {
 
             VStack(alignment: .leading, spacing: 8) {
                 Text("תיאור ובד")
-                    .font(.system(size: 15, weight: .semibold))
+                    .zqFont(size: 15, weight: .semibold)
                     .foregroundStyle(EditorialTheme.charcoal)
                 Text(product.description)
-                    .font(.system(size: 14))
-                    .foregroundStyle(EditorialTheme.taupe)
+                    .zqFont(size: 14)
+                    .zqSecondaryText()
                 Divider()
                 detailRow(title: product.isGraphicEdition ? "סמל ועיצוב" : "סמל ZQ", value: product.embroiderySpec)
                 detailRow(title: "הרכב בד", value: product.fabricSummary)
@@ -313,11 +325,11 @@ struct ProductDetailView: View {
     private func detailRow(title: String, value: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title)
-                .font(.system(size: 12, weight: .semibold))
+                .zqFont(size: 12, weight: .semibold)
                 .foregroundStyle(EditorialTheme.charcoal)
             Text(value)
-                .font(.system(size: 13))
-                .foregroundStyle(EditorialTheme.taupe)
+                .zqFont(size: 13)
+                .zqSecondaryText()
         }
     }
 
@@ -328,17 +340,17 @@ struct ProductDetailView: View {
                 let generator = UIImpactFeedbackGenerator(style: .medium)
                 generator.impactOccurred()
                 store.addToBag(product: product, color: selectedColor, size: selectedSize)
-                withAnimation {
+                withAnimation(reduceMotion ? nil : .default) {
                     addedToast = true
                 }
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.6) {
-                    withAnimation { addedToast = false }
+                    withAnimation(reduceMotion ? nil : .default) { addedToast = false }
                 }
             } label: {
                 HStack(spacing: 8) {
                     Image(systemName: addedToast ? "checkmark.circle.fill" : "bag.badge.plus")
                     Text(addedToast ? "נוסף לסל הקניות" : "הוספה לסל · ₪\(product.priceNIS)")
-                        .font(.system(size: 16, weight: .semibold))
+                        .zqFont(size: 16, weight: .semibold)
                 }
                 .foregroundStyle(EditorialTheme.alabaster)
                 .frame(maxWidth: .infinity)
@@ -350,6 +362,8 @@ struct ProductDetailView: View {
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 10)
+            .accessibilityLabel("הוספה לסל, \(product.hebrewTitle), צבע \(selectedColor.hebrewName), מידה \(selectedSize.rawValue), מחיר \(product.priceNIS) שקלים")
+            .accessibilityHint("מוסיף את הפריט לסל הקניות")
         }
         .background(EditorialTheme.alabaster)
     }
