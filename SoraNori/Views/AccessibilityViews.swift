@@ -213,7 +213,7 @@ enum LegalDocument: String, CaseIterable, Identifiable {
                 ("דמי ביטול", "דמי הביטול לא יעלו על 5% ממחיר העסקה או על 100 ₪, לפי הנמוך מביניהם. אם הביטול נובע מפגם, מאי־התאמה או מהפרה של תנאי העסקה, לא ייגבו דמי ביטול."),
                 ("החריגים", "פריטי הלבשה תחתונה ופריטים שנלבשו או ניזוקו אינם ניתנים להחזרה מטעמי היגיינה, אלא אם התקבלה טעות או פגם."),
                 ("החזר כספי", "ההחזר הכספי יבוצע לאמצעי התשלום שבו בוצעה העסקה, בתוך התקופה הקבועה בחוק, בניכוי דמי ביטול אם חלים."),
-                ("איך מגישים בקשה", "אפשר להגיש בקשת ביטול באינסטגרם הרשמי של ZQ: @zq.wear.il, או בפרטי הקשר שנמסרו באישור ההזמנה. יש לציין את מספר ההזמנה ואת פרטי הפריט. נחזור אליכם עם הנחיות ההמשך.")
+                ("איך מגישים בקשה", "אפשר להגיש בקשת החזרה או החלפת מידה בטופס ״החזרה והחלפת מידה״ באפליקציה, או לפנות לביטול באינסטגרם הרשמי של ZQ: @zq.wear.il, או בפרטי הקשר שנמסרו באישור ההזמנה. יש לציין את מספר ההזמנה ואת פרטי הפריט. נחזור אליכם עם הנחיות ההמשך.")
             ]
         case .shippingReturns:
             return [
@@ -249,6 +249,28 @@ struct LegalDocumentView: View {
                     .zqEditorialTitle(24)
                     .foregroundStyle(EditorialTheme.charcoal)
                     .accessibilityAddTraits(.isHeader)
+                if document == .cancellation || document == .shippingReturns {
+                    CancellationReturnsNotice()
+
+                    HStack(spacing: 10) {
+                        NavigationLink {
+                            ReturnsExchangeView()
+                        } label: {
+                            actionButton(title: "החזרה והחלפת מידה", icon: "arrow.triangle.2.circlepath", filled: true)
+                        }
+                        .accessibilityHint("פותח טופס לבקשת החזרה או החלפת מידה")
+
+                        if document == .shippingReturns {
+                            NavigationLink {
+                                LegalDocumentView(document: .cancellation)
+                            } label: {
+                                actionButton(title: "ביטול עסקה", icon: "arrow.uturn.backward.circle", filled: false)
+                            }
+                            .accessibilityHint("פותח את מדיניות ביטול העסקה")
+                        }
+                    }
+                }
+
                 ForEach(Array(document.sections.enumerated()), id: \.offset) { _, section in
                     VStack(alignment: .leading, spacing: 6) {
                         Text(section.0)
@@ -272,6 +294,30 @@ struct LegalDocumentView: View {
         .background(EditorialTheme.alabaster.ignoresSafeArea())
         .navigationTitle(document.title)
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func actionButton(title: String, icon: String, filled: Bool) -> some View {
+        HStack(spacing: 6) {
+            Image(systemName: icon)
+                .zqFont(size: 13, weight: .semibold)
+                .accessibilityHidden(true)
+            Text(title)
+                .zqFont(size: 13, weight: .semibold)
+                .multilineTextAlignment(.center)
+        }
+        .foregroundStyle(filled ? EditorialTheme.alabaster : EditorialTheme.charcoal)
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 12)
+        .padding(.horizontal, 8)
+        .background(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .fill(filled ? EditorialTheme.charcoal : EditorialTheme.alabaster)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .stroke(EditorialTheme.charcoal, lineWidth: filled ? 0 : 1.5)
+        )
+        .contentShape(Rectangle())
     }
 }
 
@@ -307,6 +353,18 @@ struct InfoLinksSection: View {
                     .buttonStyle(.plain)
                     .accessibilityLabel(doc.title)
                     .accessibilityHint("פותח את \(doc.title)")
+
+                    if doc == .cancellation {
+                        Divider().overlay(EditorialTheme.border(highContrast))
+                        NavigationLink {
+                            ReturnsExchangeView()
+                        } label: {
+                            row(title: "החזרה והחלפת מידה", icon: "arrow.triangle.2.circlepath")
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("החזרה והחלפת מידה")
+                        .accessibilityHint("פותח טופס לבקשת החזרה או החלפת מידה")
+                    }
                 }
             }
             .editorialCard(cornerRadius: 14)

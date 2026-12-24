@@ -26,6 +26,8 @@ struct BagView: View {
                     if !store.orders.isEmpty {
                         recentOrdersSection
                     }
+
+                    orderServiceSection
                 }
                 .padding(16)
                 .padding(.bottom, 24)
@@ -351,6 +353,9 @@ struct BagView: View {
                     .foregroundStyle(EditorialTheme.charcoal)
             }
 
+            CancellationReturnsNotice()
+                .padding(.top, 4)
+
             HStack {
                 Text("זמן אספקה משוער")
                     .zqFont(size: 13)
@@ -416,6 +421,15 @@ struct BagView: View {
                         .foregroundStyle(EditorialTheme.charcoal)
                 }
                 .accessibilityHint("פותח את מדיניות ביטול העסקה")
+                NavigationLink {
+                    ReturnsExchangeView()
+                } label: {
+                    Text("החזרה והחלפת מידה")
+                        .zqFont(size: 12, weight: .semibold)
+                        .underline()
+                        .foregroundStyle(EditorialTheme.charcoal)
+                }
+                .accessibilityHint("פותח טופס לבקשת החזרה או החלפת מידה")
                 Spacer()
             }
 
@@ -425,6 +439,53 @@ struct BagView: View {
         }
         .padding(14)
         .editorialCard(cornerRadius: 14)
+    }
+
+    /// Cancellation and returns service, always available in the bag / orders tab
+    private var orderServiceSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("ביטול, החזרות והחלפות")
+                .zqEditorialTitle(19)
+                .foregroundStyle(EditorialTheme.charcoal)
+                .accessibilityAddTraits(.isHeader)
+
+            CancellationReturnsNotice()
+
+            HStack(spacing: 10) {
+                NavigationLink {
+                    LegalDocumentView(document: .cancellation)
+                } label: {
+                    serviceButton(title: "ביטול עסקה", icon: "arrow.uturn.backward.circle")
+                }
+                .accessibilityHint("פותח את מדיניות ביטול העסקה")
+                NavigationLink {
+                    ReturnsExchangeView()
+                } label: {
+                    serviceButton(title: "החזרה והחלפת מידה", icon: "arrow.triangle.2.circlepath")
+                }
+                .accessibilityHint("פותח טופס לבקשת החזרה או החלפת מידה")
+            }
+        }
+    }
+
+    private func serviceButton(title: String, icon: String) -> some View {
+        HStack(spacing: 6) {
+            Image(systemName: icon)
+                .zqFont(size: 13, weight: .semibold)
+                .accessibilityHidden(true)
+            Text(title)
+                .zqFont(size: 13, weight: .semibold)
+                .multilineTextAlignment(.center)
+        }
+        .foregroundStyle(EditorialTheme.charcoal)
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 12)
+        .padding(.horizontal, 6)
+        .background(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .stroke(EditorialTheme.charcoal, lineWidth: 1.5)
+        )
+        .contentShape(Rectangle())
     }
 
     private var recentOrdersSection: some View {
@@ -528,6 +589,28 @@ struct BagView: View {
                         )
                     }
                     .disabled(refreshingOrderId == order.orderNumber)
+
+                    HStack(spacing: 14) {
+                        NavigationLink {
+                            LegalDocumentView(document: .cancellation)
+                        } label: {
+                            Text("ביטול עסקה")
+                                .zqFont(size: 12, weight: .semibold)
+                                .underline()
+                                .foregroundStyle(EditorialTheme.charcoal)
+                        }
+                        .accessibilityHint("פותח את מדיניות ביטול העסקה")
+                        NavigationLink {
+                            ReturnsExchangeView(prefillOrderNumber: order.orderNumber)
+                        } label: {
+                            Text("החזרה והחלפת מידה")
+                                .zqFont(size: 12, weight: .semibold)
+                                .underline()
+                                .foregroundStyle(EditorialTheme.charcoal)
+                        }
+                        .accessibilityHint("פותח טופס לבקשת החזרה או החלפת מידה להזמנה \(order.orderNumber)")
+                        Spacer()
+                    }
                 }
                 .padding(14)
                 .editorialCard(cornerRadius: 14)
